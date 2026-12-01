@@ -3,8 +3,7 @@
 Faça a pesquisa **antes** de escrever qualquer material.
 
 ## Passo a passo
-1. **Edital oficial.** Veja `references/edital-e-status.md`. Se houver edital novo, tente obtê-lo pelo DOM de Parnaíba ou pela página da IGEDUC. Se o site bloquear, peça o PDF ao usuário. Sem edital confirmado, escreva no início do material:
-   > Conteúdo programático ainda não confirmado pelo edital oficial. Os temas abaixo são estimados com base em editais anteriores de guardas municipais e no perfil do cargo.
+1. **Edital oficial.** Use `GCM-PARNAIBA/fontes/edital/conteudo-programatico.md` (Edital 001/2026, publicado em 30/11/2026) e procure retificações na página da IGEDUC e no DOM. Cada tópico da apostila deve corresponder a um item do conteúdo programático.
 2. **Editais anteriores pertinentes.** Quando o edital não existe ou é vago, consulte editais de GCM de outras cidades e concursos anteriores da própria banca. Use-os apenas para **estimar prioridades**; cite-os como "editais anteriores" e não atribua seu conteúdo ao concurso de Parnaíba.
 3. **Legislação vigente.** Confira cada artigo citado no texto compilado oficial (Planalto). Observe as notas "Redação dada pela Lei nº…" e "Incluído pela Lei nº…". Se houve alteração recente, cite a lei alteradora. Ensine a redação **atual**.
 4. **Jurisprudência.** Só cite súmulas, temas ou decisões confirmados em fonte oficial ou em notícia oficial do tribunal. Avise quando não conferir o inteiro teor.
