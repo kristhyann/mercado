@@ -205,7 +205,7 @@ window.draw = function (t) {
   fixed($('hook'), t < T_SABE - .1 ? pop(t - .02, .3) : 0);
   { const el = $('vol'); const on = volPct >= 0 && t >= T_SABE - .1 && t < T_DENTRO - .1 || volPct >= 0 && win(t, T_MAX - .1, T_FONE2 - .1) || win(t, T_QUAL - .1, T_COMENTA) ;
     if (on) { el.querySelector('i').style.width = volPct + '%'; el.querySelector('i').style.background = volPct > 65 ? '#EF4444' : '#22C55E'; el.querySelector('span').textContent = `🔊 ${volPct}%`; }
-    place(el, on, 540, t >= T_DICA && t < T_QUAL - .1 ? 760 : 1180, pop(t - (t >= T_QUAL - .1 ? T_QUAL - .1 : t >= T_DICA ? T_MAX - .1 : T_SABE + .3), .3)); }
+    place(el, on, 540, t >= T_QUAL - .1 ? 1040 : t >= T_DICA ? 1000 : 1180, pop(t - (t >= T_QUAL - .1 ? T_QUAL - .1 : t >= T_DICA ? T_MAX - .1 : T_SABE + .3), .3)); }
   const tg2 = [$('t1'), $('t2')]; tg2.forEach(e => e.style.opacity = 0);
   const tag = (el, txt, cls, on, t0, rot = -3, y = 330) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, 540, y, pop(t - t0, .3), rot); };
   tag(tg2[0], '🎧 FONE NO TALO', 'white', win(t, T_TALO - .2, T_PERIGO - .1), T_TALO - .2, 3);
