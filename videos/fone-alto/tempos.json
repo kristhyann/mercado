@@ -1,0 +1,739 @@
+{
+ "duration": 49.133,
+ "sentences": [
+  {
+   "text": "Seu ouvido tem células que, se morrerem, nunca mais voltam.",
+   "start": 0.0,
+   "end": 3.66,
+   "words": [
+    {
+     "w": "Seu",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "ouvido",
+     "start": 0.24,
+     "end": 0.58
+    },
+    {
+     "w": "tem",
+     "start": 0.58,
+     "end": 0.76
+    },
+    {
+     "w": "células",
+     "start": 0.76,
+     "end": 1.16
+    },
+    {
+     "w": "que,",
+     "start": 1.16,
+     "end": 1.46
+    },
+    {
+     "w": "se",
+     "start": 1.7,
+     "end": 1.76
+    },
+    {
+     "w": "morrerem,",
+     "start": 1.76,
+     "end": 2.16
+    },
+    {
+     "w": "nunca",
+     "start": 2.44,
+     "end": 2.86
+    },
+    {
+     "w": "mais",
+     "start": 2.86,
+     "end": 3.28
+    },
+    {
+     "w": "voltam.",
+     "start": 3.28,
+     "end": 3.66
+    }
+   ]
+  },
+  {
+   "text": "Sabe quando você aumenta o fone no talo pra abafar o barulho do ônibus? É aí que mora o perigo.",
+   "start": 3.92,
+   "end": 8.92,
+   "words": [
+    {
+     "w": "Sabe",
+     "start": 3.92,
+     "end": 4.16
+    },
+    {
+     "w": "quando",
+     "start": 4.16,
+     "end": 4.32
+    },
+    {
+     "w": "você",
+     "start": 4.32,
+     "end": 4.56
+    },
+    {
+     "w": "aumenta",
+     "start": 4.56,
+     "end": 4.96
+    },
+    {
+     "w": "o",
+     "start": 4.96,
+     "end": 5.08
+    },
+    {
+     "w": "fone",
+     "start": 5.08,
+     "end": 5.26
+    },
+    {
+     "w": "no",
+     "start": 5.26,
+     "end": 5.42
+    },
+    {
+     "w": "talo",
+     "start": 5.42,
+     "end": 5.9
+    },
+    {
+     "w": "pra",
+     "start": 5.9,
+     "end": 6.06
+    },
+    {
+     "w": "abafar",
+     "start": 6.06,
+     "end": 6.44
+    },
+    {
+     "w": "o",
+     "start": 6.44,
+     "end": 6.52
+    },
+    {
+     "w": "barulho",
+     "start": 6.52,
+     "end": 6.78
+    },
+    {
+     "w": "do",
+     "start": 6.78,
+     "end": 6.92
+    },
+    {
+     "w": "ônibus?",
+     "start": 6.92,
+     "end": 7.26
+    },
+    {
+     "w": "É",
+     "start": 7.56,
+     "end": 7.76
+    },
+    {
+     "w": "aí",
+     "start": 7.76,
+     "end": 8.08
+    },
+    {
+     "w": "que",
+     "start": 8.08,
+     "end": 8.28
+    },
+    {
+     "w": "mora",
+     "start": 8.28,
+     "end": 8.56
+    },
+    {
+     "w": "o",
+     "start": 8.56,
+     "end": 8.62
+    },
+    {
+     "w": "perigo.",
+     "start": 8.62,
+     "end": 8.92
+    }
+   ]
+  },
+  {
+   "text": "Dentro do ouvido existem as células ciliadas. Elas parecem uma grama minúscula e transformam o som em sinal pro cérebro.",
+   "start": 9.32,
+   "end": 16.38,
+   "words": [
+    {
+     "w": "Dentro",
+     "start": 9.32,
+     "end": 9.58
+    },
+    {
+     "w": "do",
+     "start": 9.58,
+     "end": 9.7
+    },
+    {
+     "w": "ouvido",
+     "start": 9.7,
+     "end": 10.04
+    },
+    {
+     "w": "existem",
+     "start": 10.26,
+     "end": 10.48
+    },
+    {
+     "w": "as",
+     "start": 10.48,
+     "end": 10.7
+    },
+    {
+     "w": "células",
+     "start": 10.7,
+     "end": 10.96
+    },
+    {
+     "w": "ciliadas.",
+     "start": 10.96,
+     "end": 11.66
+    },
+    {
+     "w": "Elas",
+     "start": 12.18,
+     "end": 12.34
+    },
+    {
+     "w": "parecem",
+     "start": 12.34,
+     "end": 12.72
+    },
+    {
+     "w": "uma",
+     "start": 12.72,
+     "end": 12.86
+    },
+    {
+     "w": "grama",
+     "start": 12.86,
+     "end": 13.24
+    },
+    {
+     "w": "minúscula",
+     "start": 13.24,
+     "end": 14.06
+    },
+    {
+     "w": "e",
+     "start": 14.06,
+     "end": 14.2
+    },
+    {
+     "w": "transformam",
+     "start": 14.2,
+     "end": 14.82
+    },
+    {
+     "w": "o",
+     "start": 14.82,
+     "end": 15.0
+    },
+    {
+     "w": "som",
+     "start": 15.0,
+     "end": 15.14
+    },
+    {
+     "w": "em",
+     "start": 15.14,
+     "end": 15.38
+    },
+    {
+     "w": "sinal",
+     "start": 15.38,
+     "end": 15.78
+    },
+    {
+     "w": "pro",
+     "start": 15.78,
+     "end": 16.02
+    },
+    {
+     "w": "cérebro.",
+     "start": 16.02,
+     "end": 16.38
+    }
+   ]
+  },
+  {
+   "text": "Som alto por muito tempo dobra e destrói essas células. E no ser humano elas não nascem de novo. A perda auditiva fica pra sempre.",
+   "start": 16.84,
+   "end": 25.32,
+   "words": [
+    {
+     "w": "Som",
+     "start": 16.84,
+     "end": 16.92
+    },
+    {
+     "w": "alto",
+     "start": 16.92,
+     "end": 17.24
+    },
+    {
+     "w": "por",
+     "start": 17.24,
+     "end": 17.46
+    },
+    {
+     "w": "muito",
+     "start": 17.46,
+     "end": 17.88
+    },
+    {
+     "w": "tempo",
+     "start": 17.88,
+     "end": 18.28
+    },
+    {
+     "w": "dobra",
+     "start": 18.28,
+     "end": 18.98
+    },
+    {
+     "w": "e",
+     "start": 18.98,
+     "end": 19.16
+    },
+    {
+     "w": "destrói",
+     "start": 19.16,
+     "end": 19.82
+    },
+    {
+     "w": "essas",
+     "start": 19.82,
+     "end": 19.96
+    },
+    {
+     "w": "células.",
+     "start": 19.96,
+     "end": 20.38
+    },
+    {
+     "w": "E",
+     "start": 20.8,
+     "end": 20.9
+    },
+    {
+     "w": "no",
+     "start": 20.9,
+     "end": 20.96
+    },
+    {
+     "w": "ser",
+     "start": 20.96,
+     "end": 21.14
+    },
+    {
+     "w": "humano",
+     "start": 21.14,
+     "end": 21.4
+    },
+    {
+     "w": "elas",
+     "start": 21.56,
+     "end": 21.8
+    },
+    {
+     "w": "não",
+     "start": 21.8,
+     "end": 22.14
+    },
+    {
+     "w": "nascem",
+     "start": 22.14,
+     "end": 22.48
+    },
+    {
+     "w": "de",
+     "start": 22.48,
+     "end": 22.6
+    },
+    {
+     "w": "novo.",
+     "start": 22.6,
+     "end": 22.8
+    },
+    {
+     "w": "A",
+     "start": 23.14,
+     "end": 23.3
+    },
+    {
+     "w": "perda",
+     "start": 23.3,
+     "end": 23.6
+    },
+    {
+     "w": "auditiva",
+     "start": 23.6,
+     "end": 24.12
+    },
+    {
+     "w": "fica",
+     "start": 24.12,
+     "end": 24.44
+    },
+    {
+     "w": "pra",
+     "start": 24.44,
+     "end": 24.76
+    },
+    {
+     "w": "sempre.",
+     "start": 24.76,
+     "end": 25.32
+    }
+   ]
+  },
+  {
+   "text": "Sabe aquele zumbido depois de um show? É o seu ouvido pedindo socorro.",
+   "start": 25.66,
+   "end": 29.72,
+   "words": [
+    {
+     "w": "Sabe",
+     "start": 25.66,
+     "end": 25.86
+    },
+    {
+     "w": "aquele",
+     "start": 25.86,
+     "end": 26.02
+    },
+    {
+     "w": "zumbido",
+     "start": 26.02,
+     "end": 26.66
+    },
+    {
+     "w": "depois",
+     "start": 26.66,
+     "end": 26.98
+    },
+    {
+     "w": "de",
+     "start": 26.98,
+     "end": 27.1
+    },
+    {
+     "w": "um",
+     "start": 27.1,
+     "end": 27.18
+    },
+    {
+     "w": "show?",
+     "start": 27.18,
+     "end": 27.38
+    },
+    {
+     "w": "É",
+     "start": 27.38,
+     "end": 27.84
+    },
+    {
+     "w": "o",
+     "start": 27.84,
+     "end": 27.94
+    },
+    {
+     "w": "seu",
+     "start": 27.94,
+     "end": 28.16
+    },
+    {
+     "w": "ouvido",
+     "start": 28.16,
+     "end": 28.7
+    },
+    {
+     "w": "pedindo",
+     "start": 28.7,
+     "end": 29.18
+    },
+    {
+     "w": "socorro.",
+     "start": 29.18,
+     "end": 29.72
+    }
+   ]
+  },
+  {
+   "text": "A dica dos especialistas: no máximo sessenta por cento do volume, e pausas de vez em quando. Fone com cancelamento de ruído ajuda, porque você não precisa aumentar tanto.",
+   "start": 30.04,
+   "end": 39.48,
+   "words": [
+    {
+     "w": "A",
+     "start": 30.04,
+     "end": 30.22
+    },
+    {
+     "w": "dica",
+     "start": 30.22,
+     "end": 30.5
+    },
+    {
+     "w": "dos",
+     "start": 30.5,
+     "end": 30.64
+    },
+    {
+     "w": "especialistas:",
+     "start": 30.64,
+     "end": 31.28
+    },
+    {
+     "w": "no",
+     "start": 31.68,
+     "end": 31.8
+    },
+    {
+     "w": "máximo",
+     "start": 31.8,
+     "end": 32.3
+    },
+    {
+     "w": "sessenta",
+     "start": 32.3,
+     "end": 32.647
+    },
+    {
+     "w": "por",
+     "start": 32.647,
+     "end": 32.993
+    },
+    {
+     "w": "cento",
+     "start": 32.993,
+     "end": 33.34
+    },
+    {
+     "w": "do",
+     "start": 33.34,
+     "end": 33.58
+    },
+    {
+     "w": "volume,",
+     "start": 33.58,
+     "end": 33.92
+    },
+    {
+     "w": "e",
+     "start": 34.2,
+     "end": 34.3
+    },
+    {
+     "w": "pausas",
+     "start": 34.3,
+     "end": 34.74
+    },
+    {
+     "w": "de",
+     "start": 34.74,
+     "end": 34.82
+    },
+    {
+     "w": "vez",
+     "start": 34.82,
+     "end": 34.96
+    },
+    {
+     "w": "em",
+     "start": 34.96,
+     "end": 35.08
+    },
+    {
+     "w": "quando.",
+     "start": 35.08,
+     "end": 35.3
+    },
+    {
+     "w": "Fone",
+     "start": 35.64,
+     "end": 35.98
+    },
+    {
+     "w": "com",
+     "start": 35.98,
+     "end": 36.1
+    },
+    {
+     "w": "cancelamento",
+     "start": 36.1,
+     "end": 36.66
+    },
+    {
+     "w": "de",
+     "start": 36.66,
+     "end": 36.82
+    },
+    {
+     "w": "ruído",
+     "start": 36.82,
+     "end": 37.12
+    },
+    {
+     "w": "ajuda,",
+     "start": 37.12,
+     "end": 37.36
+    },
+    {
+     "w": "porque",
+     "start": 37.68,
+     "end": 37.84
+    },
+    {
+     "w": "você",
+     "start": 37.84,
+     "end": 38.08
+    },
+    {
+     "w": "não",
+     "start": 38.08,
+     "end": 38.3
+    },
+    {
+     "w": "precisa",
+     "start": 38.3,
+     "end": 38.72
+    },
+    {
+     "w": "aumentar",
+     "start": 38.72,
+     "end": 39.08
+    },
+    {
+     "w": "tanto.",
+     "start": 39.08,
+     "end": 39.48
+    }
+   ]
+  },
+  {
+   "text": "Qual volume você usa no fone? Comenta aí! E compartilha com quem escuta tudo no último volume. Segue o @olhaso_3D.",
+   "start": 39.76,
+   "end": 46.22,
+   "words": [
+    {
+     "w": "Qual",
+     "start": 39.76,
+     "end": 39.9
+    },
+    {
+     "w": "volume",
+     "start": 39.9,
+     "end": 40.22
+    },
+    {
+     "w": "você",
+     "start": 40.22,
+     "end": 40.48
+    },
+    {
+     "w": "usa",
+     "start": 40.48,
+     "end": 40.68
+    },
+    {
+     "w": "no",
+     "start": 40.68,
+     "end": 40.78
+    },
+    {
+     "w": "fone?",
+     "start": 40.78,
+     "end": 41.08
+    },
+    {
+     "w": "Comenta",
+     "start": 41.3,
+     "end": 41.6
+    },
+    {
+     "w": "aí!",
+     "start": 41.6,
+     "end": 41.82
+    },
+    {
+     "w": "E",
+     "start": 41.82,
+     "end": 42.22
+    },
+    {
+     "w": "compartilha",
+     "start": 42.22,
+     "end": 42.9
+    },
+    {
+     "w": "com",
+     "start": 42.9,
+     "end": 43.02
+    },
+    {
+     "w": "quem",
+     "start": 43.02,
+     "end": 43.14
+    },
+    {
+     "w": "escuta",
+     "start": 43.14,
+     "end": 43.54
+    },
+    {
+     "w": "tudo",
+     "start": 43.54,
+     "end": 43.98
+    },
+    {
+     "w": "no",
+     "start": 43.98,
+     "end": 44.26
+    },
+    {
+     "w": "último",
+     "start": 44.26,
+     "end": 44.6
+    },
+    {
+     "w": "volume.",
+     "start": 44.6,
+     "end": 45.08
+    },
+    {
+     "w": "Segue",
+     "start": 45.4,
+     "end": 45.72
+    },
+    {
+     "w": "o",
+     "start": 45.72,
+     "end": 45.82
+    },
+    {
+     "w": "@olhaso_3D.",
+     "start": 45.82,
+     "end": 46.22
+    }
+   ]
+  }
+ ]
+}
