@@ -29,3 +29,8 @@ Quiz prende porque o espectador participa: pensa na resposta, quer saber se acer
 - Kit reutilizável em `videos/_kit/` (render.js, kit.js, pessoas.js, scripts/).
 - Estratégia de conteúdo e séries: ver `estrategia/README.md` (pilares, séries de 3 partes, formato de entrega).
 - Antes de renderizar o vídeo completo, SEMPRE gerar quadros de teste de todas as cenas e conferir falhas de imagem (objetos cortados, câmera dentro de objetos, textos sobrepostos, peças sumindo, telas escuras). Só renderizar depois de corrigir.
+
+## Títulos (todo vídeo)
+- Entregar `titulos.txt` com **um título por plataforma** (TikTok, Instagram Reels, YouTube Shorts), cada um já com suas hashtags.
+- Tamanho médio: título curto e chamativo (até ~60 caracteres no YouTube), legenda de 1–2 linhas, **4–6 hashtags** relevantes (no YouTube incluir #shorts). Nada longo demais.
+- Mostrar os títulos também na resposta final, prontos para copiar.
