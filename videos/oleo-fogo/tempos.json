@@ -1,0 +1,916 @@
+{
+ "duration": 55.707,
+ "sentences": [
+  {
+   "text": "Se você jogar água nessa panela, ela vira uma bola de fogo.",
+   "start": 0.0,
+   "end": 3.44,
+   "words": [
+    {
+     "w": "Se",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "w": "você",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "w": "jogar",
+     "start": 0.26,
+     "end": 0.54
+    },
+    {
+     "w": "água",
+     "start": 0.54,
+     "end": 0.9
+    },
+    {
+     "w": "nessa",
+     "start": 0.9,
+     "end": 1.16
+    },
+    {
+     "w": "panela,",
+     "start": 1.16,
+     "end": 1.62
+    },
+    {
+     "w": "ela",
+     "start": 1.82,
+     "end": 1.98
+    },
+    {
+     "w": "vira",
+     "start": 1.98,
+     "end": 2.3
+    },
+    {
+     "w": "uma",
+     "start": 2.3,
+     "end": 2.44
+    },
+    {
+     "w": "bola",
+     "start": 2.44,
+     "end": 2.78
+    },
+    {
+     "w": "de",
+     "start": 2.78,
+     "end": 2.98
+    },
+    {
+     "w": "fogo.",
+     "start": 2.98,
+     "end": 3.44
+    }
+   ]
+  },
+  {
+   "text": "Sabe quando você deixa o óleo esquentando e vai mexer no celular? O óleo passa fácil dos duzentos graus e pode pegar fogo.",
+   "start": 3.64,
+   "end": 10.26,
+   "words": [
+    {
+     "w": "Sabe",
+     "start": 3.64,
+     "end": 3.86
+    },
+    {
+     "w": "quando",
+     "start": 3.86,
+     "end": 4.04
+    },
+    {
+     "w": "você",
+     "start": 4.04,
+     "end": 4.28
+    },
+    {
+     "w": "deixa",
+     "start": 4.28,
+     "end": 4.54
+    },
+    {
+     "w": "o",
+     "start": 4.54,
+     "end": 4.7
+    },
+    {
+     "w": "óleo",
+     "start": 4.7,
+     "end": 4.84
+    },
+    {
+     "w": "esquentando",
+     "start": 4.84,
+     "end": 5.36
+    },
+    {
+     "w": "e",
+     "start": 5.36,
+     "end": 5.58
+    },
+    {
+     "w": "vai",
+     "start": 5.58,
+     "end": 5.68
+    },
+    {
+     "w": "mexer",
+     "start": 5.68,
+     "end": 5.98
+    },
+    {
+     "w": "no",
+     "start": 5.98,
+     "end": 6.12
+    },
+    {
+     "w": "celular?",
+     "start": 6.12,
+     "end": 6.46
+    },
+    {
+     "w": "O",
+     "start": 6.8,
+     "end": 6.94
+    },
+    {
+     "w": "óleo",
+     "start": 6.94,
+     "end": 7.16
+    },
+    {
+     "w": "passa",
+     "start": 7.16,
+     "end": 7.4
+    },
+    {
+     "w": "fácil",
+     "start": 7.4,
+     "end": 7.94
+    },
+    {
+     "w": "dos",
+     "start": 7.94,
+     "end": 8.14
+    },
+    {
+     "w": "duzentos",
+     "start": 8.14,
+     "end": 8.54
+    },
+    {
+     "w": "graus",
+     "start": 8.54,
+     "end": 9.12
+    },
+    {
+     "w": "e",
+     "start": 9.12,
+     "end": 9.3
+    },
+    {
+     "w": "pode",
+     "start": 9.3,
+     "end": 9.54
+    },
+    {
+     "w": "pegar",
+     "start": 9.54,
+     "end": 9.8
+    },
+    {
+     "w": "fogo.",
+     "start": 9.8,
+     "end": 10.26
+    }
+   ]
+  },
+  {
+   "text": "E aí vem o instinto: jogar água. Erro grave.",
+   "start": 10.46,
+   "end": 13.64,
+   "words": [
+    {
+     "w": "E",
+     "start": 10.46,
+     "end": 10.58
+    },
+    {
+     "w": "aí",
+     "start": 10.58,
+     "end": 10.78
+    },
+    {
+     "w": "vem",
+     "start": 10.78,
+     "end": 10.98
+    },
+    {
+     "w": "o",
+     "start": 10.98,
+     "end": 11.1
+    },
+    {
+     "w": "instinto:",
+     "start": 11.1,
+     "end": 11.5
+    },
+    {
+     "w": "jogar",
+     "start": 11.94,
+     "end": 12.24
+    },
+    {
+     "w": "água.",
+     "start": 12.24,
+     "end": 12.54
+    },
+    {
+     "w": "Erro",
+     "start": 12.84,
+     "end": 13.16
+    },
+    {
+     "w": "grave.",
+     "start": 13.16,
+     "end": 13.64
+    }
+   ]
+  },
+  {
+   "text": "A água é mais pesada, afunda no óleo e vira vapor na hora. E o vapor ocupa mais de mil e setecentas vezes o espaço da água.",
+   "start": 14.02,
+   "end": 21.72,
+   "words": [
+    {
+     "w": "A",
+     "start": 14.02,
+     "end": 14.12
+    },
+    {
+     "w": "água",
+     "start": 14.12,
+     "end": 14.42
+    },
+    {
+     "w": "é",
+     "start": 14.42,
+     "end": 14.52
+    },
+    {
+     "w": "mais",
+     "start": 14.52,
+     "end": 14.72
+    },
+    {
+     "w": "pesada,",
+     "start": 14.72,
+     "end": 15.26
+    },
+    {
+     "w": "afunda",
+     "start": 15.58,
+     "end": 15.94
+    },
+    {
+     "w": "no",
+     "start": 15.94,
+     "end": 16.14
+    },
+    {
+     "w": "óleo",
+     "start": 16.14,
+     "end": 16.42
+    },
+    {
+     "w": "e",
+     "start": 16.42,
+     "end": 16.66
+    },
+    {
+     "w": "vira",
+     "start": 16.66,
+     "end": 16.88
+    },
+    {
+     "w": "vapor",
+     "start": 16.88,
+     "end": 17.16
+    },
+    {
+     "w": "na",
+     "start": 17.16,
+     "end": 17.46
+    },
+    {
+     "w": "hora.",
+     "start": 17.46,
+     "end": 17.78
+    },
+    {
+     "w": "E",
+     "start": 18.1,
+     "end": 18.18
+    },
+    {
+     "w": "o",
+     "start": 18.18,
+     "end": 18.22
+    },
+    {
+     "w": "vapor",
+     "start": 18.22,
+     "end": 18.5
+    },
+    {
+     "w": "ocupa",
+     "start": 18.5,
+     "end": 18.96
+    },
+    {
+     "w": "mais",
+     "start": 18.96,
+     "end": 19.2
+    },
+    {
+     "w": "de",
+     "start": 19.2,
+     "end": 19.38
+    },
+    {
+     "w": "mil",
+     "start": 19.38,
+     "end": 19.573
+    },
+    {
+     "w": "e",
+     "start": 19.573,
+     "end": 19.767
+    },
+    {
+     "w": "setecentas",
+     "start": 19.767,
+     "end": 19.96
+    },
+    {
+     "w": "vezes",
+     "start": 19.96,
+     "end": 20.74
+    },
+    {
+     "w": "o",
+     "start": 20.74,
+     "end": 20.94
+    },
+    {
+     "w": "espaço",
+     "start": 20.94,
+     "end": 21.24
+    },
+    {
+     "w": "da",
+     "start": 21.24,
+     "end": 21.44
+    },
+    {
+     "w": "água.",
+     "start": 21.44,
+     "end": 21.72
+    }
+   ]
+  },
+  {
+   "text": "Essa expansão explode pra cima e arremessa gotas de óleo em chamas por toda a cozinha. Forma uma bola de fogo em menos de um segundo.",
+   "start": 21.96,
+   "end": 29.54,
+   "words": [
+    {
+     "w": "Essa",
+     "start": 21.96,
+     "end": 22.16
+    },
+    {
+     "w": "expansão",
+     "start": 22.16,
+     "end": 22.64
+    },
+    {
+     "w": "explode",
+     "start": 22.64,
+     "end": 23.14
+    },
+    {
+     "w": "pra",
+     "start": 23.14,
+     "end": 23.4
+    },
+    {
+     "w": "cima",
+     "start": 23.4,
+     "end": 23.7
+    },
+    {
+     "w": "e",
+     "start": 23.7,
+     "end": 24.02
+    },
+    {
+     "w": "arremessa",
+     "start": 24.02,
+     "end": 24.44
+    },
+    {
+     "w": "gotas",
+     "start": 24.44,
+     "end": 24.92
+    },
+    {
+     "w": "de",
+     "start": 24.92,
+     "end": 25.06
+    },
+    {
+     "w": "óleo",
+     "start": 25.06,
+     "end": 25.28
+    },
+    {
+     "w": "em",
+     "start": 25.28,
+     "end": 25.4
+    },
+    {
+     "w": "chamas",
+     "start": 25.4,
+     "end": 25.8
+    },
+    {
+     "w": "por",
+     "start": 25.8,
+     "end": 25.98
+    },
+    {
+     "w": "toda",
+     "start": 25.98,
+     "end": 26.28
+    },
+    {
+     "w": "a",
+     "start": 26.28,
+     "end": 26.44
+    },
+    {
+     "w": "cozinha.",
+     "start": 26.44,
+     "end": 26.8
+    },
+    {
+     "w": "Forma",
+     "start": 27.06,
+     "end": 27.32
+    },
+    {
+     "w": "uma",
+     "start": 27.32,
+     "end": 27.46
+    },
+    {
+     "w": "bola",
+     "start": 27.46,
+     "end": 27.74
+    },
+    {
+     "w": "de",
+     "start": 27.74,
+     "end": 27.9
+    },
+    {
+     "w": "fogo",
+     "start": 27.9,
+     "end": 28.3
+    },
+    {
+     "w": "em",
+     "start": 28.3,
+     "end": 28.44
+    },
+    {
+     "w": "menos",
+     "start": 28.44,
+     "end": 28.7
+    },
+    {
+     "w": "de",
+     "start": 28.7,
+     "end": 28.94
+    },
+    {
+     "w": "um",
+     "start": 28.94,
+     "end": 29.1
+    },
+    {
+     "w": "segundo.",
+     "start": 29.1,
+     "end": 29.54
+    }
+   ]
+  },
+  {
+   "text": "O certo é: desliga o fogo, se der pra alcançar com segurança. Depois abafa com uma tampa ou um pano úmido bem torcido. Sem fogo, sem ar, a chama apaga.",
+   "start": 29.54,
+   "end": 39.56,
+   "words": [
+    {
+     "w": "O",
+     "start": 29.54,
+     "end": 29.96
+    },
+    {
+     "w": "certo",
+     "start": 29.96,
+     "end": 30.24
+    },
+    {
+     "w": "é:",
+     "start": 30.24,
+     "end": 30.52
+    },
+    {
+     "w": "desliga",
+     "start": 30.52,
+     "end": 31.3
+    },
+    {
+     "w": "o",
+     "start": 31.3,
+     "end": 31.44
+    },
+    {
+     "w": "fogo,",
+     "start": 31.44,
+     "end": 31.88
+    },
+    {
+     "w": "se",
+     "start": 32.02,
+     "end": 32.12
+    },
+    {
+     "w": "der",
+     "start": 32.12,
+     "end": 32.28
+    },
+    {
+     "w": "pra",
+     "start": 32.28,
+     "end": 32.4
+    },
+    {
+     "w": "alcançar",
+     "start": 32.4,
+     "end": 32.78
+    },
+    {
+     "w": "com",
+     "start": 32.78,
+     "end": 32.92
+    },
+    {
+     "w": "segurança.",
+     "start": 32.92,
+     "end": 33.28
+    },
+    {
+     "w": "Depois",
+     "start": 33.7,
+     "end": 33.94
+    },
+    {
+     "w": "abafa",
+     "start": 34.22,
+     "end": 34.64
+    },
+    {
+     "w": "com",
+     "start": 34.64,
+     "end": 34.82
+    },
+    {
+     "w": "uma",
+     "start": 34.82,
+     "end": 34.96
+    },
+    {
+     "w": "tampa",
+     "start": 34.96,
+     "end": 35.46
+    },
+    {
+     "w": "ou",
+     "start": 35.46,
+     "end": 35.66
+    },
+    {
+     "w": "um",
+     "start": 35.66,
+     "end": 35.74
+    },
+    {
+     "w": "pano",
+     "start": 35.74,
+     "end": 36.02
+    },
+    {
+     "w": "úmido",
+     "start": 36.02,
+     "end": 36.28
+    },
+    {
+     "w": "bem",
+     "start": 36.28,
+     "end": 36.54
+    },
+    {
+     "w": "torcido.",
+     "start": 36.54,
+     "end": 37.0
+    },
+    {
+     "w": "Sem",
+     "start": 37.26,
+     "end": 37.48
+    },
+    {
+     "w": "fogo,",
+     "start": 37.48,
+     "end": 38.0
+    },
+    {
+     "w": "sem",
+     "start": 38.2,
+     "end": 38.32
+    },
+    {
+     "w": "ar,",
+     "start": 38.32,
+     "end": 38.58
+    },
+    {
+     "w": "a",
+     "start": 38.86,
+     "end": 38.94
+    },
+    {
+     "w": "chama",
+     "start": 38.94,
+     "end": 39.14
+    },
+    {
+     "w": "apaga.",
+     "start": 39.14,
+     "end": 39.56
+    }
+   ]
+  },
+  {
+   "text": "E nunca tira a panela do lugar. Se o fogo sair do controle, sai da cozinha e liga cento e noventa e três, os Bombeiros.",
+   "start": 39.56,
+   "end": 46.6,
+   "words": [
+    {
+     "w": "E",
+     "start": 39.56,
+     "end": 39.94
+    },
+    {
+     "w": "nunca",
+     "start": 39.94,
+     "end": 40.3
+    },
+    {
+     "w": "tira",
+     "start": 40.3,
+     "end": 40.76
+    },
+    {
+     "w": "a",
+     "start": 40.76,
+     "end": 40.82
+    },
+    {
+     "w": "panela",
+     "start": 40.82,
+     "end": 41.16
+    },
+    {
+     "w": "do",
+     "start": 41.16,
+     "end": 41.26
+    },
+    {
+     "w": "lugar.",
+     "start": 41.26,
+     "end": 41.54
+    },
+    {
+     "w": "Se",
+     "start": 41.88,
+     "end": 41.96
+    },
+    {
+     "w": "o",
+     "start": 41.96,
+     "end": 42.04
+    },
+    {
+     "w": "fogo",
+     "start": 42.04,
+     "end": 42.36
+    },
+    {
+     "w": "sair",
+     "start": 42.36,
+     "end": 42.56
+    },
+    {
+     "w": "do",
+     "start": 42.56,
+     "end": 42.68
+    },
+    {
+     "w": "controle,",
+     "start": 42.68,
+     "end": 43.08
+    },
+    {
+     "w": "sai",
+     "start": 43.36,
+     "end": 43.66
+    },
+    {
+     "w": "da",
+     "start": 43.66,
+     "end": 43.76
+    },
+    {
+     "w": "cozinha",
+     "start": 43.76,
+     "end": 44.22
+    },
+    {
+     "w": "e",
+     "start": 44.22,
+     "end": 44.5
+    },
+    {
+     "w": "liga",
+     "start": 44.5,
+     "end": 44.74
+    },
+    {
+     "w": "cento",
+     "start": 44.74,
+     "end": 45.004
+    },
+    {
+     "w": "e",
+     "start": 45.004,
+     "end": 45.268
+    },
+    {
+     "w": "noventa",
+     "start": 45.268,
+     "end": 45.532
+    },
+    {
+     "w": "e",
+     "start": 45.532,
+     "end": 45.796
+    },
+    {
+     "w": "três,",
+     "start": 45.796,
+     "end": 46.06
+    },
+    {
+     "w": "os",
+     "start": 46.06,
+     "end": 46.18
+    },
+    {
+     "w": "Bombeiros.",
+     "start": 46.18,
+     "end": 46.6
+    }
+   ]
+  },
+  {
+   "text": "Você sabia disso? Compartilha com quem cozinha na sua casa, isso pode evitar um acidente. E segue o @olhaso_3D.",
+   "start": 46.98,
+   "end": 52.64,
+   "words": [
+    {
+     "w": "Você",
+     "start": 46.98,
+     "end": 47.16
+    },
+    {
+     "w": "sabia",
+     "start": 47.16,
+     "end": 47.48
+    },
+    {
+     "w": "disso?",
+     "start": 47.48,
+     "end": 47.76
+    },
+    {
+     "w": "Compartilha",
+     "start": 48.08,
+     "end": 48.6
+    },
+    {
+     "w": "com",
+     "start": 48.6,
+     "end": 48.72
+    },
+    {
+     "w": "quem",
+     "start": 48.72,
+     "end": 48.86
+    },
+    {
+     "w": "cozinha",
+     "start": 48.86,
+     "end": 49.28
+    },
+    {
+     "w": "na",
+     "start": 49.28,
+     "end": 49.38
+    },
+    {
+     "w": "sua",
+     "start": 49.38,
+     "end": 49.52
+    },
+    {
+     "w": "casa,",
+     "start": 49.52,
+     "end": 49.82
+    },
+    {
+     "w": "isso",
+     "start": 50.14,
+     "end": 50.24
+    },
+    {
+     "w": "pode",
+     "start": 50.24,
+     "end": 50.5
+    },
+    {
+     "w": "evitar",
+     "start": 50.5,
+     "end": 50.86
+    },
+    {
+     "w": "um",
+     "start": 50.86,
+     "end": 51.0
+    },
+    {
+     "w": "acidente.",
+     "start": 51.0,
+     "end": 51.34
+    },
+    {
+     "w": "E",
+     "start": 51.74,
+     "end": 51.84
+    },
+    {
+     "w": "segue",
+     "start": 51.84,
+     "end": 52.08
+    },
+    {
+     "w": "o",
+     "start": 52.08,
+     "end": 52.24
+    },
+    {
+     "w": "@olhaso_3D.",
+     "start": 52.24,
+     "end": 52.64
+    }
+   ]
+  }
+ ]
+}
