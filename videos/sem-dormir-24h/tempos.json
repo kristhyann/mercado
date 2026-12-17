@@ -1,0 +1,900 @@
+{
+ "duration": 57.068,
+ "sentences": [
+  {
+   "text": "Ficar vinte e quatro horas sem dormir deixa seu cérebro como se você tivesse bebido.",
+   "start": 0.0,
+   "end": 4.22,
+   "words": [
+    {
+     "w": "Ficar",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "w": "vinte",
+     "start": 0.22,
+     "end": 0.58
+    },
+    {
+     "w": "e",
+     "start": 0.58,
+     "end": 0.7
+    },
+    {
+     "w": "quatro",
+     "start": 0.7,
+     "end": 0.82
+    },
+    {
+     "w": "horas",
+     "start": 0.82,
+     "end": 1.2
+    },
+    {
+     "w": "sem",
+     "start": 1.2,
+     "end": 1.38
+    },
+    {
+     "w": "dormir",
+     "start": 1.38,
+     "end": 1.76
+    },
+    {
+     "w": "deixa",
+     "start": 1.76,
+     "end": 2.16
+    },
+    {
+     "w": "seu",
+     "start": 2.16,
+     "end": 2.36
+    },
+    {
+     "w": "cérebro",
+     "start": 2.36,
+     "end": 2.76
+    },
+    {
+     "w": "como",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "w": "se",
+     "start": 2.94,
+     "end": 3.08
+    },
+    {
+     "w": "você",
+     "start": 3.08,
+     "end": 3.3
+    },
+    {
+     "w": "tivesse",
+     "start": 3.3,
+     "end": 3.54
+    },
+    {
+     "w": "bebido.",
+     "start": 3.54,
+     "end": 4.22
+    }
+   ]
+  },
+  {
+   "text": "Sabe aquela noite que você virou maratonando série? Olha o que acontece, hora por hora.",
+   "start": 4.56,
+   "end": 8.56,
+   "words": [
+    {
+     "w": "Sabe",
+     "start": 4.56,
+     "end": 4.74
+    },
+    {
+     "w": "aquela",
+     "start": 4.74,
+     "end": 4.92
+    },
+    {
+     "w": "noite",
+     "start": 4.92,
+     "end": 5.16
+    },
+    {
+     "w": "que",
+     "start": 5.16,
+     "end": 5.32
+    },
+    {
+     "w": "você",
+     "start": 5.32,
+     "end": 5.52
+    },
+    {
+     "w": "virou",
+     "start": 5.52,
+     "end": 5.74
+    },
+    {
+     "w": "maratonando",
+     "start": 5.74,
+     "end": 6.18
+    },
+    {
+     "w": "série?",
+     "start": 6.18,
+     "end": 6.5
+    },
+    {
+     "w": "Olha",
+     "start": 6.9,
+     "end": 7.02
+    },
+    {
+     "w": "o",
+     "start": 7.02,
+     "end": 7.12
+    },
+    {
+     "w": "que",
+     "start": 7.12,
+     "end": 7.14
+    },
+    {
+     "w": "acontece,",
+     "start": 7.14,
+     "end": 7.54
+    },
+    {
+     "w": "hora",
+     "start": 7.92,
+     "end": 8.12
+    },
+    {
+     "w": "por",
+     "start": 8.12,
+     "end": 8.32
+    },
+    {
+     "w": "hora.",
+     "start": 8.32,
+     "end": 8.56
+    }
+   ]
+  },
+  {
+   "text": "Dezesseis horas acordado: ainda tá tudo normal.",
+   "start": 8.56,
+   "end": 11.42,
+   "words": [
+    {
+     "w": "Dezesseis",
+     "start": 8.56,
+     "end": 9.24
+    },
+    {
+     "w": "horas",
+     "start": 9.24,
+     "end": 9.58
+    },
+    {
+     "w": "acordado:",
+     "start": 9.58,
+     "end": 10.22
+    },
+    {
+     "w": "ainda",
+     "start": 10.38,
+     "end": 10.68
+    },
+    {
+     "w": "tá",
+     "start": 10.68,
+     "end": 10.86
+    },
+    {
+     "w": "tudo",
+     "start": 10.86,
+     "end": 11.08
+    },
+    {
+     "w": "normal.",
+     "start": 11.08,
+     "end": 11.42
+    }
+   ]
+  },
+  {
+   "text": "Dezoito horas: a atenção começa a cair, e o seu tempo de reação já fica parecido com o de quem bebeu.",
+   "start": 11.42,
+   "end": 17.4,
+   "words": [
+    {
+     "w": "Dezoito",
+     "start": 11.42,
+     "end": 12.18
+    },
+    {
+     "w": "horas:",
+     "start": 12.18,
+     "end": 12.56
+    },
+    {
+     "w": "a",
+     "start": 12.98,
+     "end": 13.06
+    },
+    {
+     "w": "atenção",
+     "start": 13.06,
+     "end": 13.46
+    },
+    {
+     "w": "começa",
+     "start": 13.46,
+     "end": 13.9
+    },
+    {
+     "w": "a",
+     "start": 13.9,
+     "end": 14.12
+    },
+    {
+     "w": "cair,",
+     "start": 14.12,
+     "end": 14.4
+    },
+    {
+     "w": "e",
+     "start": 14.4,
+     "end": 14.76
+    },
+    {
+     "w": "o",
+     "start": 14.76,
+     "end": 14.84
+    },
+    {
+     "w": "seu",
+     "start": 14.84,
+     "end": 14.92
+    },
+    {
+     "w": "tempo",
+     "start": 14.92,
+     "end": 15.18
+    },
+    {
+     "w": "de",
+     "start": 15.18,
+     "end": 15.3
+    },
+    {
+     "w": "reação",
+     "start": 15.3,
+     "end": 15.68
+    },
+    {
+     "w": "já",
+     "start": 15.68,
+     "end": 15.86
+    },
+    {
+     "w": "fica",
+     "start": 15.86,
+     "end": 16.04
+    },
+    {
+     "w": "parecido",
+     "start": 16.04,
+     "end": 16.5
+    },
+    {
+     "w": "com",
+     "start": 16.5,
+     "end": 16.68
+    },
+    {
+     "w": "o",
+     "start": 16.68,
+     "end": 16.74
+    },
+    {
+     "w": "de",
+     "start": 16.74,
+     "end": 16.8
+    },
+    {
+     "w": "quem",
+     "start": 16.8,
+     "end": 16.96
+    },
+    {
+     "w": "bebeu.",
+     "start": 16.96,
+     "end": 17.4
+    }
+   ]
+  },
+  {
+   "text": "Vinte horas: bate uma fome absurda, principalmente de doce e fritura. O hormônio da fome sobe, e o da saciedade cai.",
+   "start": 17.4,
+   "end": 25.02,
+   "words": [
+    {
+     "w": "Vinte",
+     "start": 17.4,
+     "end": 17.88
+    },
+    {
+     "w": "horas:",
+     "start": 17.88,
+     "end": 18.26
+    },
+    {
+     "w": "bate",
+     "start": 18.68,
+     "end": 18.94
+    },
+    {
+     "w": "uma",
+     "start": 18.94,
+     "end": 19.1
+    },
+    {
+     "w": "fome",
+     "start": 19.1,
+     "end": 19.38
+    },
+    {
+     "w": "absurda,",
+     "start": 19.38,
+     "end": 20.16
+    },
+    {
+     "w": "principalmente",
+     "start": 20.3,
+     "end": 20.76
+    },
+    {
+     "w": "de",
+     "start": 20.76,
+     "end": 21.1
+    },
+    {
+     "w": "doce",
+     "start": 21.1,
+     "end": 21.54
+    },
+    {
+     "w": "e",
+     "start": 21.54,
+     "end": 21.68
+    },
+    {
+     "w": "fritura.",
+     "start": 21.68,
+     "end": 22.16
+    },
+    {
+     "w": "O",
+     "start": 22.48,
+     "end": 22.58
+    },
+    {
+     "w": "hormônio",
+     "start": 22.58,
+     "end": 22.9
+    },
+    {
+     "w": "da",
+     "start": 22.9,
+     "end": 23.04
+    },
+    {
+     "w": "fome",
+     "start": 23.04,
+     "end": 23.28
+    },
+    {
+     "w": "sobe,",
+     "start": 23.28,
+     "end": 23.78
+    },
+    {
+     "w": "e",
+     "start": 23.78,
+     "end": 24.0
+    },
+    {
+     "w": "o",
+     "start": 24.0,
+     "end": 24.06
+    },
+    {
+     "w": "da",
+     "start": 24.06,
+     "end": 24.14
+    },
+    {
+     "w": "saciedade",
+     "start": 24.14,
+     "end": 24.66
+    },
+    {
+     "w": "cai.",
+     "start": 24.66,
+     "end": 25.02
+    }
+   ]
+  },
+  {
+   "text": "Vinte e duas horas: o humor desaba. Qualquer coisinha irrita.",
+   "start": 25.02,
+   "end": 29.32,
+   "words": [
+    {
+     "w": "Vinte",
+     "start": 25.02,
+     "end": 25.253
+    },
+    {
+     "w": "e",
+     "start": 25.253,
+     "end": 25.487
+    },
+    {
+     "w": "duas",
+     "start": 25.487,
+     "end": 25.72
+    },
+    {
+     "w": "horas:",
+     "start": 25.72,
+     "end": 26.22
+    },
+    {
+     "w": "o",
+     "start": 26.7,
+     "end": 26.76
+    },
+    {
+     "w": "humor",
+     "start": 26.76,
+     "end": 27.04
+    },
+    {
+     "w": "desaba.",
+     "start": 27.04,
+     "end": 27.7
+    },
+    {
+     "w": "Qualquer",
+     "start": 28.04,
+     "end": 28.32
+    },
+    {
+     "w": "coisinha",
+     "start": 28.32,
+     "end": 28.9
+    },
+    {
+     "w": "irrita.",
+     "start": 28.9,
+     "end": 29.32
+    }
+   ]
+  },
+  {
+   "text": "Vinte e quatro horas: começam os microcochilos. O cérebro desliga por alguns segundos, sem você perceber. Se estiver dirigindo, é perigo de verdade.",
+   "start": 29.32,
+   "end": 38.28,
+   "words": [
+    {
+     "w": "Vinte",
+     "start": 29.32,
+     "end": 29.54
+    },
+    {
+     "w": "e",
+     "start": 29.54,
+     "end": 29.76
+    },
+    {
+     "w": "quatro",
+     "start": 29.76,
+     "end": 29.98
+    },
+    {
+     "w": "horas:",
+     "start": 29.98,
+     "end": 30.52
+    },
+    {
+     "w": "começam",
+     "start": 30.86,
+     "end": 31.48
+    },
+    {
+     "w": "os",
+     "start": 31.48,
+     "end": 31.6
+    },
+    {
+     "w": "microcochilos.",
+     "start": 31.6,
+     "end": 32.98
+    },
+    {
+     "w": "O",
+     "start": 32.98,
+     "end": 33.04
+    },
+    {
+     "w": "cérebro",
+     "start": 33.04,
+     "end": 33.38
+    },
+    {
+     "w": "desliga",
+     "start": 33.38,
+     "end": 33.86
+    },
+    {
+     "w": "por",
+     "start": 33.86,
+     "end": 34.02
+    },
+    {
+     "w": "alguns",
+     "start": 34.02,
+     "end": 34.26
+    },
+    {
+     "w": "segundos,",
+     "start": 34.26,
+     "end": 34.72
+    },
+    {
+     "w": "sem",
+     "start": 34.72,
+     "end": 35.1
+    },
+    {
+     "w": "você",
+     "start": 35.1,
+     "end": 35.32
+    },
+    {
+     "w": "perceber.",
+     "start": 35.32,
+     "end": 35.72
+    },
+    {
+     "w": "Se",
+     "start": 36.14,
+     "end": 36.24
+    },
+    {
+     "w": "estiver",
+     "start": 36.24,
+     "end": 36.48
+    },
+    {
+     "w": "dirigindo,",
+     "start": 36.48,
+     "end": 37.1
+    },
+    {
+     "w": "é",
+     "start": 37.24,
+     "end": 37.3
+    },
+    {
+     "w": "perigo",
+     "start": 37.3,
+     "end": 37.66
+    },
+    {
+     "w": "de",
+     "start": 37.66,
+     "end": 37.86
+    },
+    {
+     "w": "verdade.",
+     "start": 37.86,
+     "end": 38.28
+    }
+   ]
+  },
+  {
+   "text": "Pesquisas mostram que vinte e quatro horas acordado prejudica o cérebro como um nível de álcool acima do permitido pra dirigir em muitos países.",
+   "start": 38.76,
+   "end": 45.64,
+   "words": [
+    {
+     "w": "Pesquisas",
+     "start": 38.76,
+     "end": 39.16
+    },
+    {
+     "w": "mostram",
+     "start": 39.16,
+     "end": 39.66
+    },
+    {
+     "w": "que",
+     "start": 39.66,
+     "end": 39.8
+    },
+    {
+     "w": "vinte",
+     "start": 39.8,
+     "end": 39.907
+    },
+    {
+     "w": "e",
+     "start": 39.907,
+     "end": 40.013
+    },
+    {
+     "w": "quatro",
+     "start": 40.013,
+     "end": 40.12
+    },
+    {
+     "w": "horas",
+     "start": 40.12,
+     "end": 40.56
+    },
+    {
+     "w": "acordado",
+     "start": 40.56,
+     "end": 41.16
+    },
+    {
+     "w": "prejudica",
+     "start": 41.16,
+     "end": 41.66
+    },
+    {
+     "w": "o",
+     "start": 41.66,
+     "end": 41.76
+    },
+    {
+     "w": "cérebro",
+     "start": 41.76,
+     "end": 42.16
+    },
+    {
+     "w": "como",
+     "start": 42.16,
+     "end": 42.32
+    },
+    {
+     "w": "um",
+     "start": 42.32,
+     "end": 42.46
+    },
+    {
+     "w": "nível",
+     "start": 42.46,
+     "end": 42.68
+    },
+    {
+     "w": "de",
+     "start": 42.68,
+     "end": 42.88
+    },
+    {
+     "w": "álcool",
+     "start": 42.88,
+     "end": 43.18
+    },
+    {
+     "w": "acima",
+     "start": 43.18,
+     "end": 43.66
+    },
+    {
+     "w": "do",
+     "start": 43.66,
+     "end": 43.76
+    },
+    {
+     "w": "permitido",
+     "start": 43.76,
+     "end": 44.24
+    },
+    {
+     "w": "pra",
+     "start": 44.24,
+     "end": 44.38
+    },
+    {
+     "w": "dirigir",
+     "start": 44.38,
+     "end": 44.8
+    },
+    {
+     "w": "em",
+     "start": 44.8,
+     "end": 44.9
+    },
+    {
+     "w": "muitos",
+     "start": 44.9,
+     "end": 45.12
+    },
+    {
+     "w": "países.",
+     "start": 45.12,
+     "end": 45.64
+    }
+   ]
+  },
+  {
+   "text": "A boa notícia: uma boa noite de sono já recupera boa parte disso.",
+   "start": 46.12,
+   "end": 49.84,
+   "words": [
+    {
+     "w": "A",
+     "start": 46.12,
+     "end": 46.18
+    },
+    {
+     "w": "boa",
+     "start": 46.18,
+     "end": 46.34
+    },
+    {
+     "w": "notícia:",
+     "start": 46.34,
+     "end": 46.82
+    },
+    {
+     "w": "uma",
+     "start": 47.12,
+     "end": 47.3
+    },
+    {
+     "w": "boa",
+     "start": 47.3,
+     "end": 47.56
+    },
+    {
+     "w": "noite",
+     "start": 47.56,
+     "end": 47.82
+    },
+    {
+     "w": "de",
+     "start": 47.82,
+     "end": 47.98
+    },
+    {
+     "w": "sono",
+     "start": 47.98,
+     "end": 48.26
+    },
+    {
+     "w": "já",
+     "start": 48.26,
+     "end": 48.44
+    },
+    {
+     "w": "recupera",
+     "start": 48.44,
+     "end": 48.9
+    },
+    {
+     "w": "boa",
+     "start": 48.9,
+     "end": 49.14
+    },
+    {
+     "w": "parte",
+     "start": 49.14,
+     "end": 49.48
+    },
+    {
+     "w": "disso.",
+     "start": 49.48,
+     "end": 49.84
+    }
+   ]
+  },
+  {
+   "text": "Qual foi o máximo que você já ficou sem dormir? Comenta aí! E segue o @olhaso_3D.",
+   "start": 50.12,
+   "end": 54.08,
+   "words": [
+    {
+     "w": "Qual",
+     "start": 50.12,
+     "end": 50.26
+    },
+    {
+     "w": "foi",
+     "start": 50.26,
+     "end": 50.48
+    },
+    {
+     "w": "o",
+     "start": 50.48,
+     "end": 50.54
+    },
+    {
+     "w": "máximo",
+     "start": 50.54,
+     "end": 50.9
+    },
+    {
+     "w": "que",
+     "start": 50.9,
+     "end": 51.1
+    },
+    {
+     "w": "você",
+     "start": 51.1,
+     "end": 51.3
+    },
+    {
+     "w": "já",
+     "start": 51.3,
+     "end": 51.44
+    },
+    {
+     "w": "ficou",
+     "start": 51.44,
+     "end": 51.64
+    },
+    {
+     "w": "sem",
+     "start": 51.64,
+     "end": 51.8
+    },
+    {
+     "w": "dormir?",
+     "start": 51.8,
+     "end": 52.0
+    },
+    {
+     "w": "Comenta",
+     "start": 52.4,
+     "end": 52.68
+    },
+    {
+     "w": "aí!",
+     "start": 52.68,
+     "end": 52.88
+    },
+    {
+     "w": "E",
+     "start": 52.88,
+     "end": 53.32
+    },
+    {
+     "w": "segue",
+     "start": 53.32,
+     "end": 53.56
+    },
+    {
+     "w": "o",
+     "start": 53.56,
+     "end": 53.68
+    },
+    {
+     "w": "@olhaso_3D.",
+     "start": 53.68,
+     "end": 54.08
+    }
+   ]
+  }
+ ]
+}
