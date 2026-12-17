@@ -1,0 +1,657 @@
+{
+ "duration": 41.754,
+ "sentences": [
+  {
+   "text": "Você descongela a carne em cima da pia? Então para, porque você tá alimentando bactéria sem saber.",
+   "start": 0.16,
+   "end": 5.72,
+   "words": [
+    {
+     "w": "Você",
+     "start": 0.16,
+     "end": 0.16
+    },
+    {
+     "w": "descongela",
+     "start": 0.16,
+     "end": 0.8
+    },
+    {
+     "w": "a",
+     "start": 0.8,
+     "end": 0.98
+    },
+    {
+     "w": "carne",
+     "start": 0.98,
+     "end": 1.22
+    },
+    {
+     "w": "em",
+     "start": 1.22,
+     "end": 1.4
+    },
+    {
+     "w": "cima",
+     "start": 1.4,
+     "end": 1.58
+    },
+    {
+     "w": "da",
+     "start": 1.58,
+     "end": 1.72
+    },
+    {
+     "w": "pia?",
+     "start": 1.72,
+     "end": 2.04
+    },
+    {
+     "w": "Então",
+     "start": 2.38,
+     "end": 2.66
+    },
+    {
+     "w": "para,",
+     "start": 2.66,
+     "end": 3.08
+    },
+    {
+     "w": "porque",
+     "start": 3.4,
+     "end": 3.58
+    },
+    {
+     "w": "você",
+     "start": 3.58,
+     "end": 3.78
+    },
+    {
+     "w": "tá",
+     "start": 3.78,
+     "end": 3.98
+    },
+    {
+     "w": "alimentando",
+     "start": 3.98,
+     "end": 4.46
+    },
+    {
+     "w": "bactéria",
+     "start": 4.46,
+     "end": 5.02
+    },
+    {
+     "w": "sem",
+     "start": 5.02,
+     "end": 5.36
+    },
+    {
+     "w": "saber.",
+     "start": 5.36,
+     "end": 5.72
+    }
+   ]
+  },
+  {
+   "text": "Por fora, a carne esquenta rápido e entra na temperatura perfeita pras bactérias se multiplicarem.",
+   "start": 6.1,
+   "end": 11.14,
+   "words": [
+    {
+     "w": "Por",
+     "start": 6.1,
+     "end": 6.24
+    },
+    {
+     "w": "fora,",
+     "start": 6.24,
+     "end": 6.62
+    },
+    {
+     "w": "a",
+     "start": 6.82,
+     "end": 6.82
+    },
+    {
+     "w": "carne",
+     "start": 6.82,
+     "end": 7.06
+    },
+    {
+     "w": "esquenta",
+     "start": 7.06,
+     "end": 7.4
+    },
+    {
+     "w": "rápido",
+     "start": 7.4,
+     "end": 7.82
+    },
+    {
+     "w": "e",
+     "start": 7.82,
+     "end": 8.22
+    },
+    {
+     "w": "entra",
+     "start": 8.22,
+     "end": 8.44
+    },
+    {
+     "w": "na",
+     "start": 8.44,
+     "end": 8.56
+    },
+    {
+     "w": "temperatura",
+     "start": 8.56,
+     "end": 9.0
+    },
+    {
+     "w": "perfeita",
+     "start": 9.0,
+     "end": 9.8
+    },
+    {
+     "w": "pras",
+     "start": 9.8,
+     "end": 10.04
+    },
+    {
+     "w": "bactérias",
+     "start": 10.04,
+     "end": 10.48
+    },
+    {
+     "w": "se",
+     "start": 10.48,
+     "end": 10.58
+    },
+    {
+     "w": "multiplicarem.",
+     "start": 10.58,
+     "end": 11.14
+    }
+   ]
+  },
+  {
+   "text": "Por dentro, ela continua congelada. Ou seja, a superfície vira uma festa, enquanto o meio ainda tá duro de gelo.",
+   "start": 11.52,
+   "end": 18.5,
+   "words": [
+    {
+     "w": "Por",
+     "start": 11.52,
+     "end": 11.62
+    },
+    {
+     "w": "dentro,",
+     "start": 11.62,
+     "end": 12.0
+    },
+    {
+     "w": "ela",
+     "start": 12.26,
+     "end": 12.36
+    },
+    {
+     "w": "continua",
+     "start": 12.36,
+     "end": 12.92
+    },
+    {
+     "w": "congelada.",
+     "start": 12.92,
+     "end": 13.58
+    },
+    {
+     "w": "Ou",
+     "start": 13.9,
+     "end": 14.0
+    },
+    {
+     "w": "seja,",
+     "start": 14.0,
+     "end": 14.3
+    },
+    {
+     "w": "a",
+     "start": 14.62,
+     "end": 14.68
+    },
+    {
+     "w": "superfície",
+     "start": 14.68,
+     "end": 15.24
+    },
+    {
+     "w": "vira",
+     "start": 15.24,
+     "end": 15.5
+    },
+    {
+     "w": "uma",
+     "start": 15.5,
+     "end": 15.58
+    },
+    {
+     "w": "festa,",
+     "start": 15.58,
+     "end": 16.08
+    },
+    {
+     "w": "enquanto",
+     "start": 16.34,
+     "end": 16.58
+    },
+    {
+     "w": "o",
+     "start": 16.58,
+     "end": 16.58
+    },
+    {
+     "w": "meio",
+     "start": 16.58,
+     "end": 17.04
+    },
+    {
+     "w": "ainda",
+     "start": 17.04,
+     "end": 17.24
+    },
+    {
+     "w": "tá",
+     "start": 17.24,
+     "end": 17.5
+    },
+    {
+     "w": "duro",
+     "start": 17.5,
+     "end": 17.92
+    },
+    {
+     "w": "de",
+     "start": 17.92,
+     "end": 18.06
+    },
+    {
+     "w": "gelo.",
+     "start": 18.06,
+     "end": 18.5
+    }
+   ]
+  },
+  {
+   "text": "E o pior: depois você cozinha achando que resolveu tudo, mas algumas toxinas que essas bactérias produzem nem sempre saem com o fogo.",
+   "start": 18.74,
+   "end": 26.1,
+   "words": [
+    {
+     "w": "E",
+     "start": 18.74,
+     "end": 18.82
+    },
+    {
+     "w": "o",
+     "start": 18.82,
+     "end": 18.9
+    },
+    {
+     "w": "pior:",
+     "start": 18.9,
+     "end": 19.06
+    },
+    {
+     "w": "depois",
+     "start": 19.58,
+     "end": 19.78
+    },
+    {
+     "w": "você",
+     "start": 19.78,
+     "end": 20.04
+    },
+    {
+     "w": "cozinha",
+     "start": 20.04,
+     "end": 20.6
+    },
+    {
+     "w": "achando",
+     "start": 20.6,
+     "end": 20.92
+    },
+    {
+     "w": "que",
+     "start": 20.92,
+     "end": 21.02
+    },
+    {
+     "w": "resolveu",
+     "start": 21.02,
+     "end": 21.48
+    },
+    {
+     "w": "tudo,",
+     "start": 21.48,
+     "end": 21.68
+    },
+    {
+     "w": "mas",
+     "start": 22.08,
+     "end": 22.2
+    },
+    {
+     "w": "algumas",
+     "start": 22.2,
+     "end": 22.48
+    },
+    {
+     "w": "toxinas",
+     "start": 22.48,
+     "end": 23.06
+    },
+    {
+     "w": "que",
+     "start": 23.06,
+     "end": 23.22
+    },
+    {
+     "w": "essas",
+     "start": 23.22,
+     "end": 23.36
+    },
+    {
+     "w": "bactérias",
+     "start": 23.36,
+     "end": 23.82
+    },
+    {
+     "w": "produzem",
+     "start": 23.82,
+     "end": 24.32
+    },
+    {
+     "w": "nem",
+     "start": 24.32,
+     "end": 24.82
+    },
+    {
+     "w": "sempre",
+     "start": 24.82,
+     "end": 25.24
+    },
+    {
+     "w": "saem",
+     "start": 25.24,
+     "end": 25.54
+    },
+    {
+     "w": "com",
+     "start": 25.54,
+     "end": 25.66
+    },
+    {
+     "w": "o",
+     "start": 25.66,
+     "end": 25.66
+    },
+    {
+     "w": "fogo.",
+     "start": 25.66,
+     "end": 26.1
+    }
+   ]
+  },
+  {
+   "text": "O jeito certo é simples. Descongela na geladeira, de um dia pro outro, ou numa tigela com água fria, trocando a água de meia em meia hora.",
+   "start": 26.1,
+   "end": 33.92,
+   "words": [
+    {
+     "w": "O",
+     "start": 26.1,
+     "end": 26.62
+    },
+    {
+     "w": "jeito",
+     "start": 26.62,
+     "end": 26.78
+    },
+    {
+     "w": "certo",
+     "start": 26.78,
+     "end": 27.16
+    },
+    {
+     "w": "é",
+     "start": 27.16,
+     "end": 27.34
+    },
+    {
+     "w": "simples.",
+     "start": 27.34,
+     "end": 27.76
+    },
+    {
+     "w": "Descongela",
+     "start": 28.26,
+     "end": 28.7
+    },
+    {
+     "w": "na",
+     "start": 28.7,
+     "end": 28.84
+    },
+    {
+     "w": "geladeira,",
+     "start": 28.84,
+     "end": 29.4
+    },
+    {
+     "w": "de",
+     "start": 29.52,
+     "end": 29.6
+    },
+    {
+     "w": "um",
+     "start": 29.6,
+     "end": 29.7
+    },
+    {
+     "w": "dia",
+     "start": 29.7,
+     "end": 29.88
+    },
+    {
+     "w": "pro",
+     "start": 29.88,
+     "end": 30.12
+    },
+    {
+     "w": "outro,",
+     "start": 30.12,
+     "end": 30.38
+    },
+    {
+     "w": "ou",
+     "start": 30.6,
+     "end": 30.76
+    },
+    {
+     "w": "numa",
+     "start": 30.76,
+     "end": 30.9
+    },
+    {
+     "w": "tigela",
+     "start": 30.9,
+     "end": 31.34
+    },
+    {
+     "w": "com",
+     "start": 31.34,
+     "end": 31.46
+    },
+    {
+     "w": "água",
+     "start": 31.46,
+     "end": 31.62
+    },
+    {
+     "w": "fria,",
+     "start": 31.62,
+     "end": 32.06
+    },
+    {
+     "w": "trocando",
+     "start": 32.22,
+     "end": 32.56
+    },
+    {
+     "w": "a",
+     "start": 32.56,
+     "end": 32.7
+    },
+    {
+     "w": "água",
+     "start": 32.7,
+     "end": 32.92
+    },
+    {
+     "w": "de",
+     "start": 32.92,
+     "end": 33.06
+    },
+    {
+     "w": "meia",
+     "start": 33.06,
+     "end": 33.4
+    },
+    {
+     "w": "em",
+     "start": 33.4,
+     "end": 33.44
+    },
+    {
+     "w": "meia",
+     "start": 33.44,
+     "end": 33.72
+    },
+    {
+     "w": "hora.",
+     "start": 33.72,
+     "end": 33.92
+    }
+   ]
+  },
+  {
+   "text": "Confessa: você descongela na pia? Sim ou não? Comenta aí e manda esse vídeo pra quem cozinha na sua casa.",
+   "start": 34.34,
+   "end": 40.3,
+   "words": [
+    {
+     "w": "Confessa:",
+     "start": 34.34,
+     "end": 34.78
+    },
+    {
+     "w": "você",
+     "start": 35.1,
+     "end": 35.26
+    },
+    {
+     "w": "descongela",
+     "start": 35.26,
+     "end": 35.76
+    },
+    {
+     "w": "na",
+     "start": 35.76,
+     "end": 35.9
+    },
+    {
+     "w": "pia?",
+     "start": 35.9,
+     "end": 36.24
+    },
+    {
+     "w": "Sim",
+     "start": 36.48,
+     "end": 36.62
+    },
+    {
+     "w": "ou",
+     "start": 36.62,
+     "end": 36.9
+    },
+    {
+     "w": "não?",
+     "start": 36.9,
+     "end": 37.1
+    },
+    {
+     "w": "Comenta",
+     "start": 37.5,
+     "end": 37.86
+    },
+    {
+     "w": "aí",
+     "start": 37.86,
+     "end": 38.1
+    },
+    {
+     "w": "e",
+     "start": 38.1,
+     "end": 38.38
+    },
+    {
+     "w": "manda",
+     "start": 38.38,
+     "end": 38.72
+    },
+    {
+     "w": "esse",
+     "start": 38.72,
+     "end": 38.84
+    },
+    {
+     "w": "vídeo",
+     "start": 38.84,
+     "end": 39.1
+    },
+    {
+     "w": "pra",
+     "start": 39.1,
+     "end": 39.24
+    },
+    {
+     "w": "quem",
+     "start": 39.24,
+     "end": 39.38
+    },
+    {
+     "w": "cozinha",
+     "start": 39.38,
+     "end": 39.82
+    },
+    {
+     "w": "na",
+     "start": 39.82,
+     "end": 39.92
+    },
+    {
+     "w": "sua",
+     "start": 39.92,
+     "end": 40.04
+    },
+    {
+     "w": "casa.",
+     "start": 40.04,
+     "end": 40.3
+    }
+   ]
+  }
+ ]
+}
