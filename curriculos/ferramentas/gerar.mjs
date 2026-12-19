@@ -35,7 +35,7 @@ function fotoDataUri() {
 const lista = (itens) => `<ul>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const c = d.contato || {};
 const contatos = [
-  ["Localização", c.cidade], ["Telefone / WhatsApp", c.telefone], ["E-mail", c.email],
+  ["Localização", c.cidade], [c.whatsapp ? "Telefone / WhatsApp" : "Telefone", c.telefone], ["E-mail", c.email],
   ["LinkedIn", c.linkedin], ["Portfólio", c.portfolio],
 ].filter(([, v]) => v);
 
