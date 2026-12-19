@@ -1,0 +1,853 @@
+{
+ "duration": 50.318,
+ "sentences": [
+  {
+   "text": "Meteu um dedo no seu buraco, e você adorou.",
+   "start": 0.0,
+   "end": 3.14,
+   "words": [
+    {
+     "w": "Meteu",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "um",
+     "start": 0.36,
+     "end": 0.48
+    },
+    {
+     "w": "dedo",
+     "start": 0.48,
+     "end": 0.86
+    },
+    {
+     "w": "no",
+     "start": 0.86,
+     "end": 0.98
+    },
+    {
+     "w": "seu",
+     "start": 0.98,
+     "end": 1.18
+    },
+    {
+     "w": "buraco,",
+     "start": 1.18,
+     "end": 1.72
+    },
+    {
+     "w": "e",
+     "start": 2.06,
+     "end": 2.26
+    },
+    {
+     "w": "você",
+     "start": 2.26,
+     "end": 2.56
+    },
+    {
+     "w": "adorou.",
+     "start": 2.56,
+     "end": 3.14
+    }
+   ]
+  },
+  {
+   "text": "Enfiou fundo, bem fundo, e depois ainda lambeu o dedo.",
+   "start": 3.56,
+   "end": 8.2,
+   "words": [
+    {
+     "w": "Enfiou",
+     "start": 3.56,
+     "end": 4.1
+    },
+    {
+     "w": "fundo,",
+     "start": 4.1,
+     "end": 4.52
+    },
+    {
+     "w": "bem",
+     "start": 4.92,
+     "end": 5.2
+    },
+    {
+     "w": "fundo,",
+     "start": 5.2,
+     "end": 5.7
+    },
+    {
+     "w": "e",
+     "start": 6.1,
+     "end": 6.3
+    },
+    {
+     "w": "depois",
+     "start": 6.3,
+     "end": 6.64
+    },
+    {
+     "w": "ainda",
+     "start": 6.64,
+     "end": 7.26
+    },
+    {
+     "w": "lambeu",
+     "start": 7.26,
+     "end": 7.72
+    },
+    {
+     "w": "o",
+     "start": 7.72,
+     "end": 7.82
+    },
+    {
+     "w": "dedo.",
+     "start": 7.82,
+     "end": 8.2
+    }
+   ]
+  },
+  {
+   "text": "Você é um aye-aye.",
+   "start": 8.64,
+   "end": 10.32,
+   "words": [
+    {
+     "w": "Você",
+     "start": 8.64,
+     "end": 9.16
+    },
+    {
+     "w": "é",
+     "start": 9.16,
+     "end": 9.3
+    },
+    {
+     "w": "um",
+     "start": 9.3,
+     "end": 9.4
+    },
+    {
+     "w": "aye-aye.",
+     "start": 9.4,
+     "end": 10.32
+    }
+   ]
+  },
+  {
+   "text": "Você tem um dedo do meio fininho e comprido, que gira pra todo lado.",
+   "start": 10.32,
+   "end": 13.92,
+   "words": [
+    {
+     "w": "Você",
+     "start": 10.32,
+     "end": 10.58
+    },
+    {
+     "w": "tem",
+     "start": 10.58,
+     "end": 10.78
+    },
+    {
+     "w": "um",
+     "start": 10.78,
+     "end": 10.88
+    },
+    {
+     "w": "dedo",
+     "start": 10.88,
+     "end": 11.1
+    },
+    {
+     "w": "do",
+     "start": 11.1,
+     "end": 11.18
+    },
+    {
+     "w": "meio",
+     "start": 11.18,
+     "end": 11.4
+    },
+    {
+     "w": "fininho",
+     "start": 11.4,
+     "end": 11.88
+    },
+    {
+     "w": "e",
+     "start": 11.88,
+     "end": 12.04
+    },
+    {
+     "w": "comprido,",
+     "start": 12.04,
+     "end": 12.62
+    },
+    {
+     "w": "que",
+     "start": 12.8,
+     "end": 12.94
+    },
+    {
+     "w": "gira",
+     "start": 12.94,
+     "end": 13.14
+    },
+    {
+     "w": "pra",
+     "start": 13.14,
+     "end": 13.32
+    },
+    {
+     "w": "todo",
+     "start": 13.32,
+     "end": 13.56
+    },
+    {
+     "w": "lado.",
+     "start": 13.56,
+     "end": 13.92
+    }
+   ]
+  },
+  {
+   "text": "E os cientistas filmaram você enfiando ele inteirinho no nariz.",
+   "start": 14.28,
+   "end": 17.68,
+   "words": [
+    {
+     "w": "E",
+     "start": 14.28,
+     "end": 14.4
+    },
+    {
+     "w": "os",
+     "start": 14.4,
+     "end": 14.48
+    },
+    {
+     "w": "cientistas",
+     "start": 14.48,
+     "end": 14.98
+    },
+    {
+     "w": "filmaram",
+     "start": 14.98,
+     "end": 15.42
+    },
+    {
+     "w": "você",
+     "start": 15.42,
+     "end": 15.72
+    },
+    {
+     "w": "enfiando",
+     "start": 15.72,
+     "end": 16.14
+    },
+    {
+     "w": "ele",
+     "start": 16.14,
+     "end": 16.36
+    },
+    {
+     "w": "inteirinho",
+     "start": 16.36,
+     "end": 17.08
+    },
+    {
+     "w": "no",
+     "start": 17.08,
+     "end": 17.22
+    },
+    {
+     "w": "nariz.",
+     "start": 17.22,
+     "end": 17.68
+    }
+   ]
+  },
+  {
+   "text": "Uns oito centímetros. Chega quase na garganta.",
+   "start": 17.92,
+   "end": 20.6,
+   "words": [
+    {
+     "w": "Uns",
+     "start": 17.92,
+     "end": 18.18
+    },
+    {
+     "w": "oito",
+     "start": 18.18,
+     "end": 18.42
+    },
+    {
+     "w": "centímetros.",
+     "start": 18.42,
+     "end": 19.0
+    },
+    {
+     "w": "Chega",
+     "start": 19.38,
+     "end": 19.58
+    },
+    {
+     "w": "quase",
+     "start": 19.58,
+     "end": 19.96
+    },
+    {
+     "w": "na",
+     "start": 19.96,
+     "end": 20.12
+    },
+    {
+     "w": "garganta.",
+     "start": 20.12,
+     "end": 20.6
+    }
+   ]
+  },
+  {
+   "text": "Mas esse dedo não nasceu pra isso.",
+   "start": 21.06,
+   "end": 22.64,
+   "words": [
+    {
+     "w": "Mas",
+     "start": 21.06,
+     "end": 21.22
+    },
+    {
+     "w": "esse",
+     "start": 21.22,
+     "end": 21.42
+    },
+    {
+     "w": "dedo",
+     "start": 21.42,
+     "end": 21.74
+    },
+    {
+     "w": "não",
+     "start": 21.74,
+     "end": 21.86
+    },
+    {
+     "w": "nasceu",
+     "start": 21.86,
+     "end": 22.2
+    },
+    {
+     "w": "pra",
+     "start": 22.2,
+     "end": 22.38
+    },
+    {
+     "w": "isso.",
+     "start": 22.38,
+     "end": 22.64
+    }
+   ]
+  },
+  {
+   "text": "Você bate no tronco, escuta a larva lá dentro, rói um buraco e mete o dedo pra puxar ela pra fora.",
+   "start": 22.96,
+   "end": 28.74,
+   "words": [
+    {
+     "w": "Você",
+     "start": 22.96,
+     "end": 23.14
+    },
+    {
+     "w": "bate",
+     "start": 23.14,
+     "end": 23.36
+    },
+    {
+     "w": "no",
+     "start": 23.36,
+     "end": 23.54
+    },
+    {
+     "w": "tronco,",
+     "start": 23.54,
+     "end": 23.96
+    },
+    {
+     "w": "escuta",
+     "start": 24.24,
+     "end": 24.56
+    },
+    {
+     "w": "a",
+     "start": 24.56,
+     "end": 24.72
+    },
+    {
+     "w": "larva",
+     "start": 24.72,
+     "end": 24.94
+    },
+    {
+     "w": "lá",
+     "start": 24.94,
+     "end": 25.12
+    },
+    {
+     "w": "dentro,",
+     "start": 25.12,
+     "end": 25.48
+    },
+    {
+     "w": "rói",
+     "start": 25.48,
+     "end": 26.06
+    },
+    {
+     "w": "um",
+     "start": 26.06,
+     "end": 26.14
+    },
+    {
+     "w": "buraco",
+     "start": 26.14,
+     "end": 26.56
+    },
+    {
+     "w": "e",
+     "start": 26.56,
+     "end": 26.96
+    },
+    {
+     "w": "mete",
+     "start": 26.96,
+     "end": 27.22
+    },
+    {
+     "w": "o",
+     "start": 27.22,
+     "end": 27.38
+    },
+    {
+     "w": "dedo",
+     "start": 27.38,
+     "end": 27.66
+    },
+    {
+     "w": "pra",
+     "start": 27.66,
+     "end": 27.78
+    },
+    {
+     "w": "puxar",
+     "start": 27.78,
+     "end": 28.12
+    },
+    {
+     "w": "ela",
+     "start": 28.12,
+     "end": 28.26
+    },
+    {
+     "w": "pra",
+     "start": 28.26,
+     "end": 28.4
+    },
+    {
+     "w": "fora.",
+     "start": 28.4,
+     "end": 28.74
+    }
+   ]
+  },
+  {
+   "text": "E tem mais.",
+   "start": 28.74,
+   "end": 29.76,
+   "words": [
+    {
+     "w": "E",
+     "start": 28.74,
+     "end": 29.28
+    },
+    {
+     "w": "tem",
+     "start": 29.28,
+     "end": 29.42
+    },
+    {
+     "w": "mais.",
+     "start": 29.42,
+     "end": 29.76
+    }
+   ]
+  },
+  {
+   "text": "Em Madagascar, tem gente que acha que você dá azar.",
+   "start": 30.24,
+   "end": 32.84,
+   "words": [
+    {
+     "w": "Em",
+     "start": 30.24,
+     "end": 30.36
+    },
+    {
+     "w": "Madagascar,",
+     "start": 30.36,
+     "end": 31.02
+    },
+    {
+     "w": "tem",
+     "start": 31.02,
+     "end": 31.22
+    },
+    {
+     "w": "gente",
+     "start": 31.22,
+     "end": 31.46
+    },
+    {
+     "w": "que",
+     "start": 31.46,
+     "end": 31.62
+    },
+    {
+     "w": "acha",
+     "start": 31.62,
+     "end": 31.82
+    },
+    {
+     "w": "que",
+     "start": 31.82,
+     "end": 32.0
+    },
+    {
+     "w": "você",
+     "start": 32.0,
+     "end": 32.22
+    },
+    {
+     "w": "dá",
+     "start": 32.22,
+     "end": 32.38
+    },
+    {
+     "w": "azar.",
+     "start": 32.38,
+     "end": 32.84
+    }
+   ]
+  },
+  {
+   "text": "E por isso você corre perigo de sumir.",
+   "start": 33.06,
+   "end": 35.06,
+   "words": [
+    {
+     "w": "E",
+     "start": 33.06,
+     "end": 33.14
+    },
+    {
+     "w": "por",
+     "start": 33.14,
+     "end": 33.3
+    },
+    {
+     "w": "isso",
+     "start": 33.3,
+     "end": 33.56
+    },
+    {
+     "w": "você",
+     "start": 33.56,
+     "end": 33.92
+    },
+    {
+     "w": "corre",
+     "start": 33.92,
+     "end": 34.14
+    },
+    {
+     "w": "perigo",
+     "start": 34.14,
+     "end": 34.52
+    },
+    {
+     "w": "de",
+     "start": 34.52,
+     "end": 34.64
+    },
+    {
+     "w": "sumir.",
+     "start": 34.64,
+     "end": 35.06
+    }
+   ]
+  },
+  {
+   "text": "Então calma, você só mete o dedo no buraco porque é assim que você janta.",
+   "start": 35.32,
+   "end": 39.58,
+   "words": [
+    {
+     "w": "Então",
+     "start": 35.32,
+     "end": 35.52
+    },
+    {
+     "w": "calma,",
+     "start": 35.52,
+     "end": 36.14
+    },
+    {
+     "w": "você",
+     "start": 36.46,
+     "end": 36.68
+    },
+    {
+     "w": "só",
+     "start": 36.68,
+     "end": 36.93
+    },
+    {
+     "w": "mete",
+     "start": 36.93,
+     "end": 37.18
+    },
+    {
+     "w": "o",
+     "start": 37.18,
+     "end": 37.3
+    },
+    {
+     "w": "dedo",
+     "start": 37.3,
+     "end": 37.54
+    },
+    {
+     "w": "no",
+     "start": 37.54,
+     "end": 37.6
+    },
+    {
+     "w": "buraco",
+     "start": 37.6,
+     "end": 38.08
+    },
+    {
+     "w": "porque",
+     "start": 38.08,
+     "end": 38.46
+    },
+    {
+     "w": "é",
+     "start": 38.46,
+     "end": 38.58
+    },
+    {
+     "w": "assim",
+     "start": 38.58,
+     "end": 38.84
+    },
+    {
+     "w": "que",
+     "start": 38.84,
+     "end": 38.98
+    },
+    {
+     "w": "você",
+     "start": 38.98,
+     "end": 39.2
+    },
+    {
+     "w": "janta.",
+     "start": 39.2,
+     "end": 39.58
+    }
+   ]
+  },
+  {
+   "text": "E você? Também tem o costume de meter o dedo no buraco? Comenta aí!",
+   "start": 39.98,
+   "end": 43.48,
+   "words": [
+    {
+     "w": "E",
+     "start": 39.98,
+     "end": 40.1
+    },
+    {
+     "w": "você?",
+     "start": 40.1,
+     "end": 40.36
+    },
+    {
+     "w": "Também",
+     "start": 40.74,
+     "end": 41.06
+    },
+    {
+     "w": "tem",
+     "start": 41.06,
+     "end": 41.18
+    },
+    {
+     "w": "o",
+     "start": 41.18,
+     "end": 41.26
+    },
+    {
+     "w": "costume",
+     "start": 41.26,
+     "end": 41.52
+    },
+    {
+     "w": "de",
+     "start": 41.52,
+     "end": 41.74
+    },
+    {
+     "w": "meter",
+     "start": 41.74,
+     "end": 41.9
+    },
+    {
+     "w": "o",
+     "start": 41.9,
+     "end": 42.04
+    },
+    {
+     "w": "dedo",
+     "start": 42.04,
+     "end": 42.26
+    },
+    {
+     "w": "no",
+     "start": 42.26,
+     "end": 42.3
+    },
+    {
+     "w": "buraco?",
+     "start": 42.3,
+     "end": 42.68
+    },
+    {
+     "w": "Comenta",
+     "start": 43.0,
+     "end": 43.28
+    },
+    {
+     "w": "aí!",
+     "start": 43.28,
+     "end": 43.48
+    }
+   ]
+  },
+  {
+   "text": "Quer aprender a criar vídeos assim? Comenta 3D que eu te mando o passo a passo no Direct.",
+   "start": 44.14,
+   "end": 48.24,
+   "words": [
+    {
+     "w": "Quer",
+     "start": 44.14,
+     "end": 44.28
+    },
+    {
+     "w": "aprender",
+     "start": 44.28,
+     "end": 44.6
+    },
+    {
+     "w": "a",
+     "start": 44.6,
+     "end": 44.76
+    },
+    {
+     "w": "criar",
+     "start": 44.76,
+     "end": 44.92
+    },
+    {
+     "w": "vídeos",
+     "start": 44.92,
+     "end": 45.24
+    },
+    {
+     "w": "assim?",
+     "start": 45.24,
+     "end": 45.5
+    },
+    {
+     "w": "Comenta",
+     "start": 45.94,
+     "end": 46.18
+    },
+    {
+     "w": "3D",
+     "start": 46.18,
+     "end": 46.72
+    },
+    {
+     "w": "que",
+     "start": 46.72,
+     "end": 46.94
+    },
+    {
+     "w": "eu",
+     "start": 46.94,
+     "end": 47.02
+    },
+    {
+     "w": "te",
+     "start": 47.02,
+     "end": 47.1
+    },
+    {
+     "w": "mando",
+     "start": 47.1,
+     "end": 47.38
+    },
+    {
+     "w": "o",
+     "start": 47.38,
+     "end": 47.38
+    },
+    {
+     "w": "passo",
+     "start": 47.38,
+     "end": 47.54
+    },
+    {
+     "w": "a",
+     "start": 47.54,
+     "end": 47.68
+    },
+    {
+     "w": "passo",
+     "start": 47.68,
+     "end": 47.9
+    },
+    {
+     "w": "no",
+     "start": 47.9,
+     "end": 48.04
+    },
+    {
+     "w": "Direct.",
+     "start": 48.04,
+     "end": 48.24
+    }
+   ]
+  }
+ ]
+}

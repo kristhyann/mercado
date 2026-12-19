@@ -1,0 +1,386 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:250px;text-align:center;font-weight:900;font-size:80px;line-height:1.08}
+#hook b{color:#FFD21F;display:block;font-size:92px}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:110px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:56px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#22C55E;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}.tag.cyan{background:#0B1033;color:#22D3EE;border-color:#22D3EE;box-shadow:0 8px 0 #0E7490}
+.small{font-size:46px;padding:6px 22px;border-radius:18px;border-width:6px;box-shadow:0 6px 0 #111}
+#idc{left:0;top:0;width:820px;background:#FFF7E6;border:9px solid #111;border-radius:34px;box-shadow:0 12px 0 #111;padding:22px 34px;box-sizing:border-box}
+#idc .k{font-weight:900;font-size:34px;color:#B45309;letter-spacing:3px}
+#idc .n{font-weight:900;font-size:110px;line-height:1;color:#111}
+#idc .s{font-weight:800;font-size:34px;color:#444;margin-top:8px}
+#idc .c{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+#idc .c span{background:#111;color:#fff;font-weight:900;font-size:32px;padding:4px 16px;border-radius:14px}
+#rec{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#rec .b{position:absolute;border:8px solid #fff;width:110px;height:110px}
+#rec .r{position:absolute;left:70px;top:170px;color:#fff;font-weight:900;font-size:52px;-webkit-text-stroke:6px rgba(0,0,0,.5);paint-order:stroke fill}
+#rec .r i{display:inline-block;width:40px;height:40px;border-radius:50%;background:#FF2D2D;margin-right:14px;vertical-align:-2px}
+#final{left:50px;width:980px;top:1150px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:56px;line-height:1.16;padding:28px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#EA580C}
+#big{width:1080px;top:300px;text-align:center;font-weight:900;font-size:150px;line-height:1}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+</style></head><body>
+<div id="hook" class="o stroke">NÃO É O QUE<br>VOCÊ TÁ PENSANDO<b>😳👉🕳️</b></div>
+<div id="idc" class="o"><div class="k">🔎 IDENTIFICADO</div><div class="n">AYE-AYE</div><div class="s">primata noturno de Madagascar 🇲🇬</div><div class="c"><span>👁️ olhão</span><span>👂 orelhão</span><span>☝️ dedo esquisito</span></div></div>
+<div id="rec" class="o"><div class="b" style="left:50px;top:150px;border-right:0;border-bottom:0"></div><div class="b" style="right:50px;top:150px;border-left:0;border-bottom:0"></div><div class="b" style="left:50px;top:1260px;border-right:0;border-top:0"></div><div class="b" style="right:50px;top:1260px;border-left:0;border-top:0"></div><div class="r"><i></i>REC <span id="rect">00:14</span></div></div>
+<div id="t1" class="o tag"></div><div id="t2" class="o tag small"></div>
+<div id="big" class="o stroke"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>E você, também mete o dedo<br>no buraco? 👃 Comenta aí 👇<br>Quer criar vídeos assim? Comenta <em>3D</em> 🤖<br><em>Segue 👉 @olhaso_3D</em></span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 50.8;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+// ---------- tempos ----------
+const T_ADOROU = WA(/adorou/), T_ENF = WA(/Enfiou/), T_FUNDO2 = WA(/fundo/, 1), T_LAMB = WA(/lambeu/), T_VOCE = WA(/^Você$/), T_AYE = WA(/aye/), T_DEDO2 = WA(/^Você$/, 1),
+  T_GIRA = WA(/gira/), T_CIENT = WA(/cientistas/) - .14, T_ENFI = WA(/enfiando/), T_OITO = WA(/^Uns$/), T_CHEGA = WA(/Chega/), T_GARG = WA(/garganta/), T_MAS = WA(/^Mas$/),
+  T_BATE = WA(/^Você$/, 2), T_ESC = WA(/escuta/), T_ROI = WA(/rói/), T_METE = WA(/mete/), T_PUXAR = WA(/puxar/), T_TEM = WA(/^E$/, 0, 28.5), T_MADA = WA(/^Em$/), T_TEMG = WA(/^tem$/, 0, 30.5), T_AZAR = WA(/azar/),
+  T_POR = WA(/^E$/, 0, 32.8), T_SUMIR = WA(/sumir/), T_CALMA = WA(/Então/), T_SO = WA(/^só$/), T_PORQUE = WA(/porque/), T_JANTA = WA(/janta/), T_EVOCE = WA(/^E$/, 0, 39.5), T_TAMBEM = WA(/Também/),
+  T_COM1 = WA(/Comenta/), T_QUER = WA(/Quer/), T_COM2 = WA(/Comenta/, 1);
+const HL = /dedo|buraco|adorou|fundo|lambeu|aye|fininho|comprido|gira|cientistas|nariz|oito|centímetros|garganta|isso|tronco|larva|buraco|mais|madagascar|azar|perigo|sumir|calma|janta|você\?|comenta|3d|vídeos|direct/i;
+
+// ---------- céu e luz ----------
+const SKYT = canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); r.addColorStop(0, '#5B21B6'); r.addColorStop(.38, '#C026D3'); r.addColorStop(.62, '#FB7185'); r.addColorStop(.8, '#FDBA74'); r.addColorStop(1, '#FDE68A'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+const XRBG = new THREE.Color(0x0B1033);
+const hemi = new THREE.HemisphereLight(0xFFD6F0, 0x7C2D12, 1.25); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFB27A, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 60 }); sun.shadow.bias = -.0006; scene.add(sun); scene.add(sun.target);
+const fill = new THREE.DirectionalLight(0xC4B5FD, .7); fill.position.set(-8, 6, 10); scene.add(fill);
+scene.fog = new THREE.Fog(0xF9A8D4, 25, 95);
+
+// ---------- mundo principal: Madagascar vermelha + baobás ----------
+const ground = add(new THREE.PlaneGeometry(240, 240, 60, 60), MAT(0xC2532B, .95), 0, 0, 0); ground.rotation.x = -Math.PI / 2;
+{ const pa = ground.geometry.attributes.position; for (let i = 0; i < pa.count; i++) pa.setZ(i, rr(-.12, .12)); ground.geometry.computeVertexNormals(); }
+const barkM = MAT(0xA07458, .9), crownM = MAT(0x65A30D, .85), crown2 = MAT(0x4D7C0F, .85);
+function baobab(x, z, s = 1, par = scene) {
+  const g = grp(par); g.position.set(x, 0, z); g.scale.setScalar(s);
+  cyl(.75, 1.15, 6, barkM, 0, 3, 0, g, 9);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + rr(-.3, .3); const b = cyl(.12, .22, 1.6, barkM, Math.cos(a) * .5, 6.5, Math.sin(a) * .5, g, 6); b.rotation.set(Math.sin(a) * .7, 0, -Math.cos(a) * .7); ico(rr(.45, .7), i % 2 ? crownM : crown2, Math.cos(a) * 1.3, 7.3, Math.sin(a) * 1.3, g, 0); }
+  ico(.8, crownM, 0, 7.4, 0, g, 0); return g;
+}
+[[-16, -14, 1.3], [-9, -24, 1.6], [7, -20, 1.4], [16, -12, 1.2], [24, -28, 1.8], [-26, -30, 1.7], [-20, 4, 1.1], [20, 6, 1.0], [2, -34, 2.0], [-6, 18, 1.2], [12, 26, 1.3], [-14, 34, 1.4], [9, 52, 1.6], [-10, 56, 1.5]].forEach(([x, z, s]) => baobab(x, z, s));
+for (let i = 0; i < 90; i++) { const a = rr(0, Math.PI * 2), d = rr(3, 40); const c = add(new THREE.ConeGeometry(.12, rr(.3, .6), 4), MAT(i % 2 ? 0xA3E635 : 0xEAB308, .8), Math.cos(a) * d, .2, Math.sin(a) * d); c.castShadow = false; }
+const sunDisk = glow(26, 0xFFE4A0, .95); sunDisk.position.set(-18, 6, -70);
+const sunCore = glow(10, 0xFFFFFF, .9); sunCore.position.set(-18, 6, -69);
+// galho grosso onde o aye-aye fica (baobá gigante à esquerda)
+const bigTree = grp(); bigTree.position.set(-5.2, 0, -.3); cyl(1.5, 2.1, 9, barkM, 0, 4.5, 0, bigTree, 10);
+for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const b = cyl(.25, .4, 2.6, barkM, Math.cos(a) * .9, 9.8, Math.sin(a) * .9, bigTree, 6); b.rotation.set(Math.sin(a) * .6, 0, -Math.cos(a) * .6); ico(1.1, i % 2 ? crownM : crown2, Math.cos(a) * 2.1, 11, Math.sin(a) * 2.1, bigTree, 0); }
+const LOGY = 1.6, LOGR = .9;
+const log = cyl(LOGR * .8, LOGR, 7, barkM, -.6, LOGY, 0, scene, 12); log.rotation.z = Math.PI / 2;
+cyl(.5, .6, .4, 0x8B5E3C, 2.95, LOGY, 0).rotation.z = Math.PI / 2;
+const HOLE = V(.36, LOGY + Math.sqrt(LOGR * LOGR - .04) - .01, .2);
+const holeM = add(new THREE.CircleGeometry(.075, 12), BAS(0x140A05), HOLE.x, HOLE.y + .005, HOLE.z); holeM.rotation.x = -Math.PI / 2 + .22; holeM.castShadow = false;
+const holeRim = add(new THREE.TorusGeometry(.085, .025, 6, 14), MAT(0x6B4426), HOLE.x, HOLE.y, HOLE.z); holeRim.rotation.x = -Math.PI / 2 + .22;
+
+// ---------- o aye-aye ----------
+function makeAye(par = scene) {
+  const r = grp(par); const P = { root: r };
+  const fur = MAT(0x3B2B22, .9), fur2 = MAT(0x5E4A3C, .9), furH = MAT(0x3B2B22, .9), cream = MAT(0xDCCDB6, .85), fing = MAT(0x7A675A, .7);
+  P.headMats = [furH, cream];
+  const body = ico(.5, fur, 0, .78, -.02, r); body.scale.set(1.05, 1.35, .95); body.rotation.x = .25;
+  const belly = ico(.4, fur2, 0, .72, .16, r); belly.scale.set(.85, 1.15, .7);
+  for (let i = 0; i < 16; i++) { const a = rr(-1.3, 1.3), y = rr(.5, 1.25); const c = add(new THREE.ConeGeometry(.07, .34, 4), MAT(i % 3 ? 0x2A1E18 : 0x9A8C80, .9), Math.sin(a) * .47, y, -Math.cos(a) * .4, r); c.rotation.set(-1.9 + rr(-.25, .25), 0, -a * .6); c.castShadow = false; }
+  const head = grp(r); head.position.set(0, 1.5, .2); P.head = head;
+  ico(.42, furH, 0, 0, 0, head);
+  const mask = ico(.3, cream, 0, -.09, .24, head); mask.scale.set(1.05, .85, .8);
+  P.eyes = [-1, 1].map(s => { const g = grp(head); g.position.set(s * .165, .06, .31); ico(.135, MAT(0xFFB300, .3, { emissive: 0xFF8A00, emissiveIntensity: .7, flatShading: false }), 0, 0, 0, g, 2); ico(.065, MAT(0x0A0A0A, .2, { flatShading: false }), 0, 0, .095, g, 2); ico(.026, BAS(0xFFFFFF), .035, .045, .13, g, 1); return g; });
+  P.lids = P.eyes.map(g => { const l = ico(.145, furH, 0, .0, 0, g, 2); l.scale.set(1, .02, 1); l.position.y = .1; return l; });
+  ico(.05, MAT(0xD48A8A, .5), 0, -.13, .5, head);
+  [-1, 1].forEach(s => box(.035, .09, .03, MAT(0xFFF8E7, .4), s * .022, -.27, .44, head));
+  P.tongue = box(.06, .035, .1, MAT(0xF472B6, .5), 0, -.31, .48, head); P.tongue.visible = false;
+  P.ears = [-1, 1].map(s => { const g = grp(head); g.position.set(s * .33, .36, -.06); g.rotation.z = -s * .45; const o = ico(.36, furH, 0, .2, 0, g); o.scale.set(1, 1.3, .16); const i2 = ico(.28, MAT(0xC98B8B, .7, { emissive: 0xFF6B9A, emissiveIntensity: 0 }), 0, .2, .045, g); i2.scale.set(1, 1.3, .1); g.userData.inner = i2; return g; });
+  [-1, 1].forEach(s => { ico(.28, fur, s * .33, .38, .05, r); box(.16, .08, .3, fur2, s * .33, .05, .25, r); });
+  for (let i = 0; i < 9; i++) { const k = i / 8; ico(.18 + k * .14, MAT(i % 2 ? 0x3A2E27 : 0x55463C, .9), 0, .3 + k * k * 1.9, -.45 - Math.sin(k * 1.9) * 1.0, r); }
+  // braço simples (esquerdo do bicho)
+  const la = grp(r); la.position.set(-.36, 1.12, .2); la.rotation.set(-.55, 0, -.12); P.la = la;
+  cyl(.07, .05, .9, fur, 0, -.45, 0, la, 7); const lh = ico(.08, fur2, 0, -.92, .02, la); lh.scale.set(1.1, .8, .8);
+  // braço do dedo (direito do bicho, x+)
+  const sh = grp(r); sh.position.set(.36, 1.12, .2); P.sh = sh;
+  cyl(.075, .06, .55, fur, 0, -.275, 0, sh, 7); ico(.07, fur, 0, 0, 0, sh);
+  const el = grp(sh); el.position.y = -.55; P.el = el; ico(.06, fur, 0, 0, 0, el);
+  cyl(.06, .045, .5, fur, 0, -.25, 0, el, 7);
+  const wr = grp(el); wr.position.y = -.5; P.wr = wr;
+  const palm = ico(.075, fur2, 0, -.04, 0, wr); palm.scale.set(1.2, .8, .7);
+  [[-.055, .5], [.05, -.4], [.085, -.7]].forEach(([x, rz]) => { const c = cyl(.016, .01, .2, fing, x, -.15, 0, wr, 5); c.rotation.z = rz * .5; });
+  const mf = grp(wr); mf.position.y = -.08; P.mf = mf;
+  const f1 = grp(mf); cyl(.017, .015, .24, fing, 0, -.12, 0, f1, 6);
+  const f2 = grp(f1); f2.position.y = -.24; P.f2 = f2; ico(.02, fing, 0, 0, 0, f2, 0); cyl(.013, .012, .22, fing, 0, -.11, 0, f2, 6);
+  const f3 = grp(f2); f3.position.y = -.22; P.f3 = f3; ico(.016, fing, 0, 0, 0, f3, 0); cyl(.012, .006, .2, fing, 0, -.1, 0, f3, 6);
+  const tip = grp(f3); tip.position.y = -.2; P.tip = tip;
+  return P;
+}
+const th = (y, z) => Math.atan2(-z, -y);
+function armIK(P, ty, tz, fa, o = {}) {
+  const L1 = .55, L2 = .5; const d = clamp(Math.hypot(ty, tz), .1, 1.04); const a = th(ty, tz);
+  const al = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)); const t1 = a + al;
+  const ey = -L1 * Math.cos(t1), ez = -L1 * Math.sin(t1); const t2 = th(ty - ey, tz - ez);
+  P.sh.rotation.set(t1, 0, o.side || 0); P.el.rotation.set(t2 - t1, 0, 0); P.wr.rotation.set(fa - t2, 0, o.wz || 0);
+  P.f2.rotation.x = o.curl || 0; P.f3.rotation.x = (o.curl || 0) * 1.2; P.mf.rotation.y = o.spin || 0;
+}
+function blink(P, t, squint = 0) { const b = Math.max(squint, ((t % 3.1) < .12 ? 1 : 0)); P.lids.forEach(l => { l.scale.y = .02 + b * .98; l.position.y = .1 - b * .05; }); }
+const AY = makeAye(); const AYPOS = V(0, LOGY + .74, -.55); AY.root.position.copy(AYPOS);
+const tipW = new THREE.Vector3();
+
+// larva (no dedo)
+const larva = grp(); const LSEG = []; for (let i = 0; i < 7; i++) { const s = ico(.05 - i * .003, MAT(0xFFF1D6, .5, { emissive: 0xFFE4B5, emissiveIntensity: .25 }), 0, 0, 0, larva, 1); LSEG.push(s); } larva.visible = false;
+const chips = Array.from({ length: 26 }, () => { const m = box(.05, .03, .04, MAT(0xEBC99A, .8), 0, 0, 0); m.castShadow = false; m.userData = { vx: rr(-1, 1), vy: rr(1.2, 2.4), vz: rr(-.2, 1.2), p: rr(0, 1) }; m.visible = false; return m; });
+const rings = Array.from({ length: 3 }, () => { const m = add(new THREE.TorusGeometry(1, .02, 6, 40), BAS(0xFFFFFF, { transparent: true }), 0, 0, 0); m.castShadow = false; m.visible = false; return m; });
+const tocs = Array.from({ length: 3 }, (_, i) => label('TOC!', '#FFD21F', .5, scene, '#111'));
+const hearts = Array.from({ length: 6 }, (_, i) => ES(['❤️', '💕', '😍'][i % 3], .35));
+const yum = ES('😋', .45), xMark = ES('❌', .9), spinS = ES('🔄', .4), earS = ES('👂', .4), shock = ES('😳', .45), calmS = ES('😌', .45), sparkle = ES('✨', .5);
+const fGlow = glow(.5, 0xFFE066, .0);
+// fita métrica / raio-x da cabeça (cena dos 8 cm)
+const tapeG = grp(); const tape = box(1, .03, .012, BAS(0xFACC15), 0, 0, 0, tapeG); tape.castShadow = false;
+for (let i = 0; i < 8; i++) { const k = box(.006, .05, .014, BAS(0x111111), 0, 0, 0, tapeG); k.castShadow = false; k.userData.i = i; }
+const cmLab = label('8 CM', '#FACC15', .5, scene, '#111'); const throatG = glow(.35, 0xFF3355, .0); const gargLab = label('GARGANTA', '#FF4D6D', .55);
+const insideCurve = new THREE.CatmullRomCurve3([V(0, -.13, .52), V(0, -.06, .36), V(0, -.06, .12), V(0, -.2, -.08), V(0, -.42, -.12)]);
+const inside = add(new THREE.TubeGeometry(insideCurve, 40, .03, 6, false), BAS(0xFF8A00, { depthTest: false }), 0, 0, 0, AY.head); inside.castShadow = false; inside.visible = false; inside.renderOrder = 5; const INSIDX = inside.geometry.index.count;
+
+// ---------- sala raio-x ----------
+const XR = grp(); XR.position.set(200, 0, 0);
+const grid = new THREE.GridHelper(40, 40, 0x22D3EE, 0x1E3A8A); XR.add(grid);
+const xlogGeo = new THREE.CylinderGeometry(1.25, 1.25, 7, 20, 1, true);
+const xlog = add(xlogGeo, BAS(0x22D3EE, { transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false }), 1.5, 2.6, 0, XR); xlog.rotation.z = Math.PI / 2; xlog.castShadow = false;
+const xedge = new THREE.LineSegments(new THREE.EdgesGeometry(xlogGeo, 1), new THREE.LineBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: .6 })); xedge.position.set(1.5, 2.6, 0); xedge.rotation.z = Math.PI / 2; XR.add(xedge);
+for (let i = 0; i < 6; i++) { const rg = new THREE.Mesh(new THREE.TorusGeometry(1.25, .012, 4, 40), BAS(0x67E8F9)); rg.rotation.y = Math.PI / 2; rg.position.set(-2 + i * 1.4, 2.6, 0); XR.add(rg); }
+const xCurve = new THREE.CatmullRomCurve3([V(.3, 5.4, 0), V(.3, 3.85, 0), V(.36, 3.05, .02), V(.8, 2.3, 0), V(1.7, 1.95, 0), V(2.75, 2.05, 0)]);
+const tunnel = add(new THREE.TubeGeometry(xCurve, 120, .12, 8, false), BAS(0xF59E0B, { transparent: true, opacity: .22, depthWrite: false }), 0, 0, 0, XR); tunnel.castShadow = false;
+const xFinger = add(new THREE.TubeGeometry(xCurve, 240, .055, 8, false), BAS(0xFF7A00), 0, 0, 0, XR); xFinger.castShadow = false; const XFIDX = xFinger.geometry.index.count;
+const xTip = ico(.07, BAS(0xFFD27A), 0, 0, 0, XR); const xTipG = glow(.6, 0xFFB020, .9, XR);
+const xLarva = Array.from({ length: 8 }, (_, i) => ico(.075 - i * .004, BAS(0xFFF1D6), 2.85 + i * .11, 2.05, 0, XR, 1));
+const xRings = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .015, 4, 40), BAS(0x67E8F9, { transparent: true })); XR.add(m); return m; });
+const larvaLab = label('🐛 LARVA', '#FFF1D6', .9, XR, '#111'); larvaLab.position.set(3.2, 2.75, 0);
+const xLab = label('📡 RAIO-X', '#0B1033', 1.1, XR, '#22D3EE'); xLab.position.set(-.6, 4.8, 0);
+
+// ---------- ilha de Madagascar ----------
+const IS = grp(); IS.position.set(-200, 0, 0);
+const ocean = add(new THREE.CircleGeometry(70, 48), MAT(0x0EA5E9, .4), 0, 0, 0, IS); ocean.rotation.x = -Math.PI / 2; ocean.castShadow = false;
+const MDG = [[.3, 3.2], [.75, 2.4], [1.15, 1.2], [1.45, 0], [1.35, -1.2], [.95, -2.4], [.35, -3.1], [-.45, -3.0], [-1.0, -2.2], [-1.15, -1.0], [-1.35, .2], [-.95, 1.0], [-.45, 2.0], [0, 2.85]];
+const mkShape = (k) => { const s = new THREE.Shape(); MDG.forEach(([x, y], i) => i ? s.lineTo(x * k, y * k) : s.moveTo(x * k, y * k)); s.closePath(); return s; };
+const shallow = add(new THREE.ShapeGeometry(mkShape(1.25)), MAT(0x67E8F9, .5), 0, .02, 0, IS); shallow.rotation.x = -Math.PI / 2; shallow.castShadow = false;
+const isl = add(new THREE.ExtrudeGeometry(mkShape(1), { depth: .25, bevelEnabled: true, bevelThickness: .05, bevelSize: .06, bevelSegments: 1 }), [MAT(0x84CC16, .9), MAT(0xC2410C, .9)], 0, 0, 0, IS); isl.rotation.x = -Math.PI / 2;
+[[.5, 2.2], [-.6, 1.2], [.8, -1.6], [-.4, -2.4], [.2, .9], [-.7, -1.4]].forEach(([x, y]) => baobab(x, -y, .12, IS).position.y = .3);
+const pin = ES('📍', .9, IS); pin.position.set(0, 1.0, -.6); const mdgLab = label('MADAGASCAR', '#F97316', 2.2, IS); mdgLab.position.set(0, 1.8, -.6);
+const minis = [-.8, -.4, 0, .4, .8].map((x, i) => { const P = makeAye(IS); P.root.scale.setScalar(.27); P.root.position.set(x, .3, .25); armIK(P, -.85, .25, -.2, { curl: .3 }); return P; });
+const villagers = [-.5, 0, .5].map((x, i) => { const p = buildPerson({ skin: [0x8D5524, 0xC68642, 0x6B3E26][i], shirt: [0xF59E0B, 0x7C3AED, 0x0EA5E9][i], pants: 0x334155, hair: 0x1A1A1A }); IS.add(p.root); p.root.scale.setScalar(.38); p.root.position.set(x, .3, 1.45); p.root.rotation.y = Math.PI; return p; });
+const azarS = ES('🔮', .5, IS), fearS = ES('😨', .4, IS), warnS = ES('⚠️', .7, IS);
+const pufs = minis.map(() => ES('💨', .5, IS));
+
+// ---------- jantar ----------
+const DN = grp(); DN.position.set(0, 0, 40);
+box(2.6, .1, 1.5, MAT(0x7C4A2D, .8), 0, 1.05, .5, DN);
+const clothT = canvasTex(256, 256, g => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#fff' : '#EF4444'; g.fillRect(x * 32, y * 32, 32, 32); } });
+const cloth = add(new THREE.BoxGeometry(2.7, .02, 1.6), new THREE.MeshStandardMaterial({ map: clothT, roughness: .9 }), 0, 1.11, .5, DN);
+[[-1.15, -.1], [1.15, -.1], [-1.15, 1.1], [1.15, 1.1]].forEach(([x, z]) => cyl(.06, .06, 1.05, 0x5B3420, x, .52, z, DN));
+cyl(.32, .25, .04, MAT(0xFFFFFF, .3), .36, 1.14, .75, DN, 16);
+const miniLog = cyl(.11, .13, .5, barkM, .36, 1.26, .75, DN, 8); miniLog.rotation.z = Math.PI / 2;
+const mlHole = add(new THREE.CircleGeometry(.035, 10), BAS(0x140A05), .36, 1.385, .75, DN); mlHole.rotation.x = -Math.PI / 2;
+cyl(.05, .05, .35, MAT(0xFFFBEB, .6), -.75, 1.3, .9, DN); const flame = glow(.35, 0xFFB020, .95, DN); flame.position.set(-.75, 1.55, .9); const fl2 = ico(.035, BAS(0xFFD27A), -.75, 1.52, .9, DN);
+cyl(.1, .07, .26, MAT(0xA5F3FC, .2, { transparent: true, opacity: .6 }), -.3, 1.25, 1.0, DN, 12);
+box(.7, .75, .6, MAT(0x92400E, .8), 0, .37, -.25, DN);
+const napkin = add(new THREE.ConeGeometry(.2, .3, 3), MAT(0xFFFFFF, .6), 0, 0, 0); napkin.visible = false; napkin.castShadow = false;
+
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const IN = (t, a, b) => t >= a && t < b;
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+const TAPS = [T_BATE + .15, T_BATE + .45, T_BATE + .78];
+const VAN = [0, 1, 2, 3].map(i => T_POR + .4 + i * .42);
+[[.05, 'whoosh'], [T_ADOROU, 'pop'], [T_ENF - .05, 'zap'], [T_LAMB, 'gulp'], [T_AYE, 'ding'], [T_GIRA, 'whoosh'], [T_CIENT, 'clang'], [T_OITO, 'boing'], [T_MAS, 'buzzx'], ...TAPS.map(t => [t, 'pop']), [T_ESC - .05, 'zap'], [T_ROI, 'crack'], [T_METE - .05, 'zap'], [T_PUXAR + .3, 'puf'],
+  [T_TEM, 'whoosh'], [T_MADA, 'ding'], [T_AZAR, 'buzz'], ...VAN.map(t => [t, 'puf']), [T_CALMA, 'whoosh'], [T_JANTA, 'gulp'], [T_EVOCE, 'pop'], [T_COM1, 'ding'], [T_QUER, 'whoosh'], [T_COM2, 'pop']].forEach(([t, k]) => ev(t, k));
+
+// câmera: [t0, camA, tgA, camB, tgB]
+const S = [
+  [0, [1.55, 3.05, 2.2], [.36, 2.62, .2], [1.25, 2.9, 1.75], [.36, 2.58, .2]],
+  [1.45, [.55, 3.8, 2.7], [.1, 3.65, -.3], [.3, 3.85, 2.05], [.05, 3.7, -.3]],
+  [T_ENF - .05, [201.6, 3.5, 9.6], [201.5, 3.3, 0], [201.6, 3.1, 8.4], [201.5, 2.95, 0]],
+  [T_LAMB - .2, [.9, 3.75, 1.7], [.05, 3.6, -.2], [.6, 3.7, 1.35], [.05, 3.55, -.2]],
+  [T_VOCE - .05, [2.6, 4.3, 7.8], [0, 3.1, -.5], [1.9, 3.9, 6.2], [0, 3.15, -.5]],
+  [T_DEDO2 - .05, [1.7, 3.55, 1.7], [.3, 3.6, .1], [1.35, 3.65, 1.35], [.3, 3.65, .15]],
+  [T_GIRA - .1, [.6, 3.7, 1.3], [.36, 3.65, .2], [1.6, 3.7, .7], [.36, 3.65, .2]],
+  [T_CIENT - .05, [-2.3, 3.5, 4.6], [0, 3.35, -.4], [-1.9, 3.55, 4.0], [0, 3.4, -.4]],
+  [T_ENFI - .05, [.35, 3.8, 2.25], [.1, 3.65, -.2], [.25, 3.8, 1.75], [.1, 3.68, -.2]],
+  [T_OITO - .05, [-3.6, 3.95, -.25], [0, 3.8, -.25], [-3.2, 3.9, -.25], [0, 3.78, -.25]],
+  [T_MAS - .05, [0, 3.65, 3.8], [0, 3.5, -.3], [0, 3.6, 3.3], [0, 3.5, -.3]],
+  [T_BATE - .05, [1.9, 2.95, 2.0], [.3, 2.75, .1], [1.6, 2.85, 1.7], [.3, 2.7, .1]],
+  [T_ESC - .05, [202.4, 2.7, 7.0], [202.5, 2.35, 0], [202.5, 2.5, 6.2], [202.5, 2.3, 0]],
+  [T_ROI - .05, [2.0, 3.35, 2.6], [.2, 2.95, 0], [1.8, 3.25, 2.3], [.2, 2.9, 0]],
+  [T_METE - .05, [201.6, 3.25, 9.2], [201.6, 3.05, 0], [201.7, 3.1, 8.6], [201.7, 3.0, 0]],
+  [T_TEM - .05, [1.6, 3.8, 3.1], [0, 3.75, -.3], [3.5, 9, 11], [0, 4.5, 0]],
+  [T_MADA - .05, [-200.0, 13, 3.8], [-200.0, 0, 0], [-200.0, 10.5, 2.8], [-200.0, 0, 0]],
+  [T_TEMG - .05, [-199.4, 1.35, 3.7], [-200.0, .55, .2], [-199.6, 1.25, 3.2], [-200.0, .55, .2]],
+  [T_POR - .05, [-200.0, 3.0, 5.4], [-200.0, .5, 0], [-200.0, 2.5, 4.4], [-200.0, .5, 0]],
+  [T_CALMA - .05, [1.9, 2.6, 44.8], [0, 1.75, 39.9], [1.3, 2.4, 43.8], [0, 1.75, 39.9]],
+  [T_SO - .1, [1.9, 2.75, 43.3], [.3, 1.8, 40.1], [1.7, 2.7, 43.0], [.3, 1.8, 40.1]],
+  [T_PORQUE - .05, [.6, 2.6, 43.2], [0, 2.15, 39.6], [.4, 2.55, 42.6], [0, 2.15, 39.6]],
+  [T_EVOCE - .05, [-.5, 3.7, 3.6], [.1, 3.75, -.2], [-.4, 3.7, 3.0], [.1, 3.8, -.2]],
+  [T_QUER - .05, null, null, null, null],
+];
+const v3 = a => V(a[0], a[1], a[2]);
+
+window.draw = function (t) {
+  let si = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0]) si = i; const sh = S[si], sEnd = si + 1 < S.length ? S[si + 1][0] : DURATION;
+  const u = ease(clamp((t - sh[0]) / (sEnd - sh[0])));
+  let cp, tg;
+  if (sh[1]) { cp = v3(sh[1]).lerp(v3(sh[3]), u); tg = v3(sh[2]).lerp(v3(sh[4]), u); }
+  else { const a = .35 - (t - T_QUER) * .07; cp = V(Math.sin(a) * 7.2, 3.9, Math.cos(a) * 7.2 - .4); tg = V(0, 2.45, -.4); }
+  if (IN(t, T_CIENT, T_ENFI)) { cp.x += Math.sin(t * 7) * .03; cp.y += Math.sin(t * 9.3) * .02; }
+  const xr = cp.x > 150, isl2 = cp.x < -150;
+  // ---- aye-aye principal ----
+  const din = IN(t, T_CALMA - .05, T_EVOCE - .05);
+  AY.root.position.copy(din ? V(0, .75, 39.75) : AYPOS); AY.root.rotation.set(0, 0, 0); AY.head.rotation.set(0, 0, 0);
+  AY.tongue.visible = false; AY.ears.forEach(e => { e.scale.setScalar(1); e.userData.inner.material.emissiveIntensity = 0; });
+  AY.headMats.forEach(m => { if (m.transparent) { m.transparent = false; m.opacity = 1; m.depthWrite = true; m.needsUpdate = true; } }); inside.visible = false;
+  let squint = 0;
+  if (t < T_ENF - .05) { const ins = easeOut(clamp((t - .15) / 1.1)); const wig = t > 1.3 ? Math.sin(t * 9) * .02 : 0; armIK(AY, -.2 - ins * .17 + wig, .55, 0, { curl: lerp(.9, 0, ins) }); AY.head.rotation.set(.35 - (t > 1.45 ? .25 : 0), 0, t > T_ADOROU ? Math.sin(t * 5) * .08 : 0); squint = t > T_ADOROU - .1 ? .6 : 0; }
+  else if (t < T_VOCE - .05) { const k = ease(clamp((t - T_LAMB + .2) / .5)); armIK(AY, lerp(-.37, -.4, k), lerp(.55, .48, k), lerp(0, Math.PI - .25, k), { wz: -.5 * k, curl: .1 }); AY.tongue.visible = t > T_LAMB; AY.tongue.position.y = -.31 + Math.sin(t * 14) * .015; AY.head.rotation.set(-.08, 0, 0); squint = .5; }
+  else if (t < T_DEDO2 - .05) { armIK(AY, -.85, .3, -.2, { curl: .3 }); AY.head.rotation.set(-.05, Math.sin(t * 1.5) * .2, 0); }
+  else if (t < T_CIENT - .05) { const sp = t > T_GIRA - .1 ? (t - T_GIRA) * 9 : 0; armIK(AY, -.25, .55, Math.PI - .1, { curl: t > T_GIRA - .1 ? .55 + Math.sin(t * 6) * .25 : 0, spin: sp }); AY.head.rotation.set(-.15, .35, 0); if (t > T_GIRA - .1) AY.wr.rotation.z = Math.sin(t * 5) * .4; }
+  else if (t < T_ENFI - .05) { armIK(AY, -.85, .3, -.2, { curl: .3 }); AY.head.rotation.set(0, Math.sin(t * 2.2) * .35, 0); }
+  else if (t < T_MAS - .05) { const k = ease(clamp((t - T_ENFI + .05) / .7)); const dig = t < T_OITO ? Math.sin(t * 8) * .015 : 0; armIK(AY, lerp(-.85, -.34, k) + dig, lerp(.3, .5, k), lerp(-.2, Math.PI - .05, k), { wz: -.52 * k, curl: .0 }); AY.head.rotation.set(-.08, 0, 0); squint = t > T_OITO ? 0 : .3;
+    if (t >= T_OITO - .05) { AY.headMats.forEach(m => { m.transparent = true; m.opacity = .3; m.depthWrite = false; m.needsUpdate = true; }); inside.visible = true; inside.geometry.setDrawRange(0, Math.floor(INSIDX * clamp((t - T_OITO) / 1.2) / 6) * 6); } }
+  else if (t < T_BATE - .05) { armIK(AY, -.25, .55, Math.PI - .1, { curl: 0 }); AY.head.rotation.set(0, 0, Math.sin(t * 6) * .12); }
+  else if (t < T_ROI - .05) { let tap = 0; TAPS.forEach(tt => { const k = t - tt; if (k > -.12 && k < .12) tap = 1 - Math.abs(k) / .12; }); armIK(AY, -.35 - tap * .05, .55, -.1 + (1 - tap) * -.5, { curl: 1.0 }); AY.head.rotation.set(.45, 0, 0);
+    if (t > T_BATE + 1) AY.ears.forEach(e => { e.scale.setScalar(1.25); e.userData.inner.material.emissiveIntensity = .6; }); }
+  else if (t < T_TEM - .05) { AY.root.rotation.x = .25; AY.head.rotation.set(.75 + Math.sin(t * 22) * .07, 0, 0); armIK(AY, -.85, .45, -.4, { curl: .5 }); }
+  else if (t < T_MADA) { armIK(AY, -.15, .5, Math.PI - .2, { curl: .1 }); AY.head.rotation.set(-.2, .2, 0); }
+  else if (din) { // jantar: dedo no tronquinho do prato e depois na boca
+    const k1 = ease(clamp((t - T_SO + .1) / .6)), k2 = ease(clamp((t - T_PORQUE + .05) / .6));
+    if (t < T_PORQUE - .05) armIK(AY, lerp(-.85, -.08 - Math.max(0, Math.sin((t - T_SO) * 5)) * .06, k1), lerp(.3, .55, k1), lerp(-.2, 0, k1), { curl: lerp(.3, 0, k1) });
+    else armIK(AY, lerp(-.14, -.4, k2), lerp(.55, .48, k2), lerp(0, Math.PI - .25, k2), { wz: -.5 * k2, curl: .1 });
+    AY.head.rotation.set(t < T_PORQUE ? .25 : -.1, 0, 0); squint = t > T_JANTA - .1 ? .6 : 0; AY.tongue.visible = t > T_JANTA;
+  }
+  else { const k = ease(clamp((t - T_EVOCE + .05) / .5)); armIK(AY, lerp(-.85, -.2, k), lerp(.3, .62, k), lerp(-.2, Math.PI - .5 + Math.sin(t * 6) * .3 * k, k), { curl: .9 * k }); AY.head.rotation.set(-.08, 0, Math.sin(t * 2) * .06); }
+  blink(AY, t, squint);
+  AY.root.updateMatrixWorld(true); AY.tip.getWorldPosition(tipW);
+  const head = new THREE.Vector3(); AY.head.getWorldPosition(head);
+  // larva no dedo
+  larva.visible = IN(t, T_TEM - .05, T_MADA) || IN(t, T_PORQUE + .2, T_JANTA + .1);
+  if (larva.visible) LSEG.forEach((s, i) => s.position.copy(tipW).add(V(.02 + i * .042, .01 + Math.sin(t * 7 + i * .9) * .02 - i * i * .004, .02)));
+  // napkin
+  napkin.visible = din; if (din) { napkin.position.copy(AY.root.position).add(V(0, .98, .5)); napkin.rotation.set(Math.PI + .25, 0, 0); }
+  // brilho no dedo
+  fGlow.position.copy(tipW); fGlow.material.opacity = IN(t, T_DEDO2, T_CIENT - .05) ? .55 + Math.sin(t * 8) * .2 : 0;
+  // sprites do bicho
+  const sp3 = (s, on, t0, pos, sc) => { s.visible = on; if (on) { s.scale.setScalar((sc || s.userData.s) * pop(t - t0, .3)); s.position.copy(pos); } };
+  hearts.forEach((h, i) => { const on = IN(t, T_ADOROU + i * .12, T_ENF - .05); const k = (t - T_ADOROU - i * .12); sp3(h, on, T_ADOROU + i * .12, head.clone().add(V(Math.sin(i * 2.3) * .55, .35 + k * .35 + (i % 3) * .08, .25))); });
+  sp3(yum, IN(t, T_LAMB + .2, T_VOCE - .05) || IN(t, T_JANTA, T_EVOCE - .05), t < 30 ? T_LAMB + .2 : T_JANTA, head.clone().add(V(-.55, .3, .25)));
+  sp3(spinS, IN(t, T_GIRA, T_CIENT - .05), T_GIRA, tipW.clone().add(V(.25, .1, .1)), .35);
+  sp3(xMark, IN(t, T_MAS, T_BATE - .05), T_MAS, head.clone().add(V(.45, -.05, .5)), .7);
+  sp3(earS, IN(t, T_BATE + 1, T_ROI - .05), T_BATE + 1, head.clone().add(V(-.7, .35, .2)), .4);
+  sp3(shock, IN(t, T_CHEGA, T_MAS - .05), T_CHEGA, head.clone().add(V(-.3, .2, .75)), .4);
+  sp3(calmS, IN(t, T_CALMA, T_SO - .1), T_CALMA, head.clone().add(V(.55, .35, .2)), .5);
+  sp3(sparkle, IN(t, T_TEM, T_MADA - .05), T_TEM, tipW.clone().add(V(.2, .2, .1)), .4);
+  // fita 8 cm (vista lateral)
+  const measure = IN(t, T_OITO - .05, T_MAS - .05); tapeG.visible = false; cmLab.visible = false; throatG.material.opacity = 0; gargLab.visible = false;
+  if (measure) { const a = AY.head.localToWorld(V(0, -.13, .55)), b = AY.head.localToWorld(V(0, -.42, -.12)); const k = easeOut(clamp((t - T_OITO) / 1.0)); const bb = a.clone().lerp(b, k); const mid = a.clone().add(bb).multiplyScalar(.5);
+    tapeG.position.copy(mid).add(V(-.3, 0, 0)); tapeG.lookAt(tapeG.position.clone().add(bb.clone().sub(a))); tapeG.rotateY(Math.PI / 2); tape.scale.x = Math.max(.001, a.distanceTo(bb)); tapeG.children.forEach(c => { if (c.userData.i !== undefined) { c.position.x = (c.userData.i / 7 - .5) * tape.scale.x; c.visible = c.userData.i / 7 <= 1; } });
+    cmLab.position.copy(mid).add(V(-.55, .32, 0)); cmLab.scale.set(.5 * pop(t - T_OITO - .3, .3), .5 * 150 / 640 * pop(t - T_OITO - .3, .3), 1);
+    if (t > T_GARG - .1) { throatG.position.copy(b).add(V(-.4, 0, 0)); throatG.material.opacity = .7 + Math.sin(t * 10) * .25; gargLab.visible = true; gargLab.position.copy(b).add(V(-.5, -.1, .55)); const p2 = pop(t - T_GARG + .1, .3); gargLab.scale.set(.6 * p2, .6 * 150 / 640 * p2, 1); } }
+  // anéis TOC
+  rings.forEach((r, i) => { const k = t - TAPS[i]; r.visible = IN(t, T_BATE - .05, T_ESC - .05) && k > 0 && k < .7; if (r.visible) { r.position.copy(HOLE).add(V(0, .03, .05)); r.rotation.x = -Math.PI / 2 + .2; r.scale.setScalar(.08 + k * .9); r.material.opacity = 1 - k / .7; } });
+  tocs.forEach((s, i) => { const k = t - TAPS[i]; s.visible = IN(t, T_BATE - .05, T_ESC - .05) && k > 0; if (s.visible) { const p2 = pop(k, .25); s.scale.set(.5 * p2, .5 * 150 / 640 * p2, 1); s.position.copy(HOLE).add(V(.45 + i * .1, .2 + i * .22 + k * .06, .2)); } });
+  // lascas
+  chips.forEach(c => { c.visible = IN(t, T_ROI, T_METE - .05); if (!c.visible) return; const k = ((t - T_ROI) * 1.4 + c.userData.p) % 1 * .7; c.position.set(HOLE.x + c.userData.vx * k * .5, HOLE.y + c.userData.vy * k - 4.5 * k * k, HOLE.z + c.userData.vz * k * .5); c.rotation.set(t * 9, t * 7, 0); });
+  // ---- raio-x ----
+  let fr = 0, larvaOn = false, pulled = 0;
+  if (IN(t, T_ENF - .05, T_LAMB - .2)) { const k1 = ease(clamp((t - T_ENF) / .5)), k2 = ease(clamp((t - T_FUNDO2 + .25) / .7)); fr = .3 + k1 * .3 + k2 * .4 - (k2 > .99 ? Math.abs(Math.sin(t * 6)) * .03 : 0); }
+  if (IN(t, T_ESC - .05, T_ROI - .05)) { fr = .18; larvaOn = true; }
+  if (IN(t, T_METE - .05, T_TEM - .05)) { larvaOn = true; const k1 = ease(clamp((t - T_METE) / .8)); const k2 = ease(clamp((t - T_PUXAR - .1) / .9)); fr = .2 + .8 * k1 - .85 * k2; pulled = k2; }
+  xFinger.geometry.setDrawRange(0, Math.floor(XFIDX * clamp(fr, 0, 1) / 6) * 6); const tipP = xCurve.getPointAt(clamp(fr, .001, 1)); xTip.position.copy(tipP); xTipG.position.copy(tipP); xTip.visible = xTipG.visible = fr > 0;
+  xLarva.forEach((s, i) => { s.visible = larvaOn; if (!larvaOn) return; if (pulled > 0) { const p = clamp(fr + i * .028, 0, 1); s.position.copy(xCurve.getPointAt(p)); if (fr + i * .028 > 1) s.position.x += (fr + i * .028 - 1) * 3; } else s.position.set(2.85 + i * .11, 2.05 + Math.sin(t * 7 + i * .9) * .04, 0); });
+  larvaLab.visible = IN(t, T_ESC + .2, T_ROI - .05); if (larvaLab.visible) { const p2 = pop(t - T_ESC - .2, .3); larvaLab.scale.set(.9 * p2, .9 * 150 / 640 * p2, 1); }
+  xLab.visible = xr;
+  xRings.forEach((r, i) => { const k = ((t - T_ESC) * .9 + i / 3) % 1; r.visible = IN(t, T_ESC - .05, T_ROI - .05); r.position.set(2.9, 2.05, 0); r.rotation.y = Math.PI / 2; r.scale.setScalar(.1 + k * .9); r.material.opacity = 1 - k; });
+  // ---- ilha ----
+  pin.visible = isl2; pin.scale.setScalar(.9 * pop(t - T_MADA, .35)); pin.position.y = 1.0 + Math.sin(t * 4) * .06; mdgLab.visible = IN(t, T_MADA, T_TEMG - .05); { const p2 = pop(t - T_MADA - .2, .3); mdgLab.scale.set(2.2 * p2, 2.2 * 150 / 640 * p2, 1); }
+  minis.forEach((P, i) => { const gone = i !== 2 && t > VAN[[0, 1, 3, 4].indexOf(i)] ; const k = gone ? clamp((t - VAN[[0, 1, 3, 4].indexOf(i)]) / .25) : 0; P.root.scale.setScalar(.27 * (1 - k) + .0001); P.root.visible = k < 1; P.head.rotation.y = Math.sin(t * 2 + i) * .3; blink(P, t + i * .7); });
+  pufs.forEach((p, i) => { if (i === 2) { p.visible = false; return; } const vt = VAN[[0, 1, 3, 4].indexOf(i)]; p.visible = isl2 && IN(t, vt, vt + .5); if (p.visible) { p.position.set(minis[i].root.position.x, .55, .25); p.scale.setScalar(.5 * pop(t - vt, .2)); } });
+  villagers.forEach((p, i) => { poseP(p, i === 1 && t > T_AZAR - .2 ? PP.point : PP.stand, 0, t); face(p, t > T_AZAR - .2 ? 'shock' : 'neutral', t); p.root.visible = t < T_POR - .05; });
+  sp3(azarS, isl2 && IN(t, T_AZAR - .2, T_POR - .05), T_AZAR - .2, V(.35, 1.25, 1.35), .4);
+  sp3(fearS, isl2 && IN(t, T_TEMG, T_POR - .05), T_TEMG, V(-.4, 1.2, 1.45), .3);
+  sp3(warnS, isl2 && IN(t, T_SUMIR - .1, T_CALMA), T_SUMIR - .1, V(0, 1.15, .25), .45);
+  // ---- jantar ----
+  flame.scale.setScalar(.35 + Math.sin(t * 13) * .03);
+  // ---- fundo ----
+  if (xr) { scene.background = XRBG; scene.fog.near = 300; scene.fog.far = 400; hemi.intensity = .6; } else { scene.background = SKYT; scene.fog.near = 25; scene.fog.far = 95; hemi.intensity = 1.25; }
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true);
+  sun.position.copy(tg).add(V(-7, 9, 6)); sun.target.position.copy(tg);
+  // ---------- HTML ----------
+  fixed($('hook'), t < 1.45 ? pop(t - .02, .3) : 0);
+  place($('idc'), IN(t, T_AYE - .1, T_DEDO2 - .05), 540, 400, pop(t - T_AYE + .1, .35), -2);
+  { const on = IN(t, T_CIENT - .05, T_OITO - .05); $('rec').style.opacity = on ? 1 : 0; $('rec').querySelector('i').style.opacity = (t % 1) < .6 ? 1 : 0; $('rect').textContent = '00:' + String(Math.floor(t)).padStart(2, '0'); }
+  const tg2 = [$('t1'), $('t2')]; tg2.forEach(e => e.style.opacity = 0);
+  const tag = (el, txt, cls, on, t0, rot2 = -3, y = 330) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, 540, y, pop(t - t0, .3), rot2); };
+  tag(tg2[0], '📡 FUNDO… BEM FUNDO', 'cyan', IN(t, T_ENF, T_LAMB - .2), T_ENF, -2);
+  tag(tg2[0], '😋 E AINDA LAMBEU', 'orange', IN(t, T_LAMB - .1, T_VOCE - .05), T_LAMB - .1, 3);
+  tag(tg2[0], '☝️ DEDO DO MEIO FININHO', 'white', IN(t, T_DEDO2, T_GIRA - .1), T_DEDO2);
+  tag(tg2[0], '🔄 GIRA PRA TODO LADO', 'purple', IN(t, T_GIRA - .1, T_CIENT - .05), T_GIRA - .1, 3);
+  tag(tg2[0], '🔬 CIENTISTAS FILMARAM', 'white small', IN(t, T_CIENT + .1, T_OITO - .05), T_CIENT + .1, -2, 300);
+  tag(tg2[1], '👃 DEDO INTEIRO NO NARIZ', 'red small', IN(t, T_ENFI + .2, T_OITO - .05), T_ENFI + .2, 2, 400);
+  tag(tg2[0], '📏 8 CM: QUASE NA GARGANTA', '', IN(t, T_OITO, T_MAS - .05), T_OITO, -2);
+  tag(tg2[0], '❌ ELE NÃO NASCEU PRA ISSO', 'red', IN(t, T_MAS - .05, T_BATE - .05), T_MAS - .05, 2);
+  tag(tg2[0], '✊ TOC TOC NO TRONCO', 'white', IN(t, T_BATE, T_ESC - .05), T_BATE);
+  tag(tg2[0], '👂 OUVE A LARVA LÁ DENTRO', 'cyan', IN(t, T_ESC - .05, T_ROI - .05), T_ESC - .05, 2);
+  tag(tg2[0], '🦷 RÓI UM BURACO', 'orange', IN(t, T_ROI - .05, T_METE - .05), T_ROI - .05);
+  tag(tg2[0], '☝️ E PUXA PRA FORA', 'cyan', IN(t, T_METE - .05, T_TEM - .05), T_METE - .05, 3);
+  tag(tg2[0], '🔮 "DÁ AZAR"', 'purple', IN(t, T_AZAR - .3, T_POR - .05), T_AZAR - .3, -3, 360);
+  tag(tg2[0], '⚠️ EM PERIGO DE SUMIR', 'red', IN(t, T_POR - .05, T_CALMA - .05), T_POR - .05, 2, 360);
+  tag(tg2[0], '😌 CALMA…', 'white', IN(t, T_CALMA, T_SO - .1), T_CALMA, -2);
+  tag(tg2[0], '🕳️ DEDO NO BURACO = COMIDA', 'orange', IN(t, T_SO - .1, T_PORQUE - .05), T_SO - .1, 2);
+  tag(tg2[0], '🍽️ É SÓ O JANTAR DELE', 'green', IN(t, T_PORQUE - .05, T_EVOCE - .05), T_PORQUE - .05, 2);
+  tag(tg2[0], '🤖 VÍDEO 100% FEITO COM IA', 'purple', IN(t, T_QUER, T_COM2 - .05), T_QUER, -2, 330);
+  { const el = $('big'); const on = IN(t, T_EVOCE - .05, T_QUER - .05); if (on) { el.innerHTML = t < T_COM1 - .05 ? (t < T_TAMBEM - .05 ? 'E VOCÊ?' : 'E VOCÊ?<br><span style="font-size:90px;color:#FFD21F">TAMBÉM? 👃</span>') : '💬 COMENTA<br>AÍ! 👇'; fixed(el, pop(t - (t < T_TAMBEM - .05 ? T_EVOCE - .05 : t < T_COM1 - .05 ? T_TAMBEM - .05 : T_COM1 - .05), .3)); } else fixed(el, 0); }
+  fixed($('final'), t >= T_COM2 - .1 ? pop(t - T_COM2 + .1, .35) : 0);
+  $('wm').style.opacity = .85;
+  let wTxt = null, wSt = 0;
+  for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap'); const capOff = t < 1.45 && false || t >= T_COM2 - .1;
+  if (wTxt && !capOff) { cap2.textContent = wTxt.toUpperCase().replace(/[.,!?:…"“”]/g, ''); cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
