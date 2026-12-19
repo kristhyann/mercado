@@ -1,0 +1,39 @@
+/* Modelo "moderno": A4, coluna lateral discreta, tipografia Inter. */
+@font-face { font-family: "Inter"; src: url("fontes/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inter"; src: url("fontes/Inter-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Inter"; src: url("fontes/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Inter"; src: url("fontes/Inter-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Inter"; src: url("fontes/Inter-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cor: #1f3a5f;          /* azul petróleo discreto */
+  --cor-clara: #eef2f7;
+  --texto: #222;
+  --suave: #5a6472;
+  --linha: #d5dbe3;
+}
+html, body { font-family: "Inter", "Liberation Sans", Arial, sans-serif; color: var(--texto);
+  font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { width: 210mm; min-height: 297mm; display: grid; grid-template-columns: 66mm 1fr; }
+.pagina.sem-lateral { grid-template-columns: 1fr; }
+aside { background: var(--cor-clara); padding: 14mm 8mm 12mm 10mm; }
+main { padding: 14mm 13mm 12mm 11mm; }
+.foto { width: 38mm; height: 38mm; border-radius: 50%; object-fit: cover; display: block;
+  margin: 0 auto 7mm; border: 1.2mm solid #fff; box-shadow: 0 0 0 0.3mm var(--linha); }
+h1 { font-size: 22pt; line-height: 1.1; font-weight: 700; color: var(--cor); letter-spacing: -0.3pt; }
+.cargo { font-size: 11.5pt; font-weight: 500; color: var(--suave); margin-top: 1.5mm; }
+h2 { font-size: 10pt; font-weight: 700; color: var(--cor); text-transform: uppercase; letter-spacing: 0.9pt;
+  margin: 6mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 0.35mm solid var(--linha); }
+aside h2 { margin-top: 5.5mm; font-size: 9pt; }
+aside ul { list-style: none; }
+aside li { margin-bottom: 1.6mm; overflow-wrap: anywhere; }
+.rotulo { display: block; font-size: 7.6pt; color: var(--suave); text-transform: uppercase; letter-spacing: 0.5pt; }
+p { margin-bottom: 1.5mm; }
+.item { margin-bottom: 3.6mm; break-inside: avoid; }
+.item-topo { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+.item-titulo { font-weight: 600; font-size: 10.2pt; }
+.item-periodo { font-size: 8.6pt; color: var(--suave); white-space: nowrap; }
+.item-sub { color: var(--suave); font-weight: 500; margin-bottom: 1mm; }
+main ul { padding-left: 4.2mm; }
+main li { margin-bottom: 0.8mm; }

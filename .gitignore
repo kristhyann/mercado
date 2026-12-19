@@ -10,3 +10,6 @@ node_modules/
 video-agent/.tmp/
 video-agent/sources/
 video-agent/takes/
+
+# currículos: dados pessoais dos candidatos ficam só localmente
+curriculos/candidatos/
