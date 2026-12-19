@@ -1,0 +1,657 @@
+{
+ "duration": 44.525,
+ "sentences": [
+  {
+   "text": "Ontem eu disse que ia parar. Hoje eu tô aqui pra contar o que vocês fizeram.",
+   "start": 0.0,
+   "end": 4.64,
+   "words": [
+    {
+     "w": "Ontem",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "w": "eu",
+     "start": 0.38,
+     "end": 0.58
+    },
+    {
+     "w": "disse",
+     "start": 0.58,
+     "end": 0.84
+    },
+    {
+     "w": "que",
+     "start": 0.84,
+     "end": 1.08
+    },
+    {
+     "w": "ia",
+     "start": 1.08,
+     "end": 1.2
+    },
+    {
+     "w": "parar.",
+     "start": 1.2,
+     "end": 1.46
+    },
+    {
+     "w": "Hoje",
+     "start": 1.96,
+     "end": 2.28
+    },
+    {
+     "w": "eu",
+     "start": 2.28,
+     "end": 2.62
+    },
+    {
+     "w": "tô",
+     "start": 2.62,
+     "end": 2.72
+    },
+    {
+     "w": "aqui",
+     "start": 2.72,
+     "end": 2.92
+    },
+    {
+     "w": "pra",
+     "start": 2.92,
+     "end": 3.06
+    },
+    {
+     "w": "contar",
+     "start": 3.06,
+     "end": 3.34
+    },
+    {
+     "w": "o",
+     "start": 3.34,
+     "end": 3.5
+    },
+    {
+     "w": "que",
+     "start": 3.5,
+     "end": 3.6
+    },
+    {
+     "w": "vocês",
+     "start": 3.6,
+     "end": 4.08
+    },
+    {
+     "w": "fizeram.",
+     "start": 4.08,
+     "end": 4.64
+    }
+   ]
+  },
+  {
+   "text": "Eu tinha seiscentos e setenta seguidores. Os vídeos chegavam em muita gente, mas quase ninguém curtia, compartilhava ou seguia. E eu comecei a achar que não valia a pena continuar.",
+   "start": 5.02,
+   "end": 15.2,
+   "words": [
+    {
+     "w": "Eu",
+     "start": 5.02,
+     "end": 5.2
+    },
+    {
+     "w": "tinha",
+     "start": 5.2,
+     "end": 5.4
+    },
+    {
+     "w": "seiscentos",
+     "start": 5.4,
+     "end": 5.8
+    },
+    {
+     "w": "e",
+     "start": 5.8,
+     "end": 6.2
+    },
+    {
+     "w": "setenta",
+     "start": 6.2,
+     "end": 6.6
+    },
+    {
+     "w": "seguidores.",
+     "start": 6.6,
+     "end": 7.2
+    },
+    {
+     "w": "Os",
+     "start": 7.7,
+     "end": 7.86
+    },
+    {
+     "w": "vídeos",
+     "start": 7.86,
+     "end": 8.1
+    },
+    {
+     "w": "chegavam",
+     "start": 8.1,
+     "end": 8.56
+    },
+    {
+     "w": "em",
+     "start": 8.56,
+     "end": 8.72
+    },
+    {
+     "w": "muita",
+     "start": 8.72,
+     "end": 9.02
+    },
+    {
+     "w": "gente,",
+     "start": 9.02,
+     "end": 9.48
+    },
+    {
+     "w": "mas",
+     "start": 9.66,
+     "end": 9.8
+    },
+    {
+     "w": "quase",
+     "start": 9.8,
+     "end": 10.08
+    },
+    {
+     "w": "ninguém",
+     "start": 10.08,
+     "end": 10.38
+    },
+    {
+     "w": "curtia,",
+     "start": 10.38,
+     "end": 11.08
+    },
+    {
+     "w": "compartilhava",
+     "start": 11.24,
+     "end": 12.02
+    },
+    {
+     "w": "ou",
+     "start": 12.02,
+     "end": 12.28
+    },
+    {
+     "w": "seguia.",
+     "start": 12.28,
+     "end": 12.7
+    },
+    {
+     "w": "E",
+     "start": 13.1,
+     "end": 13.24
+    },
+    {
+     "w": "eu",
+     "start": 13.24,
+     "end": 13.32
+    },
+    {
+     "w": "comecei",
+     "start": 13.32,
+     "end": 13.66
+    },
+    {
+     "w": "a",
+     "start": 13.66,
+     "end": 13.68
+    },
+    {
+     "w": "achar",
+     "start": 13.68,
+     "end": 13.94
+    },
+    {
+     "w": "que",
+     "start": 13.94,
+     "end": 14.04
+    },
+    {
+     "w": "não",
+     "start": 14.04,
+     "end": 14.14
+    },
+    {
+     "w": "valia",
+     "start": 14.14,
+     "end": 14.44
+    },
+    {
+     "w": "a",
+     "start": 14.44,
+     "end": 14.56
+    },
+    {
+     "w": "pena",
+     "start": 14.56,
+     "end": 14.72
+    },
+    {
+     "w": "continuar.",
+     "start": 14.72,
+     "end": 15.2
+    }
+   ]
+  },
+  {
+   "text": "Aí eu postei aquele vídeo dos dinossauros indo embora. E em menos de vinte e quatro horas, chegaram as mensagens, os comentários pedindo pra ficar… e mais de mil seguidores.",
+   "start": 15.7,
+   "end": 25.62,
+   "words": [
+    {
+     "w": "Aí",
+     "start": 15.7,
+     "end": 15.86
+    },
+    {
+     "w": "eu",
+     "start": 15.86,
+     "end": 15.98
+    },
+    {
+     "w": "postei",
+     "start": 15.98,
+     "end": 16.3
+    },
+    {
+     "w": "aquele",
+     "start": 16.3,
+     "end": 16.46
+    },
+    {
+     "w": "vídeo",
+     "start": 16.46,
+     "end": 16.8
+    },
+    {
+     "w": "dos",
+     "start": 16.8,
+     "end": 17.0
+    },
+    {
+     "w": "dinossauros",
+     "start": 17.0,
+     "end": 17.6
+    },
+    {
+     "w": "indo",
+     "start": 17.6,
+     "end": 17.76
+    },
+    {
+     "w": "embora.",
+     "start": 17.76,
+     "end": 18.14
+    },
+    {
+     "w": "E",
+     "start": 18.62,
+     "end": 18.68
+    },
+    {
+     "w": "em",
+     "start": 18.68,
+     "end": 18.8
+    },
+    {
+     "w": "menos",
+     "start": 18.8,
+     "end": 19.08
+    },
+    {
+     "w": "de",
+     "start": 19.08,
+     "end": 19.28
+    },
+    {
+     "w": "vinte",
+     "start": 19.28,
+     "end": 19.487
+    },
+    {
+     "w": "e",
+     "start": 19.487,
+     "end": 19.693
+    },
+    {
+     "w": "quatro",
+     "start": 19.693,
+     "end": 19.9
+    },
+    {
+     "w": "horas,",
+     "start": 19.9,
+     "end": 20.4
+    },
+    {
+     "w": "chegaram",
+     "start": 20.4,
+     "end": 21.02
+    },
+    {
+     "w": "as",
+     "start": 21.02,
+     "end": 21.14
+    },
+    {
+     "w": "mensagens,",
+     "start": 21.14,
+     "end": 21.78
+    },
+    {
+     "w": "os",
+     "start": 22.06,
+     "end": 22.14
+    },
+    {
+     "w": "comentários",
+     "start": 22.14,
+     "end": 22.6
+    },
+    {
+     "w": "pedindo",
+     "start": 22.6,
+     "end": 23.08
+    },
+    {
+     "w": "pra",
+     "start": 23.08,
+     "end": 23.24
+    },
+    {
+     "w": "ficar…",
+     "start": 23.24,
+     "end": 23.6
+    },
+    {
+     "w": "e",
+     "start": 24.12,
+     "end": 24.2
+    },
+    {
+     "w": "mais",
+     "start": 24.2,
+     "end": 24.52
+    },
+    {
+     "w": "de",
+     "start": 24.52,
+     "end": 24.7
+    },
+    {
+     "w": "mil",
+     "start": 24.7,
+     "end": 25.04
+    },
+    {
+     "w": "seguidores.",
+     "start": 25.04,
+     "end": 25.62
+    }
+   ]
+  },
+  {
+   "text": "Eu li cada um. E entendi que tinha gente do outro lado esperando o próximo vídeo.",
+   "start": 25.62,
+   "end": 30.7,
+   "words": [
+    {
+     "w": "Eu",
+     "start": 25.62,
+     "end": 26.3
+    },
+    {
+     "w": "li",
+     "start": 26.3,
+     "end": 26.46
+    },
+    {
+     "w": "cada",
+     "start": 26.46,
+     "end": 26.8
+    },
+    {
+     "w": "um.",
+     "start": 26.8,
+     "end": 27.14
+    },
+    {
+     "w": "E",
+     "start": 27.4,
+     "end": 27.6
+    },
+    {
+     "w": "entendi",
+     "start": 27.6,
+     "end": 28.06
+    },
+    {
+     "w": "que",
+     "start": 28.06,
+     "end": 28.2
+    },
+    {
+     "w": "tinha",
+     "start": 28.2,
+     "end": 28.42
+    },
+    {
+     "w": "gente",
+     "start": 28.42,
+     "end": 28.76
+    },
+    {
+     "w": "do",
+     "start": 28.76,
+     "end": 28.92
+    },
+    {
+     "w": "outro",
+     "start": 28.92,
+     "end": 29.1
+    },
+    {
+     "w": "lado",
+     "start": 29.1,
+     "end": 29.38
+    },
+    {
+     "w": "esperando",
+     "start": 29.38,
+     "end": 29.86
+    },
+    {
+     "w": "o",
+     "start": 29.86,
+     "end": 30.08
+    },
+    {
+     "w": "próximo",
+     "start": 30.08,
+     "end": 30.28
+    },
+    {
+     "w": "vídeo.",
+     "start": 30.28,
+     "end": 30.7
+    }
+   ]
+  },
+  {
+   "text": "Então os dinossauros voltaram. E eu também.",
+   "start": 31.04,
+   "end": 33.52,
+   "words": [
+    {
+     "w": "Então",
+     "start": 31.04,
+     "end": 31.34
+    },
+    {
+     "w": "os",
+     "start": 31.34,
+     "end": 31.54
+    },
+    {
+     "w": "dinossauros",
+     "start": 31.54,
+     "end": 32.1
+    },
+    {
+     "w": "voltaram.",
+     "start": 32.1,
+     "end": 32.64
+    },
+    {
+     "w": "E",
+     "start": 32.92,
+     "end": 33.08
+    },
+    {
+     "w": "eu",
+     "start": 33.08,
+     "end": 33.22
+    },
+    {
+     "w": "também.",
+     "start": 33.22,
+     "end": 33.52
+    }
+   ]
+  },
+  {
+   "text": "Obrigado de verdade. Me conta aqui: qual vídeo você quer ver primeiro? Comenta aí. E segue o @olhaso_3D, que agora é que começa.",
+   "start": 34.02,
+   "end": 42.9,
+   "words": [
+    {
+     "w": "Obrigado",
+     "start": 34.02,
+     "end": 34.54
+    },
+    {
+     "w": "de",
+     "start": 34.54,
+     "end": 34.78
+    },
+    {
+     "w": "verdade.",
+     "start": 34.78,
+     "end": 35.18
+    },
+    {
+     "w": "Me",
+     "start": 35.74,
+     "end": 35.84
+    },
+    {
+     "w": "conta",
+     "start": 35.84,
+     "end": 36.04
+    },
+    {
+     "w": "aqui:",
+     "start": 36.04,
+     "end": 36.3
+    },
+    {
+     "w": "qual",
+     "start": 36.64,
+     "end": 36.74
+    },
+    {
+     "w": "vídeo",
+     "start": 36.92,
+     "end": 37.14
+    },
+    {
+     "w": "você",
+     "start": 37.14,
+     "end": 37.36
+    },
+    {
+     "w": "quer",
+     "start": 37.36,
+     "end": 37.52
+    },
+    {
+     "w": "ver",
+     "start": 37.52,
+     "end": 37.66
+    },
+    {
+     "w": "primeiro?",
+     "start": 37.66,
+     "end": 38.0
+    },
+    {
+     "w": "Comenta",
+     "start": 38.28,
+     "end": 38.56
+    },
+    {
+     "w": "aí.",
+     "start": 38.56,
+     "end": 38.76
+    },
+    {
+     "w": "E",
+     "start": 39.24,
+     "end": 39.3
+    },
+    {
+     "w": "segue",
+     "start": 39.3,
+     "end": 39.58
+    },
+    {
+     "w": "o",
+     "start": 39.58,
+     "end": 39.7
+    },
+    {
+     "w": "@olhaso_3D,",
+     "start": 39.7,
+     "end": 41.88
+    },
+    {
+     "w": "que",
+     "start": 41.88,
+     "end": 42.02
+    },
+    {
+     "w": "agora",
+     "start": 42.02,
+     "end": 42.4
+    },
+    {
+     "w": "é",
+     "start": 42.4,
+     "end": 42.6
+    },
+    {
+     "w": "que",
+     "start": 42.6,
+     "end": 42.6
+    },
+    {
+     "w": "começa.",
+     "start": 42.6,
+     "end": 42.9
+    }
+   ]
+  }
+ ]
+}
