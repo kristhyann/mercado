@@ -34,3 +34,4 @@ Quiz prende porque o espectador participa: pensa na resposta, quer saber se acer
 - Entregar `titulos.txt` com **um título por plataforma** (TikTok, Instagram Reels, YouTube Shorts), cada um já com suas hashtags.
 - Tamanho médio: título curto e chamativo (até ~60 caracteres no YouTube), legenda de 1–2 linhas, **4–6 hashtags** relevantes (no YouTube incluir #shorts). Nada longo demais.
 - **Sempre enviar como arquivo .txt** (`titulos.txt` via envio de arquivo), não só no texto da resposta.
+- **Entrega final sempre com 3 arquivos:** `final.mp4` + `capa.jpg` (capa do vídeo) + `titulos.txt`. Nunca entregar o vídeo sem a capa.
