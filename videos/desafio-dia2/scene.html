@@ -1,0 +1,301 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:330px;text-align:center;font-weight:900;font-size:96px;line-height:1.05}
+#hook b{color:#FFD21F;display:block}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:110px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:56px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#22C55E;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}.tag.teal{background:#0D9488;color:#fff}
+.small{font-size:46px;padding:6px 22px;border-radius:18px;border-width:6px;box-shadow:0 6px 0 #111}
+#serie{left:0;top:0;background:#111;border:7px solid #111;border-radius:30px;box-shadow:0 9px 0 rgba(0,0,0,.35);padding:14px 26px 18px;width:700px;box-sizing:border-box}
+#serie .l{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:900;font-size:44px}
+#serie .l b{background:#FF6B6B;color:#fff;padding:0 18px;border-radius:14px}
+#serie .bar{margin-top:10px;height:30px;background:#334155;border-radius:15px;overflow:hidden}
+#serie .bar i{display:block;height:100%;width:21%;background:linear-gradient(90deg,#2DD4BF,#FDE047);border-radius:15px}
+#serie .n{display:flex;justify-content:space-between;color:#CBD5E1;font-weight:800;font-size:28px;margin-top:4px}
+#steps{position:absolute;left:60px;top:170px;width:960px}
+#steps div{opacity:0;background:#fff;color:#111;font-weight:900;font-size:58px;border:7px solid #111;border-radius:24px;box-shadow:0 8px 0 #111;padding:6px 26px;margin:0 0 18px;display:inline-block;transform-origin:0 50%}
+#steps div.no{background:#FF4D6D;color:#fff}
+#cnt{width:1080px;top:230px;text-align:center;font-weight:900;font-size:330px;line-height:1}
+#cntl{width:1080px;top:600px;text-align:center;font-weight:900;font-size:50px}
+#vig{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(10,10,30,.75) 100%)}
+#nums{position:absolute;left:40px;width:1000px;top:420px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#nums span{opacity:0;width:170px;height:130px;line-height:130px;text-align:center;background:#fff;border:7px solid #111;border-radius:26px;box-shadow:0 8px 0 #111;font-weight:900;font-size:80px;color:#111}
+#final{left:50px;width:980px;top:1130px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:50px;line-height:1.18;padding:24px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#0D9488}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#serie .bar i{width:24%}
+#chips{position:absolute;left:0;width:1080px;top:560px;display:flex;justify-content:center;gap:30px}
+#chips span{opacity:0;background:#fff;color:#111;font-weight:900;font-size:60px;border:8px solid #111;border-radius:28px;box-shadow:0 9px 0 #111;padding:10px 30px}
+#chips span.b{background:#FF4D6D;color:#fff}
+#chips span.a{background:#22C55E;color:#fff}
+</style></head><body>
+<div id="vig" class="o"></div>
+<div id="hook" class="o stroke">APOSTO QUE VOCÊ<br>NÃO CONSEGUE<b>FAZER ISSO ✋</b></div>
+<div id="serie" class="o"><div class="l"><span>🦕 RUMO AOS 5 MIL</span><b>DIA 2</b></div><div class="bar"><i></i></div><div class="n"><span>hoje</span><span>5.000</span></div></div>
+<div id="steps"><div>✋ MÃO ABERTA NA MESA</div><br><div>👇 DOBRA O DEDO DO MEIO</div><br><div class="no">💍 LEVANTA O ANELAR</div></div>
+<div id="cnt" class="o stroke"></div><div id="cntl" class="o stroke">✋ TENTA AÍ AGORA · LEVANTA O ANELAR</div>
+<div id="chips"><span class="a">✅ CONSEGUI</span><span class="b">🔒 TRAVOU</span></div>
+<div id="t1" class="o tag"></div><div id="t2" class="o tag small"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Conseguiu levantar o anelar? 💍<br>Comenta aí 👇 (sem trapacear 😏)<br>Manda pro amigo tentar 📲<br><em>Segue 👉 @olhaso_3D</em> · Dia 3 amanhã 19h</span></div>
+<div id="flash" class="o"></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 51.5;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+cam.fov = 50; cam.updateProjectionMatrix();
+// ---------- tempos ----------
+const T_E = WA(/^E$/), T_MAS = WA(/^Mas$/), T_PRIM = WA(/primeiro/), T_ERICK = WA(/^Erick/), T_VALEU = WA(/^Valeu/), T_HOJE = WA(/^Hoje$/),
+  T_PONHA = WA(/^Ponha$/), T_DOBRA = WA(/^Dobra$/), T_AG1 = WA(/^Agora$/), T_VAL = WA(/Valendo/), T_NL = WA(/^Não$/, 0, 24), T_FRAQ = WA(/fraqueza/),
+  T_O = WA(/^O$/, 0, 27), T_TEND = WA(/tendão/), T_COM = WA(/^Com$/), T_TRAV = WA(/travado/), T_AG2 = WA(/^Agora$/, 1), T_POL = WA(/polegar/), T_MIND = WA(/mindinho/),
+  T_ESSE = WA(/^Esse$/), T_IND = WA(/independentes/), T_CMT = WA(/^Comenta$/), T_AMAN = WA(/Amanhã/), T_DIA3 = WA(/^dia$/, 0, 44), T_EEU = WA(/^e$/, 0, 44.5), T_NOME = WA(/nome/, 0, 44), T_SEGUE = WA(/Segue/);
+const C0 = T_VAL + .55; const NUMT = Array.from({ length: 5 }, (_, i) => C0 + i * 1.0);
+const HL = /dia|^2|^5|mil|aposto|mão|erick|primeiro|nome|mesa|dedo|meio|anelar|valendo|levantou|fraqueza|tendão|ligados|preso|travado|polegar|mindinho|independentes|comenta|amanhã|^7|noite|^3|segue|série|amigo/i;
+
+// ---------- céu e luz (turquesa + coral, igual à série) ----------
+const SKYT = canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); r.addColorStop(0, '#0891B2'); r.addColorStop(.35, '#22D3EE'); r.addColorStop(.6, '#A5F3FC'); r.addColorStop(.78, '#FDA4AF'); r.addColorStop(1, '#FB7185'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+scene.background = SKYT;
+const hemi = new THREE.HemisphereLight(0xE0FFFF, 0xFDA4AF, 1.3); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFF1E0, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 60 }); sun.shadow.bias = -.0006; scene.add(sun); scene.add(sun.target);
+scene.fog = new THREE.Fog(0xFBCFE8, 30, 110);
+const ground = add(new THREE.PlaneGeometry(260, 260), MAT(0xFDE68A, .95), 0, 0, 0); ground.rotation.x = -Math.PI / 2;
+const COLS = [0xFF6B6B, 0x2DD4BF, 0xFDE047, 0xA78BFA, 0x38BDF8, 0xFB923C];
+for (let i = 0; i < 40; i++) { const a = rr(0, Math.PI * 2), d = rr(6, 30); const k = i % 3; const x = Math.cos(a) * d, z = Math.sin(a) * d - 7; if (k === 0) ico(rr(.4, 1.1), COLS[i % 6], x, .3, z, scene, 0); else if (k === 1) add(new THREE.ConeGeometry(rr(.4, .8), rr(1.2, 2.4), 6), COLS[(i + 2) % 6], x, .9, z); else { const g = grp(); g.position.set(x, 0, z); cyl(.12, .18, 3, 0xB45309, 0, 1.5, 0, g, 6); for (let j = 0; j < 5; j++) { const l = add(new THREE.ConeGeometry(.25, 1.6, 4), MAT(0x14B8A6, .8), Math.cos(j * 1.25) * .6, 3.0, Math.sin(j * 1.25) * .6, g); l.rotation.set(Math.sin(j * 1.25) * 1.2, 0, -Math.cos(j * 1.25) * 1.2); } } }
+const sunG = glow(22, 0xFFF7D6, .8); sunG.position.set(14, 16, -80);
+// pódio listrado + mesa
+const pod = grp(); for (let i = 0; i < 3; i++) cyl(2.3 - i * .02, 2.35 - i * .02, .17, i % 2 ? 0xFFFFFF : 0xFF6B6B, 0, .085 + i * .17, 0, pod, 30);
+const TOP = 1.05;
+box(3.2, .14, 2.3, 0xB45309, 0, TOP - .07, 0); box(3.3, .05, 2.4, 0x92400E, 0, TOP - .16, 0);
+[[-1.4, -.95], [1.4, -.95], [-1.4, .95], [1.4, .95]].forEach(([x, z]) => box(.16, TOP - .6, .16, 0x92400E, x, .51 + (TOP - .6) / 2, z));
+
+// ---------- mão gigante ----------
+const SKIN = 0xC68642;
+const skinM = MAT(SKIN, .7, { transparent: true, opacity: 1 }), nailM = MAT(0xFBCFE8, .4, { transparent: true, opacity: 1 });
+const HAND = grp(); HAND.position.set(0, TOP + .2, -.15);
+const palm = add(new THREE.BoxGeometry(1.0, .26, 1.0), skinM, 0, 0, 0, HAND); palm.geometry = new THREE.BoxGeometry(1.0, .26, 1.0, 2, 1, 2);
+const wrist = add(new THREE.CylinderGeometry(.34, .36, 1.3, 10), skinM, 0, -.02, -1.1, HAND); wrist.rotation.x = Math.PI / 2; wrist.scale.set(1.25, 1, .7);
+const sleeve = add(new THREE.CylinderGeometry(.46, .48, .6, 10), MAT(0xFF6B6B, .8), 0, -.02, -1.75, HAND); sleeve.rotation.x = Math.PI / 2; sleeve.scale.set(1.2, 1, .8);
+function finger(x, z, lens, r, par = HAND) { const base = grp(par); base.position.set(x, 0, z); const joints = []; let p = base;
+  lens.forEach((L, i) => { const j = grp(p); if (i) j.position.z = lens[i - 1]; joints.push(j); const rr2 = r * (1 - i * .1); const m = add(new THREE.CylinderGeometry(rr2 * .95, rr2, L, 10), skinM, 0, 0, L / 2, j); m.rotation.x = Math.PI / 2; ico(rr2 * 1.02, skinM, 0, 0, 0, j, 1);
+    if (i === lens.length - 1) { ico(rr2 * .95, skinM, 0, 0, L, j, 1); const n = add(new THREE.BoxGeometry(rr2 * 1.2, .02, L * .45), nailM, 0, rr2 * .9, L * .68, j); } p = j; });
+  return { base, joints }; }
+const FX = { idx: .36, mid: .12, ring: -.12, pink: -.36 };
+const F = {
+  idx: finger(.36, .5, [.42, .27, .22], .1), mid: finger(.12, .52, [.47, .3, .24], .105), ring: finger(-.12, .5, [.43, .28, .22], .1), pink: finger(-.38, .46, [.33, .21, .18], .085),
+};
+const ringG = add(new THREE.TorusGeometry(.115, .03, 6, 16), MAT(0xFACC15, .25, { metalness: .8, emissive: 0x7A5A00, emissiveIntensity: .4 }), 0, 0, .2, F.ring.joints[0]); const ringGl = glow(.5, 0xFDE047, .0, F.ring.joints[0]); ringGl.position.set(0, .1, .2);
+const thumbB = grp(HAND); thumbB.position.set(.5, -.03, -.1); thumbB.rotation.y = .75; F.thumb = finger(0, 0, [.38, .3], .12, thumbB);
+// tendões (raio-x)
+const tendM = BAS(0xFFF7ED, { transparent: true, opacity: .95 });
+const TEN = {}; Object.entries({ idx: .36, mid: .12, ring: -.12, pink: -.38 }).forEach(([k, x]) => { const g = grp(HAND); const len = 1.0; const b = add(new THREE.BoxGeometry(.045, .03, len), tendM.clone(), 0, 0, 0, g); g.position.set(x * .8, .145, -.02); g.rotation.y = -x * .2; b.castShadow = false; g.visible = false; TEN[k] = { g, b }; });
+const band = add(new THREE.BoxGeometry(.3, .035, .09), BAS(0xFDE047, { transparent: true, opacity: 1 }), 0, .15, .32, HAND); band.visible = false; band.castShadow = false;
+const bandGl = glow(.9, 0xFDE047, .8, HAND); bandGl.position.set(0, .2, .32); bandGl.visible = false;
+const xrM = BAS(0x67E8F9, { transparent: true, opacity: .0, depthWrite: false });
+const lockE = ES('🔒', .42), chain = ES('🔗', .38), noE = ES('❌', .5), okT = ES('✅', .38), okP = ES('✅', .38), trem = ES('😤', .4), smirk = ES('😏', .5), muscle = ES('💪', .45);
+// pessoa e dino da série
+const me = buildPerson({ skin: 0xC68642, shirt: 0xFF6B6B, pants: 0x1E3A8A, hair: 0x1A1A1A }); scene.add(me.root);
+const DM = 0xFDE047;
+function dino(s = 1, c = DM) { const g = grp(); g.scale.setScalar(s); const m = MAT(c, .75), d = MAT(0x5B2A6E, .8);
+  const body = add(new THREE.IcosahedronGeometry(1, 1), m, 0, 2.1, 0, g); body.scale.set(.85, .75, 1.45);
+  const neck = []; let par; const nb = grp(g); nb.position.set(0, 2.5, -1.15); par = nb;
+  for (let i = 0; i < 7; i++) { const sg = grp(par); if (i) sg.position.set(0, .42, 0); sg.rotation.x = i ? .13 : -.95; const r = .34 - i * .03; add(new THREE.CylinderGeometry(r * .92, r, .5, 7), m, 0, .21, 0, sg); neck.push(sg); par = sg; }
+  const head = grp(par); head.position.set(0, .45, 0); head.rotation.x = .55; add(new THREE.BoxGeometry(.32, .3, .6), m, 0, .05, -.18, head);
+  const eyes = [-1, 1].map(sx => add(new THREE.BoxGeometry(.05, .07, .05), d, sx * .16, .12, -.25, head));
+  const tail = []; par = grp(g); par.position.set(0, 2.2, 1.3);
+  for (let i = 0; i < 9; i++) { const sg = grp(par); if (i) sg.position.set(0, 0, .48); sg.rotation.x = i ? .07 : .35; const r = .42 - i * .045; const tm = add(new THREE.CylinderGeometry(r * .85, r, .52, 7), m, 0, 0, .24, sg); tm.rotation.x = Math.PI / 2; tail.push(sg); par = sg; }
+  const legs = [[-.5, -.75], [.5, -.75], [-.5, .8], [.5, .8]].map(([x, z]) => { const l = grp(g); l.position.set(x, 1.75, z); add(new THREE.CylinderGeometry(.24, .2, 1.75, 7), m, 0, -.85, 0, l); add(new THREE.CylinderGeometry(.24, .26, .12, 7), d, 0, -1.72, 0, l); return l; });
+  for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(1.1, .08, .18), d, 0, 2.72 - Math.abs(i - 1.5) * .05, -.6 + i * .4, g);
+  g.userData = { neck, tail, legs, head, body, eyes }; return g; }
+const baby = dino(.21);
+const wave = ES('👋', .4), party = ES('🥳', .45);
+const confetti = Array.from({ length: 60 }, (_, i) => { const m = box(.07, .07, .02, BAS(COLS[i % 6]), 0, 0, 0); m.castShadow = false; m.userData = { x: rr(-2.4, 2.4), z: rr(-1.5, 1.5), v: rr(.6, 1.3), p: rr(0, 1), r: rr(0, 6) }; m.visible = false; return m; });
+
+// ---------- palco do destaque (x = 60) ----------
+const ST = grp(); ST.position.set(60, 0, 0);
+cyl(2.6, 2.7, .12, 0xA78BFA, 0, .06, 0, ST, 30);
+box(1.3, 1.1, 1.1, 0xFACC15, 0, .67, 0, ST); box(1.2, .75, 1.0, 0xCBD5E1, -1.3, .5, 0, ST); box(1.2, .5, 1.0, 0xFB923C, 1.3, .37, 0, ST);
+const numTex = (n, c) => canvasTex(200, 200, g => { g.fillStyle = c; g.fillRect(0, 0, 200, 200); g.fillStyle = '#111'; g.font = '900 150px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 100, 110); });
+[['1', '#FACC15', 0, .67], ['2', '#CBD5E1', -1.3, .5], ['3', '#FB923C', 1.3, .37]].forEach(([n, c, x, y]) => add(new THREE.PlaneGeometry(.6, .6), new THREE.MeshBasicMaterial({ map: numTex(n, c) }), x, y, .56, ST).castShadow = false);
+const plateTex = (big, sub, bg, fg, sc) => canvasTex(1024, 320, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(6, 6, 1012, 308, 60); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(22, 20, 980, 280, 48); g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = "900 116px P,'Noto Color Emoji'"; g.fillText(big, 512, 128); g.font = "900 64px P,'Noto Color Emoji'"; g.fillStyle = sc; g.fillText(sub, 512, 240); });
+const plate1 = add(new THREE.PlaneGeometry(2.9, .906), new THREE.MeshBasicMaterial({ map: plateTex('@erick.cpx477', '🥇 1º A COMENTAR', '#FFFFFF', '#111', '#0D9488'), transparent: true, toneMapped: false }), 0, 2.75, .3, ST); plate1.castShadow = false;
+const plate2 = add(new THREE.PlaneGeometry(2.0, .625), new THREE.MeshBasicMaterial({ map: plateTex('@VOCÊ? 👀', 'AMANHÃ PODE SER', '#FDE047', '#111', '#B91C1C'), transparent: true, toneMapped: false }), -1.45, 1.55, .7, ST); plate2.castShadow = false;
+const trophy = ES('🏆', .9, ST), crown = ES('👑', .5, ST);
+const stGl = glow(4.5, 0xFFF7D6, .5, ST); stGl.position.set(0, 2.2, -.4);
+
+// ---------- calendário (x = -60) ----------
+const CAL = grp(); CAL.position.set(-60, 0, 0);
+cyl(2.4, 2.5, .12, 0x2DD4BF, 0, .06, 0, CAL, 30);
+const pageTex = (top, big, sub, col) => canvasTex(512, 600, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 600); g.fillStyle = col; g.fillRect(0, 0, 512, 150); g.fillStyle = '#fff'; g.font = '900 78px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(top, 256, 80); g.fillStyle = '#111'; g.font = '900 170px P'; g.fillText(big, 256, 330); g.font = "900 70px P,'Noto Color Emoji'"; g.fillStyle = col; g.fillText(sub, 256, 510); });
+add(new THREE.BoxGeometry(2.2, 2.6, .2), MAT(0x111827, .6), 0, 2.2, 0, CAL);
+const p2 = add(new THREE.PlaneGeometry(2.0, 2.35), new THREE.MeshBasicMaterial({ map: pageTex('AMANHÃ', 'DIA 3', '⏰ 19H', '#FF6B6B'), toneMapped: false }), 0, 2.15, .11, CAL); p2.castShadow = false;
+const flip = grp(CAL); flip.position.set(0, 3.33, .13);
+const p1 = add(new THREE.PlaneGeometry(2.0, 2.35), new THREE.MeshBasicMaterial({ map: pageTex('HOJE', 'DIA 2', '💍 ANELAR', '#0D9488'), toneMapped: false, side: THREE.DoubleSide }), 0, -1.18, 0, flip); p1.castShadow = false;
+for (const sx of [-.6, .6]) cyl(.06, .06, .3, 0x94A3B8, sx, 3.45, .1, CAL, 8);
+const clock = grp(CAL); clock.position.set(1.85, 3.3, .3); cyl(.55, .55, .12, 0xFFFFFF, 0, 0, 0, clock, 24).rotation.x = Math.PI / 2; add(new THREE.TorusGeometry(.56, .06, 6, 24), MAT(0xFF6B6B, .5), 0, 0, 0, clock);
+const hH = grp(clock); hH.position.z = .08; box(.05, .28, .02, BAS(0x111111), 0, .14, 0, hH); const hM = grp(clock); hM.position.z = .09; box(.035, .42, .02, BAS(0x111111), 0, .21, 0, hM);
+const NAMES = ['@você? 👀', '@seu_nome', '@quem_comentar', '@tu_mesmo 😎'].map((n, i) => label(n, ['#FDE047', '#FFFFFF', '#2DD4BF', '#A78BFA'][i], 1.5, CAL, '#111'));
+const mega = ES('📣', .9, CAL);
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const IN = (t, a, b) => t >= a && t < b;
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+[[.05, 'whoosh'], [T_E, 'pop'], [T_MAS, 'whoosh'], [T_ERICK - .1, 'win'], [T_HOJE, 'pop'], [T_PONHA, 'whoosh'], [T_PONHA + .5, 'clang'], [T_DOBRA + .3, 'pop'], [T_AG1, 'boing'], [T_VAL, 'ding'], ...NUMT.map(t => [t, 'tick']),
+  [T_NL, 'buzzx'], [T_FRAQ, 'pop'], [T_O, 'zap'], [T_TEND, 'ding'], [T_COM, 'clang'], [T_TRAV, 'buzzx'], [T_AG2, 'whoosh'], [T_POL + .1, 'pop'], [T_MIND + .1, 'pop'], [T_IND, 'ding'], [T_CMT, 'whoosh'],
+  [T_AMAN, 'whoosh'], [T_DIA3 - .3, 'puf'], [T_NOME, 'ding'], [T_SEGUE, 'pop']].forEach(([t, k]) => ev(t, k));
+const sp3 = (s, on, t0, pos, sc, t) => { s.visible = on; if (on) { s.scale.setScalar((sc || s.userData.s) * pop(t - t0, .3)); s.position.copy(pos); } };
+const wp = o => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+const REST = [.17, .12, .08];
+function setF(f, a) { f.joints.forEach((j, i) => j.rotation.x = a[i] ?? 0); }
+const trying = t => IN(t, T_AG1 + .2, T_VAL + .2) || IN(t, C0, T_NL + 1.0) || IN(t, T_COM + .2, T_AG2) || IN(t, T_MIND + .6, T_IND + .6) || t < T_MAS;
+
+window.draw = function (t) {
+  // ---- mão ----
+  const setup = IN(t, T_PONHA, T_DOBRA + .6); // reconstrói a posição
+  const drop = setup ? 1 - ease(clamp((t - T_PONHA) / .5)) : 0; HAND.position.y = TOP + .2 + drop * .9;
+  const fold = t < T_PONHA ? 1 : ease(clamp((t - T_DOBRA - .1) / .6));
+  setF(F.idx, REST); setF(F.pink, REST);
+  setF(F.mid, [lerp(REST[0], .5, fold), lerp(REST[1], 2.5, fold), lerp(REST[2], .4, fold)]);
+  const tr = trying(t) ? 1 : 0; const shake = tr * (.04 * Math.sin(t * 47) + .02 * Math.sin(t * 31));
+  setF(F.ring, [REST[0] - tr * .1 + shake, REST[1] - tr * .05, REST[2]]);
+  const thL = ease(clamp((t - T_POL - .05) / .35)) * (t < T_CMT ? 1 : 1 - ease(clamp((t - T_CMT) / .4)));
+  const piL = ease(clamp((t - T_MIND - .05) / .35)) * (t < T_CMT ? 1 : 1 - ease(clamp((t - T_CMT) / .4)));
+  F.thumb.joints[0].rotation.set(-.9 * thL + .15, 0, 0); F.thumb.joints[1].rotation.x = .15 - .2 * thL; thumbB.rotation.z = .5 * thL;
+  setF(F.pink, [REST[0] - (.9 + .15 * Math.sin(t * 9)) * piL, REST[1] - .1 * piL, REST[2]]);
+  ringGl.material.opacity = trying(t) && t > T_PONHA ? .5 + .3 * Math.sin(t * 10) : 0;
+  // raio-x
+  const xr = IN(t, T_O - .1, T_COM) ? 1 : IN(t, T_ESSE - .1, T_CMT) ? 1 : 0;
+  skinM.opacity = xr ? .38 : 1; nailM.opacity = skinM.opacity; skinM.depthWrite = !xr;
+  Object.entries(TEN).forEach(([k, o]) => { o.g.visible = !!xr; o.b.material.color.set(t > T_ESSE - .1 && (k === 'pink') ? 0x4ADE80 : (k === 'mid' || k === 'ring') ? 0xFDBA74 : 0xFFF7ED); });
+  const bOn = IN(t, T_O + .3, T_COM) || IN(t, T_ESSE - .1, T_CMT); band.visible = bOn; bandGl.visible = bOn; bandGl.material.opacity = .5 + .4 * Math.abs(Math.sin(t * 5));
+  // ---- sprites da mão ----
+  const ringTip = wp(F.ring.joints[2]), midP = wp(F.mid.joints[1]), thTip = wp(F.thumb.joints[1]), piTip = wp(F.pink.joints[2]);
+  sp3(lockE, IN(t, T_COM, T_AG2), T_COM, midP.clone().add(V(.05, .55, .15)), .4, t);
+  sp3(chain, IN(t, T_COM + .5, T_AG2), T_COM + .5, wp(F.ring.joints[0]).add(V(-.05, .5, .2)), .35, t);
+  sp3(noE, IN(t, T_NL, T_FRAQ) || IN(t, T_TRAV, T_AG2), t < T_FRAQ ? T_NL : T_TRAV, ringTip.clone().add(V(-.15, .4, .1)), .32, t);
+  sp3(trem, IN(t, C0 + 2.0, T_NL), C0 + 2.0, ringTip.clone().add(V(-.2, .5, .1)), .4, t);
+  sp3(smirk, IN(t, T_NL + .3, T_FRAQ), T_NL + .3, V(-.65, 1.85, .4), .45, t);
+  sp3(muscle, IN(t, T_FRAQ, T_O), T_FRAQ, V(.55, 1.95, .4), .45, t);
+  sp3(okT, IN(t, T_POL + .3, T_CMT), T_POL + .3, thTip.clone().add(V(.1, .35, 0)), .35, t);
+  sp3(okP, IN(t, T_MIND + .3, T_CMT), T_MIND + .3, piTip.clone().add(V(-.1, .35, 0)), .35, t);
+  // ---- pessoa e dino ----
+  const onStage = IN(t, T_MAS, T_PONHA);
+  let P = PP.stand, mp, mr = 0, bp, br2;
+  if (onStage) { mp = V(61.55, .12, 1.0); mr = -.5; P = t > T_ERICK - .1 ? { ...PP.cheer, lx: -2.9 + Math.sin(t * 9) * .3, rx: -2.9 - Math.sin(t * 9) * .3 } : PP.point; bp = V(61.3, .62, .1); br2 = Math.PI + .4; }
+  else { mp = V(1.25, .51, 1.45); mr = -.3; bp = V(-1.3, .51, 1.55); br2 = Math.PI + .6; P = t >= T_SEGUE ? { ...PP.cheer, lx: -2.9 + Math.sin(t * 8) * .3 } : IN(t, T_CMT, T_AMAN) ? PP.point : IN(t, T_NL, T_O) ? PP.shrug : PP.think; }
+  me.root.position.copy(mp); me.root.rotation.y = mr; poseP(me, P, 0, t); face(me, onStage || t >= T_SEGUE ? 'happy' : IN(t, T_NL, T_O) ? 'shock' : 'happy', t);
+  baby.position.copy(bp); baby.rotation.y = br2; baby.position.y += (onStage && t > T_ERICK) ? Math.abs(Math.sin(t * 7)) * .12 : 0;
+  const u = baby.userData; u.neck.forEach((n, i) => { if (i) n.rotation.x = .13 + Math.sin(t * 1.5 + i * .4) * .03; }); u.tail.forEach((n, i) => { if (i) n.rotation.y = Math.sin(t * 2 - i * .5) * .1; });
+  const hd = wp(me.head);
+  sp3(party, IN(t, T_ERICK, T_PONHA), T_ERICK, hd.clone().add(V(.45, .35, .1)), .45, t);
+  sp3(wave, t > T_SEGUE, T_SEGUE, hd.clone().add(V(.5, .35, .1)), .4, t);
+  // palco
+  sp3(trophy, IN(t, T_PRIM, T_PONHA), T_PRIM, V(0, 1.75 + .05 * Math.sin(t * 3), .2).add(ST.position), .85, t);
+  sp3(crown, IN(t, T_ERICK, T_PONHA), T_ERICK, V(1.25, 3.25, .35).add(ST.position), .45, t);
+  { const k = t > T_ERICK - .15 ? pop(t - T_ERICK + .15, .35) : 0; plate1.scale.setScalar(Math.max(k, .001)); plate1.visible = k > 0; plate1.position.y = 2.75 + .04 * Math.sin(t * 2); }
+  { const k = t > T_HOJE ? pop(t - T_HOJE, .35) : 0; plate2.scale.setScalar(Math.max(k, .001)); plate2.visible = k > 0; }
+  confetti.forEach(c => { c.visible = IN(t, T_ERICK - .1, T_PONHA); if (!c.visible) return; const k = ((t - T_ERICK) * c.userData.v * .5 + c.userData.p) % 1; c.position.set(60 + c.userData.x, 4.0 - k * 3.7, c.userData.z); c.rotation.set(t * 3 + c.userData.r, t * 2, 0); });
+  // ---- calendário ----
+  const fk = ease(clamp((t - T_DIA3 + .45) / .6)); flip.rotation.x = -fk * Math.PI * .97; p1.visible = fk < .99;
+  const ck = ease(clamp((t - T_AMAN - .3) / 1.2)); hH.rotation.z = -lerp(.5, 7 / 12, ck) * Math.PI * 2; hM.rotation.z = -ck * Math.PI * 4;
+  NAMES.forEach((n, i) => { const t0 = T_NOME + .1 + i * .3; n.visible = t > t0 && t < T_SEGUE; if (n.visible) { const p = pop(t - t0, .3); n.scale.set(1.5 * p, 1.5 * 150 / 640 * p, 1); n.position.set([-.6, 1.1, -.7, 1.0][i], [.7, 1.0, 4.0, .45][i] + Math.sin(t * 2 + i) * .05, .6); } });
+  sp3(mega, IN(t, T_EEU, T_SEGUE), T_EEU, V(-1.9, 3.3, .5), .8, t);
+  // ---- câmera ----
+  let cp, tg;
+  const S = (t0, t1, a, b, c, d) => { const k = ease(clamp((t - t0) / (t1 - t0))); cp = V(...a).lerp(V(...b), k); tg = V(...c).lerp(V(...d), k); };
+  const HY = TOP + .1;
+  if (t < T_E) S(0, T_E, [1.5, HY + 1.4, 2.9], [1.3, HY + 1.3, 2.6], [0, HY, .35], [0, HY, .35]);
+  else if (t < T_MAS) S(T_E, T_MAS, [-2.6, HY + 1.6, 3.8], [-1.9, HY + 1.3, 3.4], [0, HY - .1, 0], [0, HY - .1, .1]);
+  else if (t < T_PRIM) S(T_MAS, T_PRIM, [60, 3.2, 9.5], [60, 2.9, 8.5], [60, 1.7, 0], [60, 1.8, 0]);
+  else if (t < T_VALEU) S(T_PRIM, T_VALEU, [60.2, 2.5, 7.4], [60, 2.5, 6.8], [60, 2.1, 0], [60, 2.15, 0]);
+  else if (t < T_HOJE) S(T_VALEU, T_HOJE, [62.6, 2.6, 7.6], [62.3, 2.5, 7.1], [60.6, 1.9, 0], [60.6, 1.9, 0]);
+  else if (t < T_PONHA) S(T_HOJE, T_PONHA, [58.0, 2.3, 6.4], [58.3, 2.3, 6.0], [59.2, 1.8, .4], [59.2, 1.8, .4]);
+  else if (t < T_DOBRA) S(T_PONHA, T_DOBRA, [.3, HY + 1.9, 3.0], [.2, HY + 1.6, 2.7], [0, HY - .1, .1], [0, HY - .1, .1]);
+  else if (t < T_AG1) S(T_DOBRA, T_AG1, [.2, HY + .85, 2.6], [.15, HY + .8, 2.35], [0, HY - .1, .35], [0, HY - .1, .35]);
+  else if (t < T_VAL) S(T_AG1, T_VAL, [-1.0, HY + .9, 2.4], [-.8, HY + .8, 2.1], [-.1, HY, .5], [-.1, HY, .5]);
+  else if (t < T_NL) { const a = .55 - (t - T_VAL) * .2; cp = V(Math.sin(a) * 2.8, HY + 1.05, Math.cos(a) * 2.8 + .2); tg = V(0, HY - .05, .3); }
+  else if (t < T_O) S(T_NL, T_O, [-1.0, HY + .7, 1.9], [-.8, HY + .65, 1.7], [-.15, HY - .05, .55], [-.15, HY - .05, .55]);
+  else if (t < T_COM) S(T_O, T_COM, [.2, HY + 2.3, 1.6], [.1, HY + 2.0, 1.3], [0, HY, .0], [0, HY, .05]);
+  else if (t < T_AG2) S(T_COM, T_AG2, [-1.5, HY + 1.0, 2.0], [-1.3, HY + .9, 1.8], [0, HY, .4], [0, HY, .4]);
+  else if (t < T_ESSE) S(T_AG2, T_ESSE, [.4, HY + 1.2, 2.9], [.3, HY + 1.1, 2.6], [0, HY + .05, .2], [0, HY + .05, .2]);
+  else if (t < T_CMT) S(T_ESSE, T_CMT, [.2, HY + 2.3, 1.8], [.1, HY + 2.1, 1.5], [0, HY, .1], [0, HY, .1]);
+  else if (t < T_AMAN) S(T_CMT, T_AMAN, [2.0, 3.0, 6.6], [1.4, 2.8, 6.0], [0, 1.3, 0], [0, 1.3, 0]);
+  else if (t < T_SEGUE) S(T_AMAN, T_SEGUE, [-59.0, 3.0, 11.0], [-59.3, 2.7, 10.2], [-59.4, 2.3, 0], [-59.4, 2.25, 0]);
+  else { const a = -.3 + (t - T_SEGUE) * .08; cp = V(Math.sin(a) * 7.0, 3.3, Math.cos(a) * 7.0); tg = V(0, .45, 0); }
+  const fv = IN(t, T_AMAN, T_SEGUE) ? 40 : 50; if (cam.fov !== fv) { cam.fov = fv; cam.updateProjectionMatrix(); } cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true);
+  sun.position.copy(tg).add(V(5, 10, 7)); sun.target.position.copy(tg);
+  // ---------- HTML ----------
+  fixed($('hook'), t < T_E - .05 ? pop(t - .02, .3) : 0);
+  place($('serie'), IN(t, T_E - .05, T_MAS - .05) || IN(t, T_AMAN, T_SEGUE), 540, t < 20 ? 380 : 300, pop(t - (t < 20 ? T_E - .05 : T_AMAN), .35));
+  [...$('steps').querySelectorAll('div')].forEach((d, i) => { const t0 = [T_PONHA, T_DOBRA, T_AG1][i] - .05; const on = IN(t, t0, T_VAL + .4); d.style.opacity = on ? 1 : 0; d.style.transform = `scale(${on ? pop(t - t0, .3) : 0}) rotate(${i % 2 ? 1.5 : -1.5}deg)`; });
+  { const el = $('cnt'); let n = -1; NUMT.forEach((k, i) => { if (t >= k - .03) n = i; }); const on = IN(t, C0 - .03, T_NL); if (on && n >= 0) { el.textContent = String(5 - n); el.style.color = n === 4 ? '#FF4D6D' : '#fff'; el.style.fontSize = '330px'; fixed(el, pop(t - NUMT[n] + .03, .22)); } else if (IN(t, T_VAL + .4, C0 - .03)) { el.textContent = 'VALENDO!'; el.style.color = '#FDE047'; el.style.fontSize = '150px'; fixed(el, pop(t - T_VAL - .4, .25)); } else fixed(el, 0); }
+  fixed($('cntl'), IN(t, C0, T_NL) ? 1 : 0);
+  const inC = IN(t, C0, T_NL); $('vig').style.opacity = inC ? .3 + clamp((t - C0) / 5) * .4 : 0;
+  $('flash').style.opacity = IN(t, T_VAL - .05, T_VAL + .25) ? .7 * (1 - (t - T_VAL + .05) / .3) : 0;
+  [...$('chips').querySelectorAll('span')].forEach((s2, i) => { const t0 = T_CMT + .6 + i * .5; const on = IN(t, t0, T_AMAN); s2.style.opacity = on ? 1 : 0; s2.style.transform = `scale(${on ? pop(t - t0, .25) : 0}) rotate(${i ? 3 : -3}deg)`; });
+  const tg2 = [$('t1'), $('t2')]; tg2.forEach(e => e.style.opacity = 0);
+  const tag = (el, txt, cls, on, t0, rot2 = -3, y = 330) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, 540, y, pop(t - t0, .3), rot2); };
+  tag(tg2[0], '📣 PROMETIDO É CUMPRIDO', 'teal', IN(t, T_MAS - .05, T_ERICK - .1), T_MAS - .05, -2, 380);
+  tag(tg2[0], '🥇 1º A COMENTAR NO DIA 1', 'white', IN(t, T_ERICK - .1, T_HOJE), T_ERICK - .1, 2, 380);
+  tag(tg2[0], '👀 HOJE PODE SER VOCÊ', 'red', IN(t, T_HOJE, T_PONHA - .05), T_HOJE, -2, 380);
+  tag(tg2[0], '😏 NÃO LEVANTOU, NÉ?', 'white', IN(t, T_NL, T_FRAQ - .05), T_NL);
+  tag(tg2[0], '💪 NÃO É FRAQUEZA', 'orange', IN(t, T_FRAQ - .05, T_O - .1), T_FRAQ - .05, 2);
+  tag(tg2[0], '🔗 LIGADOS PELO MESMO TENDÃO', 'blue', IN(t, T_O - .1, T_COM - .05), T_O - .1);
+  tag(tg2[0], '🔒 MEIO PRESO = ANELAR TRAVADO', 'red', IN(t, T_COM - .05, T_AG2 - .05), T_COM - .05, 2);
+  tag(tg2[0], '👍 POLEGAR E MINDINHO SOBEM', 'green', IN(t, T_AG2 - .05, T_ESSE - .1), T_AG2 - .05);
+  tag(tg2[0], '🟢 TENDÕES MAIS INDEPENDENTES', 'green', IN(t, T_ESSE - .1, T_CMT - .05), T_ESSE - .1, 2);
+  tag(tg2[0], '💬 CONSEGUIU OU TRAVOU?', 'white', IN(t, T_CMT - .05, T_AMAN), T_CMT - .05, -2, 400);
+  tag(tg2[0], '📣 VOU LER O NOME DE QUEM COMENTAR', 'teal small', IN(t, T_EEU, T_SEGUE), T_EEU, -2, 470);
+  fixed($('final'), t >= T_SEGUE - .1 ? pop(t - T_SEGUE + .1, .35) : 0);
+  $('wm').style.opacity = .85;
+  let wTxt = null, wSt = 0;
+  for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap'); const capOff = t >= T_SEGUE - .1 || inC;
+  if (wTxt && !capOff) { cap2.textContent = wTxt.toUpperCase().replace(/[.,!?:…"“”]/g, ''); cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
