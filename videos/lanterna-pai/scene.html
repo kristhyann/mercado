@@ -1,0 +1,365 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:250px;text-align:center;font-weight:900;font-size:88px;line-height:1.05}
+#hook b{color:#FFD21F;display:block}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:110px}
+#cap.hl{color:#FFD21F}
+#vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 50%,rgba(255,0,0,0) 38%,rgba(220,20,20,.75) 100%);opacity:0;pointer-events:none}
+#bal{left:60px;top:230px;width:960px;transform-origin:50% 100%}
+#bal .in{position:relative;background:#fff;border:10px solid #111;border-radius:56px;padding:26px 36px 30px;box-shadow:0 14px 0 #111;text-align:center}
+#bal .in:after{content:'';position:absolute;left:var(--tx,70%);bottom:-62px;border:30px solid transparent;border-top:44px solid #111}
+#bal .who{display:inline-block;font-weight:900;font-size:40px;color:#fff;background:#DC2626;padding:4px 22px;border-radius:20px;margin-bottom:6px}
+#bal.son .who{background:#7C3AED}
+#bal .tx{font-weight:900;font-size:78px;line-height:1.06;color:#111}
+#bal.son .in{background:#EDE9FE}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:56px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#16A34A;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}
+#clock{width:1080px;top:560px;text-align:center;font-weight:900;font-size:130px}
+#final{left:50px;width:980px;top:1150px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:62px;line-height:1.16;padding:30px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#7C3AED}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+</style></head><body>
+<div id="vig"></div>
+<div id="hook" class="o stroke">SE TEU PAI TE CHAMAR<br>PRA SEGURAR A<b>LANTERNA 🔦</b></div>
+<div id="bal" class="o"><div class="in"><div class="who"></div><div class="tx"></div></div></div>
+<div id="t1" class="o tag"></div>
+<div id="clock" class="o stroke"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Teu pai também<br>era assim? 😂🔦<br>Comenta aí 👇<br><em>Segue 👉 @olhaso_3D</em></span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 53.0;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+cam.fov = 55; cam.updateProjectionMatrix();
+// ---------- tempos ----------
+const T_NAO = WA(/^não$/), T_FING = WA(/fingir/), T_ILU = WA(/^Ilumina$/), T_AQ = WA(/^Aqui\?$/), T_SEFOR = WA(/^Se$/, 1),
+  T_V1 = WA(/^Você$/, 0, 13), T_PORQ = WA(/^Porque$/), T_PUTA = WA(/^Puta$/), T_CADE = WA(/^Cadê$/), T_13A = WA(/^13/),
+  T_ABRE = WA(/^Você$/, 0, 23), T_TEM = WA(/^Tem$/), T_GRAXA = WA(/graxa/), T_NEN = WA(/nenhuma/), T_13B = WA(/^13/, 1),
+  T_ENTAO = WA(/^Então$/), T_QUAL = WA(/qualquer/), T_PRESTA = WA(/^Você$/, 0, 32), T_VONT = WA(/Vontade/), T_COMER = WA(/comer/),
+  T_MEIA = WA(/^Meia$/), T_BRACO = WA(/braço/), T_OVEIO = WA(/^O$/, 0, 41.5), T_VIRA = WA(/^vira$/), T_PEGA = WA(/^pega\.$/), T_FIM = WA(/^Você$/, 0, 44.8);
+const T_END = ALL[ALL.length - 1].end + .1, DUR = window.DURATION;
+const HL = /lanterna|pai|dormindo|capô|cabeça|olhando|chave|13|200|graxa|meia|hora|braço|caindo|carro|pega|caixa/i;
+const CENS = w => w.replace(/caralho/i, 'CAR*LHO').replace(/merda/i, 'M*RDA').replace(/porra/i, 'P*RRA').replace(/^puta/i, 'P*TA');
+const DIAL = { 1: 'pai', 2: 'filho', 3: 'pai', 6: 'pai', 10: 'pai', 13: 'pai' };
+const ANG = [[T_SEFOR, T_V1 - .15], [T_PUTA, T_ABRE - .15], [T_PRESTA, T_MEIA - .15], [T_FIM, T_END + .2]];
+const angry = t => ANG.some(([a, b]) => t >= a && t < b);
+
+// ---------- ambiente ----------
+scene.background = new THREE.Color(0x141533);
+const hemi = new THREE.HemisphereLight(0x9AA8FF, 0x3A2440, 1.0); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xFFE0B0, 1.3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: .5, far: 40 }); key.shadow.bias = -.0006; key.position.set(3, 9, 6); scene.add(key); scene.add(key.target);
+const bulb = new THREE.PointLight(0xFFC870, 22, 14, 1.2); bulb.position.set(.8, 3.3, .6); scene.add(bulb);
+
+// ---------- garagem ----------
+const floor = add(new THREE.PlaneGeometry(16, 12), MAT(0x6B7280, .95), 0, 0, 1); floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
+const oil = add(new THREE.CircleGeometry(.7, 10), MAT(0x2B2F38, .4), 1.6, .005, .2); oil.rotation.x = -Math.PI / 2; oil.castShadow = false;
+const backW = box(16, 4.4, .2, 0x5B3F8C, 0, 2.2, -3.1); const sideW = box(.2, 4.4, 12, 0x4C3577, -6.1, 2.2, 1);
+box(16, .5, .22, 0x3B2A66, 0, .25, -3.0); // rodapé
+// pegboard
+const peg = box(3.6, 1.8, .06, 0xD6A86B, 1.4, 2.3, -2.97);
+const pegTex = canvasTex(360, 180, g => { g.fillStyle = '#D6A86B'; g.fillRect(0, 0, 360, 180); g.fillStyle = '#8B6A3E'; for (let x = 10; x < 360; x += 20) for (let y = 10; y < 180; y += 20) { g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); } });
+peg.material = new THREE.MeshStandardMaterial({ map: pegTex, roughness: .9 });
+const toolC = [0xDC2626, 0xF59E0B, 0x2563EB, 0x16A34A, 0x9CA3AF];
+for (let i = 0; i < 9; i++) { const x = .0 + i * .35, h = rr(.35, .7); box(.07, h, .04, toolC[i % 5], x, 2.6 - (i % 2) * .5, -2.92); box(.18, .07, .05, 0x9CA3AF, x, 2.6 - (i % 2) * .5 + h / 2, -2.92); }
+// prateleiras e caixas
+box(2.2, .06, .5, 0x7C4A1E, -3.6, 2.6, -2.8); [0xF59E0B, 0x0EA5E9, 0xEC4899].forEach((c, i) => box(.45, .4, .4, c, -4.3 + i * .65, 2.83, -2.8));
+box(2.2, .06, .5, 0x7C4A1E, -3.6, 3.3, -2.8); for (let i = 0; i < 5; i++) cyl(.12, .12, .3, [0xDC2626, 0x16A34A, 0xFDE047][i % 3], -4.4 + i * .4, 3.48, -2.8);
+// pneus empilhados
+for (let i = 0; i < 3; i++) { const p = cyl(.38, .38, .22, 0x1F2937, -5.3, .11 + i * .23, .2, scene, 14); }
+// lâmpada pendurada
+cyl(.01, .01, 1.2, 0x111111, .8, 3.95, .6); const bulbG = ico(.11, BAS(0xFFF1C2), .8, 3.32, .6); const bulbGl = glow(1.6, 0xFFC870, .6); bulbGl.position.set(.8, 3.32, .6);
+// janela da garagem com lua
+box(1.4, .9, .08, 0x1E1B4B, -1.6, 2.8, -2.98); box(1.5, .08, .1, 0xE5E7EB, -1.6, 3.27, -2.96); box(1.5, .08, .1, 0xE5E7EB, -1.6, 2.33, -2.96); box(.08, .9, .1, 0xE5E7EB, -1.6, 2.8, -2.95);
+const gMoon = ES('🌙', .45); gMoon.visible = true; gMoon.position.set(-1.9, 2.95, -2.9);
+
+// ---------- carro ----------
+const car = grp(); const CB = grp(car);
+const CARC = 0x0EA5E9, CARD = 0x0369A1;
+box(4.3, .55, 1.8, CARC, 0, .6, 0, CB);
+box(4.36, .12, 1.84, CARD, 0, .38, 0, CB);
+const glassM = new THREE.MeshStandardMaterial({ color: 0x93C5FD, roughness: .1, transparent: true, opacity: .32, depthWrite: false });
+box(1.9, .07, 1.6, CARC, -.45, 1.52, 0, CB); // teto
+[[.52, .74], [.52, -.74], [-1.38, .74], [-1.38, -.74]].forEach(([x, z]) => box(.07, .65, .07, CARC, x, 1.2, z, CB));
+const ws = box(.04, .62, 1.5, glassM, .56, 1.2, 0, CB); ws.rotation.z = -.35; ws.castShadow = false;
+[-.78, .78].forEach(z => { const g = box(1.8, .6, .02, glassM, -.43, 1.2, z, CB); g.castShadow = false; });
+const rw = box(.04, .6, 1.5, glassM, -1.4, 1.2, 0, CB); rw.castShadow = false;
+box(.08, .25, 1.6, 0x9CA3AF, 2.16, .62, 0, CB); // grade
+const HLs = [-.6, .6].map(z => ico(.1, BAS(0xFFF7CC), 2.17, .72, z, CB, 1));
+box(.12, .16, 1.9, 0x334155, 2.2, .42, 0, CB); box(.12, .16, 1.9, 0x334155, -2.2, .42, 0, CB);
+[-.6, .6].forEach(z => ico(.08, BAS(0xEF4444), -2.17, .72, z, CB, 1));
+const exh = cyl(.05, .05, .25, 0x6B7280, -2.25, .3, .55, CB); exh.rotation.z = Math.PI / 2;
+const WH = [[1.35, .9], [1.35, -.9], [-1.35, .9], [-1.35, -.9]].map(([x, z]) => { const g = grp(car); g.position.set(x, .36, z); const tr = cyl(.36, .36, .26, 0x111111, 0, 0, 0, g, 14); tr.rotation.x = Math.PI / 2; const hb = cyl(.17, .17, .28, 0xD1D5DB, 0, 0, 0, g, 8); hb.rotation.x = Math.PI / 2; return g; });
+// motor
+const eng = grp(CB); eng.position.set(1.4, .88, 0);
+box(.95, .3, 1.1, 0x4B5563, 0, .12, 0, eng); box(.75, .12, .5, 0xDC2626, 0, .32, 0, eng);
+for (let i = 0; i < 4; i++) cyl(.05, .05, .12, 0x111827, -.25 + i * .17, .44, 0, eng, 6);
+cyl(.18, .18, .1, 0x111827, .25, .32, .4, eng, 10); box(.25, .2, .25, 0xFDE047, -.25, .27, -.42, eng);
+// capô
+const hood = grp(CB); hood.position.set(.62, .9, 0); const hp = box(1.55, .06, 1.78, CARC, .775, 0, 0, hood);
+// volante
+const steer = add(new THREE.TorusGeometry(.17, .025, 5, 12), MAT(0x111827), .25, 1.05, .42, CB); steer.rotation.y = Math.PI / 2; steer.rotation.x = .3;
+
+// ---------- caixa de ferramentas ----------
+const TB = grp(); TB.position.set(-3.4, 0, -2.4);
+const TBC = 0xF43F5E;
+box(1.6, 1.0, .65, TBC, 0, .55, 0, TB); box(1.66, .06, .7, 0x111827, 0, 1.06, 0, TB);
+[.25, .5, .75].forEach(y => box(1.5, .2, .02, 0xE11D48, 0, y, .33, TB));
+[.25, .5, .75].forEach(y => box(.4, .04, .05, 0xD1D5DB, 0, y + .04, .36, TB));
+[-.65, .65].forEach(x => [-.25, .25].forEach(z => cyl(.06, .06, .05, 0x111827, x, .05, z, TB, 8)));
+const drawer = grp(TB); drawer.position.set(0, .92, .02); box(1.45, .14, .62, 0xE11D48, 0, 0, 0, drawer); box(1.5, .17, .03, TBC, 0, 0, .32, drawer); box(.45, .04, .05, 0xD1D5DB, 0, .03, .35, drawer);
+const wrM = MAT(0xC7CDD6, .35, { metalness: .55 }); const tGeo = new THREE.TorusGeometry(.03, .011, 4, 8);
+const greaseM = MAT(0x0B0B0F, .3);
+const WRS = [], GREASE = [];
+function mkWr(par, x, z, len, ry) { const g = grp(par); g.position.set(x, 0, z); g.rotation.y = ry; box(.032, .014, len, wrM, 0, 0, 0, g); [-1, 1].forEach(s => { const r = add(tGeo, wrM, 0, 0, s * len / 2, g); r.rotation.x = Math.PI / 2; r.castShadow = false; }); WRS.push(g);
+  for (let k = 0; k < 2; k++) { const b = ico(.022, greaseM, rr(-.02, .02), .01, rr(-len / 2, len / 2), g, 0); b.scale.set(rr(.8, 1.4), .35, rr(1, 2)); b.visible = false; b.userData.t = rr(0, 1.2); GREASE.push(b); } return g; }
+// em cima da caixa
+for (let i = 0; i < 26; i++) mkWr(TB, -.7 + i * .056, rr(-.04, .04), rr(.32, .48), rr(-.08, .08)).position.y = 1.1;
+// na gaveta
+for (let i = 0; i < 24; i++) mkWr(drawer, -.66 + i * .057, rr(-.03, .03), rr(.3, .44), rr(-.08, .08)).position.y = .08;
+// pilha extra no chão
+const pile = grp(); pile.position.set(-2.25, 0, -2.2);
+for (let i = 0; i < 40; i++) { const w = mkWr(pile, rr(-.35, .35), rr(-.3, .3), rr(.3, .46), rr(0, 6.3)); w.position.y = .02 + rr(0, .14); w.rotation.z = rr(-.3, .3); }
+const NUMS = ['8', '10', '11', '12', '14', '15', '17', '19'].map(n => label(n, '#fff', .2, TB, '#111'));
+const N13 = label('13 ?', '#EF4444', .5, TB, '#fff');
+const noE = ES('❌', .45, TB), lupa = ES('🔍', .35, TB);
+
+// ---------- personagens ----------
+const dad = buildPerson({ skin: 0xC98B62, shirt: 0x1D4ED8, pants: 0x1E3A8A, hair: 0x6B7280, hairStyle: 'bald' }); scene.add(dad.root);
+const capM = MAT(0xDC2626, .7); cyl(.175, .18, .1, capM, 0, .1, -.01, dad.head, 12); const vis = box(.22, .025, .14, capM, 0, .07, .15, dad.head);
+box(.13, .035, .03, MAT(0x4B5563, .9), 0, -.035, .165, dad.head); // bigode
+box(.42, .05, .26, MAT(0x1E3A8A), 0, .6, .0, dad.hips); // alça macacão (detalhe)
+const son = buildPerson({ skin: 0xE0AC80, shirt: 0x7C3AED, pants: 0x111827, hair: 0x2B1A10 }); scene.add(son.root);
+const hoodie = add(new THREE.SphereGeometry(.2, 8, 5, 0, Math.PI * 2, 0, Math.PI * .5), MAT(0x6D28D9), 0, .0, -.06, son.head); hoodie.rotation.x = -1.3; hoodie.scale.set(1, .8, .7);
+// lanterna
+const fl = grp(); const flB = cyl(.035, .03, .22, 0xFACC15, 0, 0, -.06, fl, 8); flB.rotation.x = Math.PI / 2; const flL = cyl(.05, .04, .05, 0x111827, 0, 0, .06, fl, 10); flL.rotation.x = Math.PI / 2;
+const lens = ico(.04, BAS(0xFFFBEB), 0, 0, .09, fl, 1);
+const spot = new THREE.SpotLight(0xFFF1C4, 30, 9, .33, .5, 1.3); scene.add(spot); scene.add(spot.target);
+const coneG = new THREE.ConeGeometry(.42, 2.4, 18, 1, true); coneG.rotateX(-Math.PI / 2); coneG.translate(0, 0, 1.2);
+const cone = new THREE.Mesh(coneG, new THREE.MeshBasicMaterial({ color: 0xFFF3C4, transparent: true, opacity: .13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); fl.add(cone);
+const flGl = glow(.5, 0xFFF3C4, .9, fl); flGl.position.z = .1;
+// fumaça / vapor
+const puffM = () => MAT(0xE5E7EB, .9, { transparent: true, opacity: .8 });
+const STEAM = Array.from({ length: 10 }, (_, i) => { const m = ico(.05, puffM(), 0, 0, 0); m.castShadow = false; m.visible = false; m.userData = { p: i / 10, s: i % 2 ? 1 : -1 }; return m; });
+const SMOKE = Array.from({ length: 16 }, (_, i) => { const m = ico(.16, MAT(0x6B7280, .9, { transparent: true, opacity: .85 }), 0, 0, 0); m.castShadow = false; m.visible = false; m.userData = { p: i / 16, o: rr(-1, 1) }; return m; });
+const SWEAT = Array.from({ length: 4 }, (_, i) => { const s = ES('💦', .16); s.userData.p = i / 4; return s; });
+const anger = ES('💢', .32), q1 = ES('❓', .3), q2 = ES('❓', .25), q3 = ES('❓', .22), dice = ES('🎲', .3), wrBig = ES('🔧', .34), noCar = ES('❌', .7), puff1 = ES('💨', .7), keyE = ES('🔑', .22), zzz = ES('💤', .35), meh = ES('😐', .3), shine = ES('✨', .3);
+
+// ---------- quarto (x = -40) ----------
+const BX = -40; const room = grp(); room.position.set(BX, 0, 0);
+const rf = add(new THREE.PlaneGeometry(6, 6), MAT(0x8B5E3C, .9), 0, 0, 0, room); rf.rotation.x = -Math.PI / 2; rf.castShadow = false;
+const rug = add(new THREE.CircleGeometry(.9, 12), MAT(0x0D9488, .95), .9, .01, .6, room); rug.rotation.x = -Math.PI / 2;
+// parede do fundo com porta (z=-2)
+box(1.9, 3, .15, 0x334E8C, -.65, 1.5, -2.05, room); box(2.6, 3, .15, 0x334E8C, 3.45, 1.5, -2.05, room); box(1.0, 1.0, .15, 0x334E8C, 1.75, 2.5, -2.05, room);
+box(.1, 2.05, .2, 0xF5F5F4, 1.22, 1.0, -2.0, room); box(.1, 2.05, .2, 0xF5F5F4, 2.28, 1.0, -2.0, room); box(1.16, .1, .2, 0xF5F5F4, 1.75, 2.02, -2.0, room);
+const hall = add(new THREE.PlaneGeometry(1.0, 2.0), BAS(0xFFD58A), 1.75, 1.0, -2.6, room);
+const doorP = grp(room); doorP.position.set(1.27, 0, -2.02); box(.95, 1.96, .06, 0xA16207, .475, .98, 0, doorP); ico(.04, 0xFDE047, .85, 1.0, .06, doorP, 0);
+box(.15, 3, 6, 0x2C4580, -1.6, 1.5, .9, room); // parede esquerda
+// janela com lua
+box(.06, 1.0, 1.1, 0x0B1030, -1.52, 1.9, -.7, room); const rMoon = ES('🌕', .35, room); rMoon.visible = true; rMoon.position.set(-1.48, 2.05, -.55);
+// pôster
+const posT = canvasTex(160, 220, g => { g.fillStyle = '#F97316'; g.fillRect(0, 0, 160, 220); g.font = "110px 'Noto Color Emoji'"; g.textAlign = 'center'; g.fillText('🎮', 80, 140); });
+add(new THREE.PlaneGeometry(.55, .75), new THREE.MeshStandardMaterial({ map: posT }), -.3, 1.9, -1.97, room);
+// cama
+box(1.15, .32, 2.15, 0x7C4A1E, 0, .16, -.85, room); box(1.2, .9, .1, 0x7C4A1E, 0, .45, -1.95, room);
+box(1.05, .16, 2.0, 0xF8FAFC, 0, .4, -.85, room); box(.75, .12, .38, 0xE0E7FF, 0, .54, -1.62, room);
+const blanket = box(1.12, .22, 1.35, 0xF59E0B, 0, .58, -.2, room);
+// criado-mudo + abajur
+box(.5, .55, .45, 0x92400E, -.95, .28, -1.6, room); cyl(.03, .03, .3, 0x111, -.95, .7, -1.6, room); cyl(.08, .15, .16, 0xFDE68A, -.95, .9, -1.6, room);
+const sonBed = buildPerson({ skin: 0xE0AC80, shirt: 0x7C3AED, pants: 0x111827, hair: 0x2B1A10 }); room.add(sonBed.root);
+sonBed.root.rotation.x = -Math.PI / 2; sonBed.root.position.set(0, .56, .15); poseP(sonBed, PP.lie, 0, 0);
+const phone = box(.09, .015, .17, 0x111827, .05, .95, -1.15, room); const phG = glow(.6, 0x67E8F9, .8, room); phG.position.set(.05, .92, -1.15);
+const phL = new THREE.PointLight(0x67E8F9, 3, 3, 1.5); phL.position.set(.05, 1.0, -1.15); room.add(phL);
+const doorL = new THREE.PointLight(0xFFC870, 0, 7, 1.2); doorL.position.set(1.75, 1.7, -1.5); room.add(doorL);
+const dadDoor = buildPerson({ skin: 0xC98B62, shirt: 0x1D4ED8, pants: 0x1E3A8A, hair: 0x6B7280, hairStyle: 'bald' }); room.add(dadDoor.root);
+cyl(.175, .18, .1, capM, 0, .1, -.01, dadDoor.head, 12); box(.22, .025, .14, capM, 0, .07, .15, dadDoor.head); box(.13, .035, .03, MAT(0x4B5563, .9), 0, -.035, .165, dadDoor.head);
+dadDoor.root.position.set(1.75, 0, -2.45);
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const IN = (t, a, b) => t >= a && t < b;
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+const sp3 = (s, on, t0, pos, sc, t) => { s.visible = on; if (on) { s.scale.setScalar((sc || s.userData.s) * pop(t - t0, .3)); s.position.copy(pos); } };
+const wpos = o => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+const NUMT = NUMS.map((_, i) => T_NEN + .1 + i * .17);
+[[.05, 'whoosh'], [T_NAO, 'puf'], [T_FING + .2, 'boing'], [T_ILU - .05, 'whoosh'], [T_AQ, 'zap'], [T_SEFOR, 'buzzx'], [WA(/frente/), 'clang'], [T_V1, 'whoosh'], [T_PORQ, 'boing'],
+  [T_PUTA, 'buzzx'], [T_13A, 'clang'], [T_ABRE - .05, 'whoosh'], [T_ABRE + .3, 'crack'], [T_TEM, 'pop'], [T_GRAXA, 'puf'], ...NUMT.map(t => [t, 'tick']), [T_13B, 'buzzx'],
+  [T_ENTAO, 'whoosh'], [T_QUAL, 'pop'], [T_PRESTA, 'buzzx'], [T_COMER, 'clang'], [T_MEIA - .05, 'whoosh'], [T_MEIA + .2, 'ding'], [T_OVEIO, 'whoosh'], [T_VIRA + .3, 'crack'], [T_VIRA + .9, 'puf'], [T_PEGA, 'buzzx'],
+  [T_FIM, 'buzzx'], [T_END, 'pop']].forEach(([t, k]) => ev(t, k));
+
+// poses
+const P_BEND = { ...PP.stand, lean: 1.05, lx: -1.1, rx: -1.1, le: -.5, re: -.5, lz: -.1, rz: .1, hx: -.6 };
+const P_DEEP = { ...P_BEND, lean: 1.25, hx: -.5 };
+const P_RANT = (t) => ({ ...PP.stand, rx: -1.6 - .5 * Math.abs(Math.sin(t * 9)), rz: -.2, re: -.6, lx: -.3, lz: .5, le: -1.2, hx: -.1 + .06 * Math.sin(t * 17), lean: -.05 });
+const P_HOLD = { ...PP.stand, rx: -1.35, rz: -.05, re: -.15 };
+const DAD_ENG = V(2.55, 0, 0), SON_POS = V(2.35, 0, 1.45), DAD_RANT = V(2.75, 0, .35);
+const face2 = (o, p) => Math.atan2(p.x - o.x, p.z - o.z);
+const ENG_T = V(1.45, 1.05, .05);
+
+window.draw = function (t) {
+  const A = angry(t);
+  // ===== quarto =====
+  const dOpen = ease(clamp((t - T_NAO) / .5)); doorP.rotation.y = -1.45 * dOpen; doorL.intensity = 4 * dOpen; hall.visible = true;
+  const asleep = t > T_FING + .15; phone.visible = !asleep; phG.visible = !asleep; phL.intensity = asleep ? 0 : 3;
+  face(sonBed, asleep ? 'calm' : 'neutral', t); sonBed.eyes.forEach(e => e.scale.y = asleep ? .12 : 1);
+  dadDoor.root.visible = t > T_NAO + .2; face(dadDoor, 'angry', t); poseP(dadDoor, { ...PP.point, hy: 0 }, 0, t);
+  // ===== garagem =====
+  let hoodA = 1.15; if (IN(t, T_PORQ, T_PUTA)) hoodA = lerp(1.15, .5, ease(clamp((t - T_PORQ - .3) / .5)));
+  hood.rotation.z = hoodA;
+  // carro tosse
+  const cough = IN(t, T_VIRA + .3, T_PEGA + .4); CB.position.y = cough ? Math.abs(Math.sin(t * 38)) * .04 : 0; CB.rotation.x = cough ? Math.sin(t * 29) * .015 : 0;
+  HLs.forEach(h => h.material.color.set(cough && Math.sin(t * 25) > 0 ? 0xFFF7CC : (t > T_VIRA + .3 && t < T_FIM + 3 ? 0x333333 : 0xFFF7CC)));
+  // pai
+  let dP = P_BEND, dPos = DAD_ENG.clone(), dRy = -Math.PI / 2, dFace = 'neutral', dSit = false;
+  if (IN(t, T_AQ, T_SEFOR)) { dP = { ...PP.stand, hx: -.05, hy: .2 }; dPos = V(2.6, 0, .1); dRy = face2(V(2.6, 0, .1), SON_POS); dFace = 'shock'; }
+  else if (IN(t, T_SEFOR, T_V1)) { dP = P_RANT(t); dPos = DAD_RANT; dRy = face2(DAD_RANT, SON_POS); dFace = 'angry'; }
+  else if (IN(t, T_PORQ, T_PUTA)) { dP = P_DEEP; }
+  else if (IN(t, T_PUTA, T_ABRE)) { dP = P_RANT(t); dPos = DAD_RANT; dRy = face2(DAD_RANT, SON_POS); dFace = 'angry'; }
+  else if (IN(t, T_ABRE, T_PRESTA)) { dP = P_BEND; }
+  else if (IN(t, T_PRESTA, T_MEIA)) { dP = P_RANT(t); dPos = DAD_RANT; dRy = face2(DAD_RANT, SON_POS); dFace = 'angry'; }
+  else if (IN(t, T_OVEIO, T_FIM)) { dSit = true; }
+  else if (t >= T_FIM && t < T_END) { dP = P_RANT(t); dPos = DAD_RANT; dRy = face2(DAD_RANT, SON_POS); dFace = 'angry'; }
+  else if (t >= T_END) { dP = PP.arms; dPos = DAD_RANT; dRy = face2(DAD_RANT, SON_POS) + .5; dFace = 'angry'; }
+  if (dSit) { dad.root.position.set(-.2, .02, .4); dad.root.rotation.y = Math.PI / 2; poseP(dad, { ...PP.sit, lx: -1.3, rx: -1.3, le: -.3, re: -.3, rz: .25, lz: -.25 }, 0, t); face(dad, t > T_PEGA - .3 ? 'shock' : 'neutral', t); }
+  else { dad.root.position.copy(dPos); dad.root.rotation.y = dRy; poseP(dad, dP, 0, t); face(dad, A ? (Math.sin(t * 13) > 0 ? 'talk' : 'angry') : dFace, t); if (A) dad.brows.forEach((b, i) => b.rotation.z = (i ? -1 : 1) * .45); }
+  // filho
+  let sP = P_HOLD, sFace = 'neutral', sPos = SON_POS.clone(), tgt = ENG_T.clone();
+  son.root.position.copy(sPos);
+  if (IN(t, T_AQ, T_SEFOR)) { const dh = wpos(dad.head); tgt = dh; sFace = 'happy'; }
+  else if (IN(t, T_SEFOR, T_V1) || IN(t, T_PUTA, T_ABRE) || IN(t, T_PRESTA, T_MEIA) || IN(t, T_FIM, T_END + 9)) { sFace = t > T_FIM + 1.5 ? 'neutral' : 'shock'; tgt = V(2.2, .9, .4); }
+  else if (IN(t, T_V1, T_PORQ)) { tgt = V(1.4 + .5 * Math.sin(t * 2.3), 1.0 + .35 * Math.sin(t * 3.1), .5 * Math.cos(t * 1.7)); sFace = 'shock'; }
+  else if (IN(t, T_ENTAO, T_PRESTA)) { sP = { ...P_HOLD, lx: -1.2, le: -.3, lz: .1 }; sFace = 'happy'; }
+  else if (IN(t, T_MEIA, T_OVEIO)) { const k = clamp((t - T_MEIA) / 3); sP = { ...P_HOLD, rx: -1.35 + .7 * k + .05 * Math.sin(t * 40), lean: .1 * k, hx: .25 * k }; sFace = 'sad'; tgt = V(1.45, 1.05 - .5 * k + .03 * Math.sin(t * 37), .05); }
+  else if (IN(t, T_OVEIO, T_FIM)) { sPos = V(2.75, 0, 1.25); son.root.position.copy(sPos); tgt = V(1.4, 1.1, 0); sFace = 'neutral'; }
+  son.root.rotation.y = face2(sPos, tgt) + .15; poseP(son, sP, 0, t); face(son, sFace, t);
+  son.root.updateMatrixWorld(true); dad.root.updateMatrixWorld(true);
+  const hand = wpos(son.armR.hand); fl.position.copy(hand); fl.lookAt(tgt); spot.position.copy(hand); spot.target.position.copy(tgt);
+  // gaveta e graxa
+  drawer.position.z = .02 + .42 * ease(clamp((t - T_ABRE - .15) / .4));
+  WRS.forEach((w, i) => { const t0 = T_TEM + .05 + (i % 30) * .012; w.visible = t < T_ABRE - 1 || t > T_ENTAO + 2 || t > t0; w.scale.setScalar(t > T_ABRE - 1 && t < T_ENTAO + 2 ? (t > t0 ? pop(t - t0, .2) : .01) : 1); });
+  GREASE.forEach(b => b.visible = t > T_GRAXA - .1 + b.userData.t * .6);
+  NUMS.forEach((n, i) => { const on = IN(t, NUMT[i], T_ENTAO); n.visible = on; if (on) { n.position.set(-.62 + i * .175, 1.33 + (i % 2) * .1, .05); n.scale.set(.2 * pop(t - NUMT[i], .2), .2 * 150 / 640 * pop(t - NUMT[i], .2), 1); } });
+  { const on = IN(t, T_13B - .2, T_ENTAO); N13.visible = on; if (on) { const s = pop(t - T_13B + .2, .3); N13.position.set(0, 1.5, .25); N13.scale.set(.6 * s, .6 * 150 / 640 * s, 1); } }
+  sp3(noE, IN(t, T_13B, T_ENTAO), T_13B, V(.4, 1.52, .3), .3, t);
+  sp3(lupa, IN(t, T_NEN, T_13B), T_NEN, V(-.65 + clamp((t - T_NEN) / 1.4) * 1.3, 1.25, .2), .35, t);
+  // sprites
+  const dh = wpos(dad.head), sh = wpos(son.head);
+  sp3(anger, A, ANG.find(([a, b]) => IN(t, a, b))?.[0] || 0, dh.clone().add(V(.18, .28, .1)), .3 * (1 + .12 * Math.sin(t * 20)), t);
+  STEAM.forEach(m => { m.visible = A; if (!A) return; const k = (t * 1.8 + m.userData.p) % 1; const side = V(m.userData.s * .2, 0, 0).applyAxisAngle(V(0, 1, 0), dad.root.rotation.y); m.position.copy(dh).add(side.multiplyScalar(1 + k * 1.5)).add(V(0, .05 + k * .45, 0)); m.scale.setScalar(.6 + k * 1.6); m.material.opacity = .85 * (1 - k); });
+  [q1, q2, q3].forEach((q, i) => sp3(q, IN(t, T_V1 + .2 + i * .35, T_PORQ), T_V1 + .2 + i * .35, V(1.4 + (i - 1) * .45, 1.75 + (i % 2) * .2, .2), [.3, .25, .22][i], t));
+  sp3(zzz, IN(t, T_FING + .2, T_ILU), T_FING + .2, V(BX + .3, 1.0 + .08 * Math.sin(t * 4), -1.3), .35, t);
+  sp3(dice, IN(t, T_QUAL - .2, T_PRESTA), T_QUAL - .2, sh.clone().add(V(-.05, .35, -.1)), .28, t);
+  { const lh = wpos(son.armL.hand); sp3(wrBig, IN(t, T_ENTAO, T_PRESTA), T_ENTAO, lh.clone().add(V(0, .05, .05)), .3, t); }
+  { const rh = wpos(dad.armR.hand); if (IN(t, T_PRESTA, T_MEIA)) { wrBig.visible = true; wrBig.scale.setScalar(.36); wrBig.position.copy(rh).add(V(0, .08, 0)); wrBig.material.rotation = Math.sin(t * 9) * .6; } else wrBig.material.rotation = 0; }
+  SWEAT.forEach((s, i) => { const on = IN(t, T_BRACO - .3, T_OVEIO); s.visible = on; if (!on) return; const k = (t * 1.2 + s.userData.p) % 1; s.position.copy(sh).add(V((i % 2 ? .18 : -.18), .1 - k * .4, .1)); s.scale.setScalar(.16 * (1 - k * .4)); });
+  sp3(keyE, IN(t, T_OVEIO + .2, T_PEGA + .6), T_OVEIO + .2, V(.42, 1.0, .25), .22, t); keyE.material.rotation = t > T_VIRA ? -ease(clamp((t - T_VIRA) / .25)) * 1.4 : 0;
+  SMOKE.forEach(m => { const on = IN(t, T_VIRA + .3, T_FIM + 1.2); m.visible = on; if (!on) return; const k = ((t - T_VIRA) * .9 + m.userData.p) % 1; const fromHood = m.userData.p > .5; const b = fromHood ? V(1.4, 1.3, 0) : V(-2.4, .3, .55); m.position.copy(b).add(V((fromHood ? .2 : -.6) * k + m.userData.o * .15 * k, k * (fromHood ? 1.4 : .8), m.userData.o * .2 * k)); m.scale.setScalar(.6 + k * 2.2); m.material.opacity = .8 * (1 - k); });
+  sp3(puff1, IN(t, T_VIRA + .8, T_FIM), T_VIRA + .8, V(-2.7, .6, .7), .7, t);
+  sp3(noCar, IN(t, T_PEGA, T_FIM), T_PEGA, V(.2, 2.3, .3), .7, t);
+  sp3(meh, t > T_FIM + 1.6, T_FIM + 1.6, sh.clone().add(V(.25, .25, .1)), .26, t);
+  // ===== câmera =====
+  let cp, tg;
+  const S = (t0, t1, a, b, c, d) => { const k = ease(clamp((t - t0) / (t1 - t0))); cp = V(...a).lerp(V(...b), k); tg = V(...c).lerp(V(...d), k); };
+  const B = (a) => [a[0] + BX, a[1], a[2]];
+  if (t < T_NAO) S(0, T_NAO, B([2.2, 2.6, 2.6]), B([1.8, 2.2, 1.6]), B([.2, .7, -1.0]), B([.1, .7, -1.1]));
+  else if (t < T_FING) S(T_NAO, T_FING, B([.4, 1.6, 2.4]), B([.3, 1.6, 2.1]), B([1.4, 1.2, -2.0]), B([1.5, 1.2, -2.1]));
+  else if (t < T_ILU) S(T_FING, T_ILU, B([1.0, 2.0, .9]), B([.8, 1.8, .6]), B([0, .65, -1.2]), B([0, .65, -1.3]));
+  else if (t < T_AQ) S(T_ILU, T_AQ, [4.6, 2.3, -1.9], [4.2, 2.1, -1.6], [1.9, 1.1, .2], [1.9, 1.1, .2]);
+  else if (t < T_SEFOR) S(T_AQ, T_SEFOR, [3.5, 1.65, 1.9], [3.35, 1.65, 1.7], [2.6, 1.5, .4], [2.6, 1.55, .4]);
+  else if (t < WA(/^você$/, 0, 10)) S(T_SEFOR, T_SEFOR + 2, [3.6, 1.35, 2.6], [3.3, 1.4, 2.2], [2.75, 1.5, .35], [2.75, 1.55, .35]);
+  else if (t < T_V1) S(T_SEFOR + 2, T_V1, [5.0, 1.8, 4.2], [4.6, 1.7, 3.8], [2.4, 1.25, .8], [2.4, 1.3, .8]);
+  else if (t < T_PORQ) S(T_V1, T_PORQ, [2.55, 1.65, 2.75], [2.45, 1.62, 2.5], [1.6, 1.05, 0], [1.6, 1.05, 0]);
+  else if (t < T_PUTA) S(T_PORQ, T_PUTA, [2.0, 1.32, 2.3], [1.9, 1.28, 1.9], [1.85, 1.25, 0], [1.85, 1.25, 0]);
+  else if (t < T_CADE) S(T_PUTA, T_CADE, [3.5, 1.4, 2.3], [3.3, 1.45, 2.0], [2.75, 1.5, .35], [2.75, 1.55, .35]);
+  else if (t < T_ABRE) S(T_CADE, T_ABRE, [4.8, 1.9, 3.9], [4.4, 1.8, 3.6], [2.5, 1.2, .7], [2.5, 1.25, .7]);
+  else if (t < T_TEM) S(T_ABRE, T_TEM, [-3.4, 1.6, .2], [-3.4, 1.8, -.3], [-3.4, .9, -2.4], [-3.4, 1.0, -2.3]);
+  else if (t < T_NEN) S(T_TEM, T_NEN, [-2.4, 2.4, .2], [-2.6, 2.2, -.1], [-3.0, .8, -2.2], [-3.1, .9, -2.2]);
+  else if (t < T_ENTAO) S(T_NEN, T_ENTAO, [-3.4, 2.3, -.4], [-3.4, 2.25, -.55], [-3.4, 1.2, -2.35], [-3.4, 1.25, -2.35]);
+  else if (t < T_PRESTA) S(T_ENTAO, T_PRESTA, [3.7, 1.5, 3.4], [3.4, 1.5, 3.1], [2.35, 1.2, 1.3], [2.35, 1.25, 1.3]);
+  else if (t < T_VONT) S(T_PRESTA, T_VONT, [3.6, 1.35, 2.5], [3.3, 1.4, 2.2], [2.75, 1.5, .35], [2.75, 1.55, .35]);
+  else if (t < T_MEIA) S(T_VONT, T_MEIA, [6.0, 2.3, 3.0], [5.6, 2.2, 2.7], [2.5, 1.55, .9], [2.5, 1.6, .9]);
+  else if (t < T_OVEIO) S(T_MEIA, T_OVEIO, [1.0, 1.75, .0], [1.2, 1.72, .2], [2.35, 1.72, 1.45], [2.35, 1.72, 1.45]);
+  else if (t < T_PEGA) S(T_OVEIO, T_PEGA, [.6, 1.6, 3.0], [.3, 1.5, 2.6], [.0, 1.05, .2], [.0, 1.05, .2]);
+  else if (t < T_FIM) S(T_PEGA, T_FIM, [-1.0, 2.2, 5.6], [-.6, 2.4, 6.2], [0, 1.0, 0], [0, 1.1, 0]);
+  else if (t < T_END) S(T_FIM, T_END, [4.2, 1.6, 3.4], [3.8, 1.6, 3.0], [2.55, 1.3, .9], [2.55, 1.35, .9]);
+  else S(T_END, DUR, [5.4, 2.6, 5.8], [6.0, 2.9, 6.4], [1.6, .9, .3], [1.6, .9, .3]);
+  if (A) { const a = .025 + .02 * Math.max(0, Math.sin(t * 6)); cp.add(V(Math.sin(t * 71) * a, Math.sin(t * 53) * a, 0)); }
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true);
+  key.position.copy(tg).add(V(3, 9, 6)); key.target.position.copy(tg);
+  key.intensity = t < T_ILU ? .25 : 1.3; hemi.intensity = t < T_ILU ? .7 : 1.0; bulb.intensity = t < T_ILU ? 0 : 22;
+  // ===== HTML =====
+  fixed($('hook'), t < T_ILU - .05 ? pop(t - .02, .3) : 0);
+  $('vig').style.opacity = A ? .55 + .35 * Math.abs(Math.sin(t * 6)) : 0;
+  // balão
+  let si = -1; SN.forEach((s, i) => { if (DIAL[i] && t >= s.words[0].start - .05 && t < (SN[i + 1] ? Math.min(SN[i + 1].words[0].start - .05, s.words.at(-1).end + .6) : s.words.at(-1).end + .5)) si = i; });
+  const bal = $('bal');
+  if (si >= 0) { const s = SN[si], who = DIAL[si]; bal.className = 'o ' + (who === 'filho' ? 'son' : 'dad'); bal.querySelector('.who').textContent = who === 'filho' ? '🔦 FILHO' : '😡 PAI';
+    const txt = s.words.filter(w => w.start <= t + .02).map(w => CENS(w.w).toUpperCase()).join(' '); bal.querySelector('.tx').textContent = txt;
+    bal.querySelector('.in').style.setProperty('--tx', who === 'filho' ? '22%' : '72%');
+    const sh2 = A ? Math.sin(t * 60) * 5 : 0; const k = pop(t - s.words[0].start + .05, .25); bal.style.opacity = 1; bal.style.transform = `translate(${sh2}px,0) scale(${k}) rotate(${A ? Math.sin(t * 40) * 1.5 : 0}deg)`; }
+  else bal.style.opacity = 0;
+  // tags
+  const t1 = $('t1'); t1.style.opacity = 0;
+  const tag = (txt, cls, on, t0, rot2 = -3, y = 400) => { if (!on) return; t1.textContent = txt; t1.className = 'o tag ' + cls; place(t1, true, 540, y, pop(t - t0, .3), rot2); };
+  tag('😴 FINGINDO QUE DORME…', 'purple', IN(t, T_FING + .1, T_ILU - .05), T_FING + .1, -3, 720);
+  tag('❓ PRA ONDE ELE TÁ OLHANDO?', 'white', IN(t, T_V1, T_PORQ), T_V1);
+  tag('🙃 METADE DA CABEÇA NO CAPÔ', 'orange', IN(t, T_PORQ, T_PUTA), T_PORQ, 2);
+  tag('🧰 A CAIXA DE FERRAMENTA…', 'white', IN(t, T_ABRE, T_TEM), T_ABRE);
+  tag('😵 200 CHAVES COM GRAXA', 'orange', IN(t, T_TEM, T_NEN), T_TEM, 2);
+  tag('🔍 E NENHUMA É A 13', 'red', IN(t, T_NEN, T_ENTAO), T_NEN);
+  tag('🎲 PEGA QUALQUER UMA', 'purple', IN(t, T_ENTAO, T_PRESTA), T_ENTAO, 2);
+  tag('🥵 O BRAÇO QUASE CAINDO', 'red', IN(t, T_BRACO - .2, T_OVEIO), T_BRACO - .2, 2, 1250);
+  tag('🔑 VIRA A CHAVE…', 'white', IN(t, T_OVEIO, T_PEGA), T_OVEIO);
+  tag('💀 E O CARRO NÃO PEGA', 'red', IN(t, T_PEGA, T_FIM), T_PEGA, 2);
+  { const el = $('clock'); const on = IN(t, T_MEIA - .05, T_OVEIO); if (on) { const m = Math.min(30, Math.floor(clamp((t - T_MEIA) / 1.0) * 30)); el.textContent = `⏰ +${m} MIN`; } fixed(el, on ? pop(t - T_MEIA + .05, .3) : 0); }
+  fixed($('final'), t >= T_END ? pop(t - T_END, .35) : 0);
+  $('wm').style.opacity = .85;
+  // legenda (só narrador)
+  let wTxt = null, wSt = 0, wSi = -1;
+  SN.forEach((s, i) => s.words.forEach(w2 => { if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; wSi = i; } }));
+  const cap2 = $('cap');
+  if (wTxt && !DIAL[wSi] && t < T_END) { cap2.textContent = CENS(wTxt).toUpperCase().replace(/[.,!?:…"“”]/g, ''); cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
