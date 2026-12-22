@@ -1,0 +1,822 @@
+[
+ {
+  "id": "DP-TGC-001",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Conceitos de crime",
+  "dificuldade": "facil",
+  "formato": "multipla_escolha",
+  "noEditalParnaiba": false,
+  "gancho": "Três conceitos de crime. *Você separa os três?*",
+  "enunciado": "Sob o enfoque *material*, crime é a conduta que:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "a lei penal descreve como infração"
+   },
+   {
+    "letra": "B",
+    "texto": "lesa ou põe em perigo bem jurídico relevante"
+   },
+   {
+    "letra": "C",
+    "texto": "reúne fato típico, ilicitude e culpabilidade"
+   },
+   {
+    "letra": "D",
+    "texto": "recebe pena de reclusão ou de detenção"
+   }
+  ],
+  "gabarito": "B",
+  "conceito": "Conceitos formal, material e analítico de crime",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "O enfoque material olha para o conteúdo: a *lesão ou o perigo* a um bem jurídico."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Estar descrito na lei é o *conceito formal*. Dividir em elementos é o analítico."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Formal, está na folha. *Material, machuca*. Analítico, você analisa por partes."
+   }
+  ],
+  "encerramento": "Acertou ou errou?",
+  "referencias": [
+   "Classificação doutrinária"
+  ],
+  "fundo": "contorno"
+ },
+ {
+  "id": "DP-TGC-002",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Teoria tripartite",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "Legítima defesa: *qual degrau do crime cai?*",
+  "enunciado": "Um guarda repele agressão injusta e atual, com moderação, e fere o agressor. Reconhecida a legítima defesa, fica excluída a:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "culpabilidade"
+   },
+   {
+    "letra": "B",
+    "texto": "tipicidade"
+   },
+   {
+    "letra": "C",
+    "texto": "punibilidade"
+   },
+   {
+    "letra": "D",
+    "texto": "ilicitude"
+   }
+  ],
+  "gabarito": "D",
+  "conceito": "Elementos do crime e excludentes de ilicitude",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "A conduta é autorizada pelo Direito. O fato pode ser típico, mas *não é ilícito*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Não confunda: a menoridade afasta a culpabilidade. A legítima defesa *afasta a ilicitude*."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Código Penal, artigos 23, inciso II, e 25. O *excesso doloso ou culposo* é punido."
+   }
+  ],
+  "encerramento": "Salve para revisar antes da prova.",
+  "referencias": [
+   "CP, art. 23, II e parágrafo único",
+   "CP, art. 25"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-003",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crime e contravenção penal",
+  "dificuldade": "facil",
+  "formato": "certo_errado",
+  "noEditalParnaiba": false,
+  "gancho": "Uma palavra muda *tudo* nessa questão!",
+  "enunciado": "A tentativa de contravenção penal é punível, com a pena reduzida de um a dois terços.",
+  "alternativas": [
+   {
+    "letra": "C",
+    "texto": "Certo"
+   },
+   {
+    "letra": "E",
+    "texto": "Errado"
+   }
+  ],
+  "gabarito": "E",
+  "conceito": "Tentativa na contravenção penal",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "A lei é direta: *não é punível* a tentativa de contravenção."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "A redução de um a dois terços existe, mas é a regra da *tentativa de crime*."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Lei das Contravenções Penais, *artigo 4º*. Compare com o artigo 14 do Código Penal."
+   }
+  ],
+  "encerramento": "Você marcou certo ou errado?",
+  "referencias": [
+   "LCP (DL 3.688/1941), art. 4º",
+   "CP, art. 14, parágrafo único"
+  ],
+  "fundo": "bussola"
+ },
+ {
+  "id": "DP-TGC-004",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crime e contravenção penal",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": false,
+  "gancho": "Bem da União envolvido. *Quem julga?*",
+  "enunciado": "Uma contravenção penal atinge bens da União. O autor não tem foro por prerrogativa de função. A competência para o julgamento é da:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Justiça Estadual"
+   },
+   {
+    "letra": "B",
+    "texto": "Justiça Federal"
+   },
+   {
+    "letra": "C",
+    "texto": "Justiça Militar da União"
+   },
+   {
+    "letra": "D",
+    "texto": "Justiça Eleitoral"
+   }
+  ],
+  "gabarito": "A",
+  "conceito": "Competência para julgar contravenções",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "Contravenção fica na *Justiça Estadual*, mesmo quando atinge bens da União."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Ver a União no enunciado e marcar Justiça Federal. Isso vale para crime, *não para contravenção*."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "*Súmula 38 do STJ* e artigo 109, inciso IV, da Constituição."
+   }
+  ],
+  "encerramento": "Essa pegou você? Comente!",
+  "referencias": [
+   "STJ, Súmula 38",
+   "CF, art. 109, IV"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-005",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Sujeitos do crime",
+  "dificuldade": "facil",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": false,
+  "gancho": "A vítima do furto *não é a única!*",
+  "enunciado": "O celular de Maria foi furtado. Nesse crime, o sujeito passivo *constante*, também chamado de formal, é:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "a própria Maria"
+   },
+   {
+    "letra": "B",
+    "texto": "a coletividade"
+   },
+   {
+    "letra": "C",
+    "texto": "o Estado"
+   },
+   {
+    "letra": "D",
+    "texto": "a família dela"
+   }
+  ],
+  "gabarito": "C",
+  "conceito": "Sujeito passivo constante e eventual",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "O Estado é o *sujeito passivo constante*: todo crime viola a lei penal que ele criou."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Maria também é sujeito passivo, mas *o eventual*, ou material: a dona do bem atingido."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Constante está *sempre lá*: o Estado. Eventual muda conforme o caso."
+   }
+  ],
+  "encerramento": "Comente quantas você já acertou!",
+  "referencias": [
+   "Classificação doutrinária"
+  ],
+  "fundo": "contorno"
+ },
+ {
+  "id": "DP-TGC-006",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Objeto do crime",
+  "dificuldade": "facil",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": false,
+  "gancho": "Objeto material ou jurídico? *Não troque!*",
+  "enunciado": "No furto de uma bicicleta, o objeto *material* e o objeto *jurídico* do crime são, nessa ordem:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "o patrimônio e a bicicleta"
+   },
+   {
+    "letra": "B",
+    "texto": "a bicicleta e o patrimônio"
+   },
+   {
+    "letra": "C",
+    "texto": "a vítima e a bicicleta"
+   },
+   {
+    "letra": "D",
+    "texto": "a bicicleta e a vítima"
+   }
+  ],
+  "gabarito": "B",
+  "conceito": "Objeto material e objeto jurídico",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "Material é a coisa atingida, a bicicleta. Jurídico é o bem protegido, *o patrimônio*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "A alternativa A traz os termos certos na *ordem errada*. Leia sempre até o fim."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Material *dá para tocar*. Jurídico é o valor que a lei protege."
+   }
+  ],
+  "encerramento": "Salve e revise mais tarde.",
+  "referencias": [
+   "CP, art. 155",
+   "Classificação doutrinária"
+  ],
+  "fundo": "bussola"
+ },
+ {
+  "id": "DP-TGC-007",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes materiais, formais e de mera conduta",
+  "dificuldade": "avancada",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "O dinheiro *nem chegou*. E agora?",
+  "enunciado": "Sob grave ameaça, Caio obriga um comerciante a fazer um PIX. O comerciante faz, mas o banco bloqueia o valor antes de Caio receber. A extorsão está:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "consumada, pois dispensa a obtenção da vantagem"
+   },
+   {
+    "letra": "B",
+    "texto": "tentada, pois Caio não obteve a vantagem"
+   },
+   {
+    "letra": "C",
+    "texto": "tentada, pois o banco impediu o resultado"
+   },
+   {
+    "letra": "D",
+    "texto": "impossível, pois o valor foi bloqueado"
+   }
+  ],
+  "gabarito": "A",
+  "conceito": "Consumação do crime formal",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "A extorsão é *crime formal*. A vítima foi constrangida e agiu: o crime se consumou."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Receber o dinheiro é *só exaurimento*. Já se a vítima não cede à ameaça, a discussão é de tentativa."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Artigo 158 do Código Penal e *Súmula 96 do STJ*."
+   }
+  ],
+  "encerramento": "Acertou essa? Conta aqui!",
+  "referencias": [
+   "CP, art. 158",
+   "STJ, Súmula 96"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-008",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes comuns, próprios e de mão própria",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "Particular responde por *peculato?*",
+  "enunciado": "Sabendo que o amigo é servidor público, um particular o ajuda a desviar dinheiro que o servidor guarda em razão do cargo. Quanto ao peculato, o particular:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "não responde, pois não tem cargo público"
+   },
+   {
+    "letra": "B",
+    "texto": "responde apenas se receber parte do valor"
+   },
+   {
+    "letra": "C",
+    "texto": "pode responder, pois conhecia a condição do amigo"
+   },
+   {
+    "letra": "D",
+    "texto": "responde sempre, mesmo sem saber do cargo"
+   }
+  ],
+  "gabarito": "C",
+  "conceito": "Comunicação das elementares no crime próprio",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "Ser funcionário público é *elementar do peculato*. Por isso, comunica-se a quem participa."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Crime próprio exige qualidade especial de um agente, *não de todos* que participam."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Artigos 30 e 312 do Código Penal. É preciso que o particular *conheça a condição*."
+   }
+  ],
+  "encerramento": "Marque quem vai fazer GCM!",
+  "referencias": [
+   "CP, arts. 29, 30 e 312"
+  ],
+  "fundo": "contorno"
+ },
+ {
+  "id": "DP-TGC-009",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes unissubjetivos e plurissubjetivos",
+  "dificuldade": "facil",
+  "formato": "multipla_escolha",
+  "noEditalParnaiba": true,
+  "gancho": "Dois, três ou quatro? *Cuidado com o número!*",
+  "enunciado": "A associação criminosa é crime plurissubjetivo, ou seja, exige vários agentes. O número mínimo, segundo o Código Penal, é de:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "duas pessoas"
+   },
+   {
+    "letra": "B",
+    "texto": "três pessoas"
+   },
+   {
+    "letra": "C",
+    "texto": "quatro pessoas"
+   },
+   {
+    "letra": "D",
+    "texto": "cinco pessoas"
+   }
+  ],
+  "gabarito": "B",
+  "conceito": "Concurso necessário de agentes",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "O artigo 288 exige *três ou mais pessoas*, com o fim específico de cometer crimes."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Quatro ou mais é o número da *organização criminosa*, que está em outra lei."
+   },
+   {
+    "tipo": "macete",
+    "texto": "*Associação, três*. Organização, quatro. A palavra maior pede mais gente."
+   }
+  ],
+  "encerramento": "Salve esse macete!",
+  "referencias": [
+   "CP, art. 288",
+   "Lei 12.850/2013, art. 1º, § 1º"
+  ],
+  "fundo": "bussola"
+ },
+ {
+  "id": "DP-TGC-010",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes unissubsistentes e plurissubsistentes",
+  "dificuldade": "intermediaria",
+  "formato": "multipla_escolha",
+  "noEditalParnaiba": true,
+  "gancho": "Qual desses crimes *não admite tentativa?*",
+  "enunciado": "Por se consumar em um único ato, é exemplo de crime unissubsistente, que não admite tentativa:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "o furto"
+   },
+   {
+    "letra": "B",
+    "texto": "o homicídio doloso"
+   },
+   {
+    "letra": "C",
+    "texto": "o estelionato"
+   },
+   {
+    "letra": "D",
+    "texto": "a injúria verbal"
+   }
+  ],
+  "gabarito": "D",
+  "conceito": "Unidade de atos e tentativa",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "A palavra dita *já consuma* a injúria verbal. Não há como dividir a execução em etapas."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Unissubsistente *fala de atos*. Unissubjetivo fala de agentes. A prova troca os dois."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Subjetivo *lembra sujeito*. Subsistente lembra sequência de atos."
+   }
+  ],
+  "encerramento": "Acertou de primeira?",
+  "referencias": [
+   "CP, art. 140",
+   "Classificação doutrinária"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-011",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes omissivos",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "Viu o ferido e *foi embora*. Qual o crime?",
+  "enunciado": "Um motorista vê um ferido na rua, podia ajudar sem risco pessoal, mas vai embora sem pedir socorro. Ele não causou o fato nem tinha dever especial de agir. A conduta é crime:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "omissivo próprio"
+   },
+   {
+    "letra": "B",
+    "texto": "omissivo impróprio"
+   },
+   {
+    "letra": "C",
+    "texto": "comissivo por omissão"
+   },
+   {
+    "letra": "D",
+    "texto": "comissivo"
+   }
+  ],
+  "gabarito": "A",
+  "conceito": "Omissivo próprio e impróprio",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "É a omissão de socorro. A própria lei descreve o não fazer: *omissivo próprio*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Omissivo impróprio e comissivo por omissão são sinônimos, e exigem a *posição de garante*."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Artigo 135 do Código Penal. Se resultar lesão grave ou morte, *a pena aumenta*."
+   }
+  ],
+  "encerramento": "Você saberia agir? Comente!",
+  "referencias": [
+   "CP, art. 135 e parágrafo único"
+  ],
+  "fundo": "contorno"
+ },
+ {
+  "id": "DP-TGC-012",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Posição de garante",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "O salva-vidas *não fez nada*. E responde por quê?",
+  "enunciado": "Em serviço, um salva-vidas vê um banhista se afogar. Podia salvá-lo, mas, querendo a morte, nada faz. O banhista morre. O salva-vidas responde por:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "omissão de socorro"
+   },
+   {
+    "letra": "B",
+    "texto": "omissão de socorro com pena aumentada"
+   },
+   {
+    "letra": "C",
+    "texto": "homicídio doloso"
+   },
+   {
+    "letra": "D",
+    "texto": "homicídio culposo"
+   }
+  ],
+  "gabarito": "C",
+  "conceito": "Relevância penal da omissão",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "Ele assumiu o dever de impedir o resultado. É garante, e quis a morte: *homicídio doloso*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Omissão de socorro é para quem *não tem dever especial* de impedir o resultado."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Artigo 13, parágrafo 2º. Garante: lei, assumiu, ou criou o risco. E *precisa poder agir*."
+   }
+  ],
+  "encerramento": "Salve para revisar antes da prova.",
+  "referencias": [
+   "CP, art. 13, § 2º, b",
+   "CP, art. 121"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-013",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Consumação e tentativa",
+  "dificuldade": "intermediaria",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "Desistiu no meio. *Ainda é tentativa?*",
+  "enunciado": "João entra em uma loja para furtar. Podia continuar, mas muda de ideia, por vontade própria, e sai sem levar nada. Quanto ao furto, houve:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "tentativa"
+   },
+   {
+    "letra": "B",
+    "texto": "crime impossível"
+   },
+   {
+    "letra": "C",
+    "texto": "arrependimento posterior"
+   },
+   {
+    "letra": "D",
+    "texto": "desistência voluntária"
+   }
+  ],
+  "gabarito": "D",
+  "conceito": "Desistência voluntária e tentativa",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "João podia prosseguir e parou *por vontade própria*. Isso é desistência voluntária."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Na tentativa, algo de fora impede. Na desistência, a decisão é *do próprio agente*."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Desistência: *posso, mas não quero*. Tentativa: quero, mas não posso."
+   }
+  ],
+  "encerramento": "Siga o Mapa da Aprovação!",
+  "referencias": [
+   "CP, art. 14, II",
+   "CP, art. 15"
+  ],
+  "fundo": "bussola"
+ },
+ {
+  "id": "DP-TGC-014",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Consumação e tentativa",
+  "dificuldade": "avancada",
+  "formato": "situacao_hipotetica",
+  "noEditalParnaiba": true,
+  "gancho": "Preso *minutos depois*. Roubo tentado?",
+  "enunciado": "Sob grave ameaça, um homem toma um celular e corre. A guarda o persegue de imediato, faz a prisão e recupera o aparelho. O roubo está:",
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "tentado, pois a posse não foi tranquila"
+   },
+   {
+    "letra": "B",
+    "texto": "consumado, pois houve inversão da posse"
+   },
+   {
+    "letra": "C",
+    "texto": "tentado, pois o celular foi recuperado"
+   },
+   {
+    "letra": "D",
+    "texto": "consumado, pois houve prisão em flagrante"
+   }
+  ],
+  "gabarito": "B",
+  "conceito": "Momento consumativo do roubo",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "O roubo se consuma quando a posse passa ao agente, *mesmo por pouco tempo*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Perseguição imediata e recuperação do bem *não transformam* o roubo em tentativa."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "*Súmula 582 do STJ*: não se exige posse mansa e pacífica."
+   }
+  ],
+  "encerramento": "Quantas você já acertou?",
+  "referencias": [
+   "CP, art. 157",
+   "STJ, Súmula 582"
+  ],
+  "fundo": "contorno"
+ },
+ {
+  "id": "DP-TGC-015",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crimes de dano e de perigo",
+  "dificuldade": "intermediaria",
+  "formato": "certo_errado",
+  "noEditalParnaiba": true,
+  "gancho": "Dirigir sem habilitação é *sempre crime?*",
+  "enunciado": "Para configurar o crime de dirigir sem habilitação, previsto no artigo 309 do Código de Trânsito, é preciso que a conduta gere perigo de dano.",
+  "alternativas": [
+   {
+    "letra": "C",
+    "texto": "Certo"
+   },
+   {
+    "letra": "E",
+    "texto": "Errado"
+   }
+  ],
+  "gabarito": "C",
+  "conceito": "Perigo concreto e perigo abstrato",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "O próprio artigo 309 exige: gerando perigo de dano. É crime de *perigo concreto*."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Sem esse perigo, continua sendo *infração administrativa* de trânsito."
+   },
+   {
+    "tipo": "macete",
+    "texto": "Perigo *concreto se prova*. Perigo abstrato a lei presume, como na embriaguez ao volante."
+   }
+  ],
+  "encerramento": "Certo ou errado: qual você marcou?",
+  "referencias": [
+   "CTB, arts. 162, I, 306 e 309",
+   "STF, Súmula 720"
+  ],
+  "fundo": "ruas"
+ },
+ {
+  "id": "DP-TGC-016",
+  "origem": "autoral",
+  "status": "disponivel",
+  "disciplina": "Direito Penal",
+  "assunto": "Teoria Geral do Crime",
+  "subassunto": "Crime impossível",
+  "dificuldade": "intermediaria",
+  "formato": "certo_errado",
+  "noEditalParnaiba": true,
+  "gancho": "Loja cheia de câmeras. *Furto impossível?*",
+  "enunciado": "O sistema de vigilância eletrônica de uma loja, por si só, torna impossível a consumação do furto.",
+  "alternativas": [
+   {
+    "letra": "C",
+    "texto": "Certo"
+   },
+   {
+    "letra": "E",
+    "texto": "Errado"
+   }
+  ],
+  "gabarito": "E",
+  "conceito": "Crime impossível e vigilância",
+  "explicacao": [
+   {
+    "tipo": "porque",
+    "texto": "A câmera dificulta, mas *não impede de forma absoluta*. O furto ainda pode acontecer."
+   },
+   {
+    "tipo": "pegadinha",
+    "texto": "Repare no *“por si só”*. Crime impossível exige ineficácia ou impropriedade absoluta."
+   },
+   {
+    "tipo": "fundamento",
+    "texto": "Artigo 17 do Código Penal e *Súmula 567 do STJ*."
+   }
+  ],
+  "encerramento": "Acertou ou errou?",
+  "referencias": [
+   "CP, art. 17",
+   "STJ, Súmula 567"
+  ],
+  "fundo": "contorno"
+ }
+]

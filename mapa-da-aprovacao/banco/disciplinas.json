@@ -1,0 +1,20 @@
+{
+ "Direito Penal": {
+  "Teoria Geral do Crime": {
+   "situacao": "estudado",
+   "arquivo": "conhecimento/direito-penal/teoria-geral-do-crime.md",
+   "subassuntos": ["Conceitos de crime", "Teoria tripartite", "Crime e contravenção penal", "Sujeitos do crime", "Objeto do crime", "Crimes materiais, formais e de mera conduta", "Crimes comuns, próprios e de mão própria", "Crimes unissubjetivos e plurissubjetivos", "Crimes unissubsistentes e plurissubsistentes", "Crimes omissivos", "Posição de garante", "Consumação e tentativa", "Crimes de dano e de perigo", "Crime impossível"]
+  },
+  "Parte Especial": {"situacao": "sem material"},
+  "Legislação penal especial": {"situacao": "sem material"}
+ },
+ "Legislação de Trânsito": {"situacao": "sem material"},
+ "Direito Constitucional": {"situacao": "sem material"},
+ "Direito Administrativo": {"situacao": "sem material"},
+ "Direitos Humanos": {"situacao": "sem material"},
+ "Legislação Municipal": {"situacao": "sem material"},
+ "Conhecimentos Regionais de Parnaíba": {"situacao": "sem material"},
+ "Língua Portuguesa": {"situacao": "sem material"},
+ "Raciocínio Lógico e Matemático": {"situacao": "sem material"},
+ "Tecnologia da Informação e Comunicação": {"situacao": "sem material"}
+}

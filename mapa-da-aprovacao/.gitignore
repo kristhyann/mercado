@@ -1,0 +1,7 @@
+node_modules/
+out/
+public/audio/*
+!public/audio/.gitkeep
+entregas/**/*.mp4
+entregas/**/quadros/
+__pycache__/
