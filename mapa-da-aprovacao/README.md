@@ -51,7 +51,7 @@ npm run produzir -- DP-TGC-001
 - MP4 e áudio de narração não entram no git. Entregar o arquivo ao usuário antes de a sessão acabar.
 
 ## Transcrição do áudio
-`pip install faster-whisper` e o modelo `Systran/faster-whisper-small` (Hugging Face) em `~/.cache/mapa-whisper/`: `config.json`, `tokenizer.json`, `vocabulary.txt`, `model.bin`. Roda localmente; o áudio não sai da máquina. A instalação pode levar alguns minutos.
+`pip install faster-whisper "tokenizers<1"` (se travar, repetir com `--timeout 10`) e o modelo `Systran/faster-whisper-small` (Hugging Face) em `~/.cache/mapa-whisper/`: `config.json`, `tokenizer.json`, `vocabulary.txt`, `model.bin`. Roda localmente; o áudio não sai da máquina. A instalação pode levar alguns minutos.
 
 ## Licenças
 Remotion: gratuito para pessoa física e empresa de até 3 funcionários; acima disso, exige licença. Fontes: OFL.

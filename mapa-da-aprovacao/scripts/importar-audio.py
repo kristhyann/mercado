@@ -49,12 +49,15 @@ def main():
     p.add_argument("audio")
     p.add_argument("--modelo", default=os.path.expanduser("~/.cache/mapa-whisper"))
     a = p.parse_args()
+    import numpy as np
     from faster_whisper import WhisperModel
 
-    q, partes = carregar(a.id), None
+    q = carregar(a.id)
     partes = trechos(q)
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.audio]))
-    segs, _ = WhisperModel(a.modelo, compute_type="int8").transcribe(a.audio, language="pt", word_timestamps=True, beam_size=5)
+    # Decodifica com o FFmpeg: o decodificador próprio do faster-whisper quebra com versões novas do PyAV.
+    pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", a.audio, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"])
+    segs, _ = WhisperModel(a.modelo, compute_type="int8").transcribe(np.frombuffer(pcm, np.float32), language="pt", word_timestamps=True, beam_size=5)
     brutas = [w for s in segs for w in s.words]
     ditas = [(norma(w.word), w.start, w.end) for w in brutas if norma(w.word)]
     if not ditas:
