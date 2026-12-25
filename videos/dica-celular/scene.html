@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:250px;text-align:center;font-weight:900;font-size:84px;line-height:1.05}
+#hook b{color:#FDE047;display:block;font-size:96px}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:104px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:54px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#16A34A;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}.tag.dark{background:#1F2937;color:#fff}
+.small{font-size:44px;padding:6px 22px}
+#big{width:1080px;top:470px;text-align:center;font-weight:900;font-size:150px;line-height:1}
+#final{left:50px;width:980px;top:1150px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:58px;line-height:1.16;padding:30px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#16A34A}
+#fade{left:0;top:0;width:1080px;height:1920px;background:#000}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#vig{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at center,rgba(255,0,40,0) 45%,rgba(255,0,40,.75) 100%)}
+</style></head><body>
+<div id="vig" class="o"></div>
+<div id="hook" class="o stroke">DICA DE OURO 🤫<b>PRESTA ATENÇÃO</b></div>
+<div id="big" class="o stroke"></div>
+<div id="t1" class="o tag"></div>
+<div id="t2" class="o tag"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Qual a próxima dica óbvia? 😂<br>Comenta aí 👇<br><em>Segue 👉 @olhaso_3D</em></span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 11;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+cam.fov = 50; cam.updateProjectionMatrix();
+const DUR = window.DURATION;
+const T = { cel: WA(/celular/), tiver: WA(/tiver/), desc: WA(/descarregado/), mais: WA(/^o$/), rec: WA(/recomendável/), botar: WA(/botar/), pra: WA(/pra/), car: WA(/carregar/), siga: WA(/siga/i), end: ALL[ALL.length - 1].end + .2 };
+T.plug = T.botar + .45; T.walk0 = T.rec + .7;
+const HL = /celular|descarregado|recomendável|carregar|siga/i;
+// ---------- quarto à noite ----------
+scene.background = canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); ['#0B1026', '#1E1B4B', '#312E81'].forEach((c, i) => r.addColorStop(i / 2, c)); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+const hemi = new THREE.HemisphereLight(0xA5B4FC, 0x312E81, .75); scene.add(hemi);
+const fill = new THREE.DirectionalLight(0xFFE4C4, .9); scene.add(fill); scene.add(fill.target);
+const moon = new THREE.DirectionalLight(0x93C5FD, .8); moon.position.set(-4, 6, 4); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(moon);
+const R = grp(); cyl(3.6, 3.7, .25, 0x1E3A8A, 0, .125, 0, R, 28);
+const rug = cyl(1.4, 1.4, .02, 0x7C3AED, .2, .26, .4, R, 20);
+box(7, 3.6, .25, 0x0F766E, 0, 1.8, -2.0, R); box(.25, 3.6, 5, 0x115E59, -3.0, 1.8, .4, R);
+box(7, .12, .05, 0xF472B6, 0, 3.0, -1.86, R); // faixa neon
+const neon = box(7, .04, .02, BAS(0xF9A8D4), 0, 3.0, -1.83, R);
+// janela com lua
+box(1.3, 1.1, .05, BAS(0x1E1B4B), -1.6, 2.1, -1.86, R); box(1.45, .08, .08, 0xFDE68A, -1.6, 2.68, -1.84, R); box(1.45, .08, .08, 0xFDE68A, -1.6, 1.52, -1.84, R); box(.06, 1.1, .06, 0xFDE68A, -1.6, 2.1, -1.84, R);
+const moonS = ico(.17, BAS(0xFEF9C3), -1.3, 2.35, -1.82, R, 1); for (let i = 0; i < 6; i++) ico(.015, BAS(0xFFFFFF), -2.1 + i * .17, 1.75 + (i % 3) * .22, -1.82, R, 0);
+// cama
+const bed = grp(R); bed.position.set(-1.0, .25, -.9); box(1.5, .35, 2.0, 0x78350F, 0, .18, 0, bed); box(1.4, .2, 1.9, 0xF8FAFC, 0, .45, 0, bed); box(1.42, .12, 1.3, 0xFB923C, 0, .56, .3, bed); box(1.5, .9, .12, 0x92400E, 0, .6, -1.0, bed); box(.6, .14, .35, 0xFDF2F8, -.3, .6, -.7, bed); box(.6, .14, .35, 0xFDF2F8, .32, .6, -.7, bed);
+// criado-mudo + abajur
+const ns = grp(R); ns.position.set(.3, .25, -1.6); box(.5, .55, .45, 0xA16207, 0, .27, 0, ns); cyl(.04, .07, .3, 0xF8FAFC, 0, .7, 0, ns); const shade = cyl(.12, .2, .22, BAS(0xF0ABFC), 0, .93, 0, ns, 10);
+const lampL = new THREE.PointLight(0xF0ABFC, 6, 6, 1.4); lampL.position.set(.3, 1.3, -1.4); R.add(lampL);
+// pôster + escrivaninha
+const poster = new THREE.Mesh(new THREE.PlaneGeometry(.8, 1.0), new THREE.MeshStandardMaterial({ map: canvasTex(256, 320, g => { g.fillStyle = '#FDE047'; g.fillRect(0, 0, 256, 320); g.font = "150px 'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🚀', 128, 150); g.fillStyle = '#111'; g.font = '900 34px P'; g.fillText('SONHE ALTO', 128, 280); }) })); poster.position.set(.9, 2.1, -1.86); R.add(poster);
+// tomada
+const outlet = grp(R); outlet.position.set(1.8, .55, -1.86); box(.2, .26, .03, 0xF8FAFC, 0, 0, 0, outlet); [-1, 1].forEach(s => ico(.018, BAS(0x111111), s * .04, .02, .018, outlet, 0)); const plugB = box(.1, .14, .1, 0x111827, 0, .02, .07, outlet); plugB.visible = false;
+const plugSpark = glow(.6, 0xFDE047, 0, outlet); plugSpark.position.set(0, .02, .12);
+// ---------- personagem ----------
+const ZE = buildPerson({ skin: 0xE0AC69, shirt: 0x60A5FA, pants: 0x93C5FD, hair: 0x7C2D12, shoes: 0xF472B6 }); R.add(ZE.root);
+for (let i = 0; i < 8; i++) ico(.05, MAT(0x7C2D12, .9), -.12 + (i % 4) * .08, .16 + Math.floor(i / 4) * .03, .05 - Math.floor(i / 4) * .08, ZE.head, 0); // topete
+[[.1, .3], [-.12, .2], [.05, .1]].forEach(([x, y]) => ico(.025, MAT(0xFDE047, .6), x, y, .13, ZE.hips, 0)); // estrelinhas do pijama
+// ---------- celular ----------
+const TX = {};
+const phTex = (key, pct, mode) => TX[key] || (TX[key] = canvasTex(256, 512, g => { g.fillStyle = '#0F172A'; g.fillRect(0, 0, 256, 512); if (mode === 'dead') { g.strokeStyle = '#7F1D1D'; g.lineWidth = 10; g.strokeRect(58, 210, 130, 70); g.fillStyle = '#7F1D1D'; g.fillRect(188, 230, 14, 30); return; } const col = mode === 'chg' ? '#22C55E' : pct <= 2 ? '#EF4444' : pct < 20 ? '#F87171' : '#22C55E'; g.fillStyle = col; g.font = '900 86px P'; g.textAlign = 'center'; g.fillText(pct + '%', 128, 170); g.strokeStyle = '#fff'; g.lineWidth = 10; g.strokeRect(58, 230, 130, 70); g.fillStyle = '#fff'; g.fillRect(188, 250, 14, 30); g.fillStyle = col; g.fillRect(66, 238, Math.max(4, 114 * pct / 100), 54); if (mode === 'chg') { g.font = "90px 'Noto Color Emoji'"; g.fillText('⚡', 128, 410); } else if (pct <= 9) { g.font = "80px 'Noto Color Emoji'"; g.fillText('⚠️', 128, 410); } }));
+const PH = grp(scene); box(.17, .33, .025, 0x111827, 0, 0, 0, PH); const scr = new THREE.Mesh(new THREE.PlaneGeometry(.15, .3), new THREE.MeshBasicMaterial({ map: phTex('p14', 14), toneMapped: false })); scr.position.z = .014; PH.add(scr);
+const phL = new THREE.PointLight(0xEF4444, 0, 2.2, 1.5); scene.add(phL);
+const cable = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1, 5), MAT(0xF8FAFC, .5)); scene.add(cable);
+// efeitos
+const shockE = ES('😱', .3), thinkE = ES('🤔', .3), bulbE = ES('💡', .35), brainE = ES('🧠', .3), starE = ES('🤩', .3), warnE = ES('⚠️', .25);
+const CONF = Array.from({ length: 80 }, (_, i) => { const m = box(.04, .04, .005, BAS([0xF472B6, 0xFDE047, 0x22D3EE, 0x4ADE80, 0xA78BFA][i % 5]), 0, 0, 0, scene); m.castShadow = false; m.userData = { x: rr(-.6, 3.0), z: rr(-1.4, 1.0), p: rr(0, 1), s: rr(.6, 1.2), r: rr(0, 6) }; return m; });
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const IN = (t, a, b) => t >= a && t < b;
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+[[.05, 'whoosh'], [T.cel, 'whoosh'], [1.6, 'ding'], [2.2, 'ding'], [T.desc, 'clang'], [T.mais, 'buzzx'], [T.rec + .3, 'ding'], [T.walk0, 'whoosh'], [T.plug, 'zap'], [T.car, 'win'], [T.siga, 'pop'], [T.end, 'win']].forEach(([t, k]) => ev(t, k));
+const sp3 = (s, on, t0, pos, sc, t) => { s.visible = on; if (on) { s.scale.setScalar((sc || s.userData.s) * pop(t - t0, .3)); s.position.copy(pos); } };
+const wp = o => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+const L = (a, b, k) => V(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+
+window.draw = function (t) {
+  // ---------- personagem ----------
+  const BEDP = [-.7, .27, -.15], OUT = [1.55, .25, -1.45], CTA = [1.0, .25, -.5];
+  let pos, ry = 0, P, f = 'neutral', walk = 0;
+  const hold = { ...PP.stand, rx: -1.25, rz: -.15, re: -.9 };
+  if (t < T.desc) { pos = BEDP; P = { ...PP.sit, rx: -1.1, rz: -.1, re: -1.1 }; f = t < 1.6 ? 'neutral' : 'sad'; }
+  else if (t < T.walk0) { pos = BEDP; P = t < T.mais ? { ...PP.sit, lx: -2.8, lz: .5, le: -.6, rx: -1.1, re: -1.1 } : { ...PP.sitThink, rx: -1.0, rz: .35, re: -2.3 }; f = t < T.mais ? 'shock' : 'neutral'; }
+  else if (t < T.plug - .25) { const k = ease(clamp((t - T.walk0) / (T.plug - .25 - T.walk0))); pos = [lerp(BEDP[0], OUT[0], k), .25, lerp(BEDP[2], OUT[2], k)]; ry = lerp(0, 2.4, clamp(k * 2)); walk = 1.6; P = PP.stand; f = 'happy'; }
+  else if (t < T.car - .1) { pos = OUT; ry = 3.14; P = { ...PP.sit, hl: -1.9, kl: 2.2, hr: -1.9, kr: 2.2, rx: -1.0, re: -.3, lean: .3 }; f = 'happy'; }
+  else { const k = ease(clamp((t - T.car + .1) / .5)); pos = [lerp(OUT[0], CTA[0], k), .25, lerp(OUT[2], CTA[2], k)]; ry = lerp(3.14, 6.0, k); walk = k < 1 ? 1.2 : 0; P = t > T.siga ? { ...PP.cheer, rx: -2.6, re: -.2 } : { ...PP.cheer }; f = 'happy'; }
+  ZE.root.position.set(...pos); ZE.root.rotation.y = ry; poseP(ZE, P, walk, t); face(ZE, f, t); ZE.root.updateMatrixWorld(true);
+  const hd = wp(ZE.head), hand = wp(ZE.armR.hand);
+  // ---------- câmera ----------
+  let cp, tg; const phoneNear = IN(t, T.cel - .1, T.desc) || IN(t, T.car - .05, T.siga - .1);
+  // celular: na mão; em close fica de frente pra câmera
+  PH.position.copy(hand).add(V(0, .15, .07)); if (IN(t, T.plug - .25, T.car - .1)) PH.position.set(OUT[0] + .12, .62, OUT[2] - .1);
+  if (t < T.cel - .1) { cp = L([.7, 1.75, 3.3], [.4, 1.6, 2.6], ease(clamp(t / 1))); tg = V(-.7, 1.15, -.2); }
+  else if (phoneNear) { const k = ease(clamp((t - (t < T.desc ? T.cel - .1 : T.car - .05)) / .35)); cp = PH.position.clone().add(V(.05, .22, lerp(1.7, 1.0, k))); tg = PH.position.clone().add(V(0, .04, 0)); }
+  else if (t < T.mais) { cp = hd.clone().add(V(.2 + Math.sin(t * 60) * .02, .05, 1.05)); tg = hd.clone().add(V(0, -.05, 0)); }
+  else if (t < T.walk0) { const k = ease(clamp((t - T.mais) / (T.walk0 - T.mais))); cp = hd.clone().add(V(lerp(.5, .15, k), .08, lerp(1.6, 1.05, k))); tg = hd.clone().add(V(0, .05, 0)); }
+  else if (t < T.car - .05) { cp = L([1.0, 1.6, 2.8], [1.3, 1.25, 1.7], ease(clamp((t - T.walk0) / (T.car - T.walk0)))); tg = V(1.3, .75, -1.3); }
+  else { const k = ease(clamp((t - T.siga + .1) / .5)); cp = L([1.4, 1.8, 3.2], [1.0, 1.7, 3.9], k); tg = V(1.0, 1.3, -.5); }
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true); fill.position.copy(cp).add(V(.5, 1, 0)); fill.target.position.copy(tg);
+  PH.lookAt(cam.position); if (IN(t, T.plug - .25, T.car - .1)) PH.rotation.set(-.3, 0, 0);
+  // tela
+  let key, pct, mode;
+  if (t < 1.6) { pct = 14; } else if (t < 2.2) { pct = 9; } else if (t < T.desc) { pct = 2; } else if (t < T.plug) { mode = 'dead'; } else { mode = 'chg'; pct = Math.min(100, Math.max(1, Math.round(lerp(1, 100, clamp((t - T.plug) / (T.car + .35 - T.plug)))))); pct = pct > 96 ? 100 : pct; }
+  key = (mode || 'n') + pct; scr.material.map = phTex(key, pct, mode);
+  const blinkLow = pct === 2 && Math.sin(t * 20) < -.6; scr.visible = !blinkLow;
+  phL.position.copy(PH.position).add(V(0, 0, .15)); phL.color.set(mode === 'chg' ? 0x22C55E : 0xEF4444); phL.intensity = mode === 'dead' ? 0 : 1.6;
+  // cabo + plugue
+  const plugged = t > T.plug; plugB.visible = plugged; cable.visible = plugged;
+  if (plugged) { const a = PH.position.clone().add(V(0, -.16, 0)), b = wp(plugB); const d = b.clone().sub(a); cable.position.copy(a.clone().add(b).multiplyScalar(.5)); cable.scale.set(1, d.length(), 1); cable.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); }
+  plugSpark.material.opacity = IN(t, T.plug, T.plug + .4) ? (Math.sin(t * 70) > 0 ? .95 : .3) : 0;
+  // luzes
+  const dead = IN(t, T.desc, T.plug); lampL.intensity = dead ? (t < T.desc + .15 ? 0 : 2) : 6; hemi.intensity = dead ? .5 : .75;
+  neon.material.color.set(t > T.car ? (Math.sin(t * 8) > 0 ? 0x4ADE80 : 0xF9A8D4) : 0xF9A8D4);
+  // emojis
+  sp3(warnE, IN(t, 1.6, T.desc), 1.6, PH.position.clone().add(V(.14, .2, .05)), .12, t);
+  sp3(shockE, IN(t, T.desc, T.mais), T.desc, hd.clone().add(V(.25, .2, .1)), .25, t);
+  sp3(thinkE, IN(t, T.mais, T.rec + .3), T.mais, hd.clone().add(V(.25, .2, .1)), .25, t);
+  sp3(bulbE, IN(t, T.rec + .3, T.walk0), T.rec + .3, hd.clone().add(V(0, .32, .05)), .3, t);
+  sp3(starE, IN(t, T.siga, DUR), T.siga, hd.clone().add(V(-.3, .25, .1)), .3, t);
+  CONF.forEach(c => { const on = t > T.car; c.visible = on; if (!on) return; const u = c.userData; const k = ((t - T.car) * .35 * u.s + u.p) % 1; c.position.set(u.x + Math.sin(t * 3 + u.r) * .1, 2.8 - k * 2.6, u.z); c.rotation.set(t * 5 + u.r, t * 4, u.r); });
+  // ---------- HTML ----------
+  fixed($('hook'), t < T.cel - .1 ? pop(t - .02, .3) : 0);
+  $('vig').style.opacity = IN(t, T.desc, T.mais) ? (.6 + .4 * Math.sin(t * 18)) : IN(t, 2.2, T.desc) ? .35 + .3 * Math.sin(t * 20) : 0;
+  const big = $('big'); let bt = null, b0 = 0;
+  if (IN(t, T.desc, T.mais)) { bt = '0% 😱'; b0 = T.desc; } else if (IN(t, T.car, T.siga)) { bt = '🤯 GÊNIO!'; b0 = T.car; }
+  if (bt) { big.textContent = bt; fixed(big, pop(t - b0, .3)); } else fixed(big, 0);
+  const t1 = $('t1'), t2 = $('t2'); t1.style.opacity = 0; t2.style.opacity = 0;
+  const tag = (el, txt, cls, on, t0, rot2 = -3, y = 330) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, 540, y, pop(t - t0, .3), rot2); };
+  tag(t1, '🔋 BATERIA ACABANDO…', 'red', IN(t, T.cel - .1, T.desc), T.cel - .1);
+  tag(t1, '🧠 O MAIS RECOMENDÁVEL É…', 'purple small', IN(t, T.mais, T.walk0), T.mais, 2);
+  tag(t1, '🔌 BOTAR PRA CARREGAR', 'green', IN(t, T.walk0, T.car), T.walk0);
+  tag(t1, '➕ SEGUE @olhaso_3D', 'white', IN(t, T.siga, T.end), T.siga);
+  tag(t2, '😂 Qual a próxima dica óbvia?', 'dark small', IN(t, T.siga + .6, T.end), T.siga + .6, 2, 470);
+  fixed($('final'), t >= T.end ? pop(t - T.end, .35) : 0);
+  $('wm').style.opacity = .85;
+  let wTxt = null, wSt = 0;
+  for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap');
+  if (wTxt && t < T.end) { cap2.textContent = wTxt.toUpperCase().replace(/[,!?:…"“”]/g, '').replace(/\.$/, ''); cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
