@@ -1,0 +1,253 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:250px;text-align:center;font-weight:900;font-size:84px;line-height:1.05}
+#hook b{color:#FDE047;display:block;font-size:70px;margin-top:10px}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:104px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:54px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#16A34A;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}.tag.dark{background:#1F2937;color:#fff}
+.small{font-size:44px;padding:6px 22px}
+#big{width:1080px;top:470px;text-align:center;font-weight:900;font-size:150px;line-height:1}
+#final{left:50px;width:980px;top:1150px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:58px;line-height:1.16;padding:30px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#16A34A}
+#fade{left:0;top:0;width:1080px;height:1920px;background:#000}
+#mem{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at center,rgba(255,220,150,0) 40%,rgba(255,190,110,.55) 85%,rgba(120,70,20,.8) 100%)}
+#cine{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);opacity:1}
+#goal{left:110px;width:860px;top:430px;background:#fff;border:8px solid #111;border-radius:34px;box-shadow:0 10px 0 #111;padding:22px 30px;text-align:center}
+#goal .t{font-weight:900;font-size:50px;color:#111}
+#goal .n{font-weight:900;font-size:96px;color:#E11D48;line-height:1.05}
+#goal .bar{height:34px;border:6px solid #111;border-radius:20px;margin-top:10px;overflow:hidden;background:#F1F5F9}
+#goal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F43F5E,#FB923C)}
+#goal .bar{display:none}
+#final{top:1080px}
+#final span{font-size:62px}
+</style></head><body>
+<div id="mem" class="o"></div>
+<div id="cine" class="o"></div>
+<div id="hook" class="o stroke">🐶 NÃO PASSA<br>ESSE VÍDEO<b>EU PRECISO DE AJUDA</b></div>
+<div id="goal" class="o"><div class="t">🎯 META</div><div class="n">10 MIL</div><div class="t">SEGUIDORES</div><div class="bar"><i id="bar"></i></div></div>
+<div id="t1" class="o tag"></div>
+<div id="t2" class="o tag"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Ajude meu melhor amigo<br>a voltar a sorrir. ❤️<br><em>Segue 👉 @olhaso_3D</em><br>e deixa um ❤️ nos comentários</span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 31;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+cam.fov = 45; cam.updateProjectionMatrix();
+const DUR = window.DURATION;
+const SS = i => SN[i].words[0].start;
+const T = { doente: SS(1), tudo: WA(/tudo/), pet: SS(2), dez: WA(/^10$/), nada: SS(3), seguir: SS(4), meta: WA(/meta/), talvez: SS(5), end: ALL[ALL.length - 1].end + .25 };
+T.field = T.talvez + .9;
+const HL = /ajuda|amigo|doente|correndo|brincando|pet|shop|tratamento|10|mil|seguidores|centavo|seguir|curtir|coração|meta|segundo|vida/i;
+// ---------- luz ----------
+const skyTex = (c) => canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => r.addColorStop(i / (c.length - 1), x)); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+const SKY_CLIN = skyTex(['#FDF6E3', '#F5E6C8', '#E9D5B0']), SKY_MEM = skyTex(['#FDBA74', '#FDE68A', '#FEF3C7', '#D9F99D']), SKY_HOME = skyTex(['#7C2D12', '#C2410C', '#FB923C', '#FDBA74']), SKY_FIELD = skyTex(['#F59E0B', '#FBBF24', '#FDE68A', '#FEF9C3']);
+const hemi = new THREE.HemisphereLight(0xFFF1D6, 0x8B5A2B, 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFD9A0, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 40 }); sun.shadow.bias = -.0006; sun.shadow.radius = 4; scene.add(sun); scene.add(sun.target);
+const SET = i => { const g = grp(); g.position.set(i * 40, 0, 0); return g; };
+const plane = (tex, w, h, x, y, z, par, ex = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial(Object.assign({ map: tex, transparent: true, roughness: .8 }, ex))); m.position.set(x, y, z); par.add(m); return m; };
+const RAYT = canvasTex(64, 256, g => { const r = g.createLinearGradient(0, 0, 64, 0); r.addColorStop(0, 'rgba(255,240,200,0)'); r.addColorStop(.5, 'rgba(255,240,200,1)'); r.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 256); });
+const ray = (par, x, y, z, w, h, rz, o = .25) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: RAYT, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.z = rz; par.add(m); return m; };
+
+// ---------- cachorro ----------
+const CAR = 0xC8893E, LIGHT = 0xE6B57E;
+function buildDog() {
+  const root = grp(); const body = grp(root); body.position.y = .5;
+  const torso = ico(.25, MAT(CAR, .85), 0, 0, 0, body, 1); torso.scale.set(.72, .7, 1.75);
+  const chest = ico(.17, MAT(LIGHT, .85), 0, -.05, .28, body, 1); chest.scale.set(.9, .9, .8);
+  const neck = grp(body); neck.position.set(0, .12, .38);
+  const head = grp(neck); head.position.set(0, .14, .06);
+  const hd = ico(.16, MAT(CAR, .85), 0, 0, 0, head, 1); hd.scale.set(.95, .9, 1.05);
+  const snout = box(.13, .1, .17, MAT(LIGHT, .85), 0, -.05, .15, head);
+  ico(.035, MAT(0x111111, .3), 0, -.02, .245, head, 1);
+  const eyeM = MAT(0x1A1209, .25); const EY = [-1, 1].map(s => ico(.024, eyeM, s * .068, .035, .135, head, 1));
+  [-1, 1].forEach(s => ico(.008, BAS(0xFFFFFF), s * .068 + .008, .045, .157, head, 0));
+  const LID = [-1, 1].map(s => { const l = box(.06, .05, .03, MAT(CAR, .85), s * .068, .045, .135, head); l.castShadow = false; return l; });
+  const brow = [-1, 1].map(s => { const b = box(.045, .012, .02, MAT(0x9A6326, .9), s * .07, .075, .14, head); return b; });
+  const EAR = [-1, 1].map(s => { const pv = grp(head); pv.position.set(s * .12, .1, -.01); const e = box(.08, .19, .035, MAT(0xA86B2C, .9), 0, -.09, 0, pv); pv.rotation.z = s * .5; return pv; });
+  const tongue = box(.05, .015, .08, MAT(0xF472B6, .6), 0, -.105, .2, head);
+  const mouth = box(.08, .01, .01, MAT(0x3B2414, .9), 0, -.08, .235, head);
+  const LEGS = [[-.1, .26], [.1, .26], [-.1, -.27], [.1, -.27]].map(([x, z], i) => { const pv = grp(body); pv.position.set(x, -.08, z); cyl(.05, .042, .4, MAT(CAR, .85), 0, -.2, 0, pv, 6); box(.08, .05, .11, MAT(LIGHT, .85), 0, -.4, .02, pv); return pv; });
+  const tailP = grp(body); tailP.position.set(0, .1, -.42); const tl = cyl(.03, .015, .3, MAT(CAR, .85), 0, .15, 0, tailP, 5);
+  const bandage = cyl(.06, .06, .12, MAT(0xFFFFFF, .6), 0, -.22, 0, LEGS[0], 8); bandage.visible = false;
+  return { root, body, neck, head, EY, LID, brow, EAR, tongue, LEGS, tailP, bandage };
+}
+function dogPose(D, mode, t, o = {}) {
+  const { body, neck, head, LEGS, tailP, EAR } = D; const ph = t * (o.speed || 11);
+  body.rotation.set(0, 0, 0); neck.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); LEGS.forEach(l => l.rotation.set(0, 0, 0));
+  if (mode === 'lie') { body.position.y = .17; LEGS[0].rotation.x = -1.5; LEGS[1].rotation.x = -1.5; LEGS[0].position.x = -.09; LEGS[2].rotation.set(-1.2, 0, -.6); LEGS[3].rotation.set(-1.2, 0, .6); neck.rotation.x = .55; head.rotation.x = -.35 + (o.lift || 0) * -.35; head.rotation.z = .12 * (1 - (o.lift || 0)); tailP.rotation.set(-1.9, Math.sin(t * 2) * .15, 0); EAR.forEach((e, i) => e.rotation.z = (i ? 1 : -1) * .35); }
+  else if (mode === 'sit') { body.position.y = .42; body.rotation.x = -.55; LEGS[0].rotation.x = .55; LEGS[1].rotation.x = .55; LEGS[2].rotation.set(-.5, 0, -.25); LEGS[3].rotation.set(-.5, 0, .25); neck.rotation.x = .25; head.rotation.x = .2 + (o.tilt || 0); tailP.rotation.set(-1.4, Math.sin(t * 6) * .4, 0); EAR.forEach((e, i) => e.rotation.z = (i ? 1 : -1) * .5); }
+  else { const a = o.run ? .9 : .35; body.position.y = .5 + (o.run ? Math.abs(Math.sin(ph)) * .08 : 0) + (o.jump || 0); body.rotation.x = o.run ? Math.sin(ph * 2) * .06 : 0; LEGS[0].rotation.x = Math.sin(ph) * a; LEGS[1].rotation.x = Math.sin(ph + .6) * a; LEGS[2].rotation.x = Math.sin(ph + Math.PI) * a; LEGS[3].rotation.x = Math.sin(ph + Math.PI + .6) * a; neck.rotation.x = -.1; head.rotation.x = .05; tailP.rotation.set(-.7, Math.sin(t * 14) * .5, 0); EAR.forEach((e, i) => e.rotation.z = (i ? 1 : -1) * (.6 + (o.run ? Math.sin(ph) * .25 : 0))); }
+  const lid = o.lid ?? .1; const blink = (t % 4.1) > 4.0 ? 1 : 0; const k = Math.max(lid, blink);
+  D.LID.forEach(l => { l.scale.y = .05 + k * 1.0; l.position.y = .07 - k * .035; });
+  D.brow.forEach((b, i) => b.rotation.z = (i ? -1 : 1) * (o.sad ? .35 : 0));
+  D.tongue.visible = !!o.happy;
+}
+const DOG = buildDog();
+
+// ---------- dono ----------
+const OWN = buildPerson({ skin: 0xC68B59, shirt: 0xDC2626, pants: 0x1E3A8A, hair: 0x111111 }); scene.add(OWN.root);
+
+// ===== SET 0: clínica (x=0) =====
+const S0 = SET(0); cyl(3.4, 3.5, .25, 0xE7D8C0, 0, .125, 0, S0, 28);
+const pawT = canvasTex(512, 256, g => { g.fillStyle = '#F7EFE1'; g.fillRect(0, 0, 512, 256); g.fillStyle = '#2B1D14'; const paw = (x, y, s, r) => { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.ellipse(0, 0, 14 * s, 12 * s, 0, 0, 7); g.fill(); [[-14, -14], [-5, -20], [5, -20], [14, -14]].forEach(([a, b]) => { g.beginPath(); g.ellipse(a * s, b * s, 5 * s, 6 * s, 0, 0, 7); g.fill(); }); g.restore(); }; [[60, 60, 1.3, -.3], [170, 40, 1.1, .2], [300, 70, 1.3, -.1], [420, 45, 1.2, .3], [110, 190, 1.1, .1], [380, 200, 1.2, -.2]].forEach(a => paw(...a)); });
+pawT.wrapS = THREE.RepeatWrapping; pawT.repeat.set(2, 1);
+add(new THREE.BoxGeometry(7, 3.4, .25), [MAT(0xF7EFE1), MAT(0xF7EFE1), MAT(0xF7EFE1), MAT(0xF7EFE1), new THREE.MeshStandardMaterial({ map: pawT, roughness: .9 }), MAT(0xF7EFE1)], 0, 1.7, -1.6, S0);
+const blT = canvasTex(256, 256, g => { g.fillStyle = '#F5EBDD'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#7B3F2A'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(Math.random() * 256, Math.random() * 256, 30 + Math.random() * 30, 20 + Math.random() * 20, Math.random() * 3, 0, 7); g.fill(); } });
+const blanket = add(new THREE.CylinderGeometry(1.0, 1.05, .14, 20), new THREE.MeshStandardMaterial({ map: blT, roughness: 1 }), 0, .32, 0, S0); blanket.scale.z = .8;
+const rim = add(new THREE.TorusGeometry(.98, .08, 6, 20), MAT(0x7B3F2A, .95), 0, .36, -.1, S0); rim.rotation.x = Math.PI / 2; rim.scale.y = .8;
+const ivP = grp(S0); ivP.position.set(-1.0, .25, -.7); cyl(.02, .02, 1.9, MAT(0xCBD5E1, .3, { metalness: .5 }), 0, .95, 0, ivP); cyl(.25, .3, .04, MAT(0x94A3B8), 0, .02, 0, ivP, 5); const bag = box(.18, .28, .06, MAT(0xE0F2FE, .2, { transparent: true, opacity: .85 }), .1, 1.7, 0, ivP);
+const tube = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.9, 1.55, -.7), V(-.7, .9, -.3), V(-.4, .45, .1), V(-.09, .3, .3)]), 20, .008, 4), MAT(0xF8FAFC, .3, { transparent: true, opacity: .7 }), 0, 0, 0, S0); tube.castShadow = false;
+const win = add(new THREE.PlaneGeometry(1.2, 1.4), BAS(0xFFF7E0), 1.8, 2.0, -1.46, S0);
+const RAYS0 = [ray(S0, 1.2, 1.5, -.6, .7, 3.2, -.6, .18), ray(S0, 1.6, 1.5, -.4, .5, 3.2, -.6, .14), ray(S0, .8, 1.3, -.3, .4, 3.0, -.6, .12)];
+const DUST = Array.from({ length: 30 }, () => { const m = ico(.008, BAS(0xFFF7D6), 0, 0, 0, S0, 0); m.castShadow = false; m.userData = { x: rr(-.2, 2.0), y: rr(.5, 2.6), z: rr(-1, .6), p: rr(0, 6) }; return m; });
+const dream = ES('💭', .7, S0);
+
+// ===== SET 1: lembranças no parque (x=40) =====
+const S1 = SET(1); cyl(7.5, 7.7, .25, 0x84CC16, 0, .125, 0, S1, 32);
+const TREES = []; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + .3, r = rr(5.4, 6.6); const g = grp(S1); g.position.set(Math.cos(a) * r, .25, Math.sin(a) * r); cyl(.1, .14, .9, 0x92400E, 0, .45, 0, g); ico(rr(.6, .85), MAT([0x65A30D, 0x4D7C0F, 0x84CC16][i % 3], .9), 0, 1.3, 0, g, 0); TREES.push(g); }
+for (let i = 0; i < 60; i++) { const a = rr(0, 6.28), r = rr(.5, 5.5); ico(.04, MAT([0xF472B6, 0xFDE047, 0xFFFFFF, 0xA78BFA][i % 4]), Math.cos(a) * r, .28, Math.sin(a) * r, S1, 0).castShadow = false; }
+const ball = ico(.09, MAT(0xEF4444, .5), 0, .35, 0, S1, 1); box(.19, .02, .02, MAT(0xFFFFFF), 0, 0, 0, ball);
+const sunG = glow(6, 0xFFE4A0, .7, S1); sunG.position.set(2.5, 5, -6);
+
+// ===== SET 2: casa ao entardecer (abraço + redes) (x=80) =====
+const S2 = SET(2); cyl(3.6, 3.7, .25, 0x9A6B3F, 0, .125, 0, S2, 28);
+box(7, 3.4, .25, 0xFCD9B6, 0, 1.7, -1.8, S2); box(.25, 3.4, 5, 0xF8C9A0, -3.0, 1.7, .4, S2);
+const sofa = grp(S2); sofa.position.set(-.4, .25, -1.25); box(2.4, .45, .8, 0x0F766E, 0, .3, 0, sofa); box(2.4, .7, .22, 0x115E59, 0, .8, -.32, sofa); [-1.1, 1.1].forEach(x => box(.25, .6, .8, 0x115E59, x, .45, 0, sofa));
+const lampH = grp(S2); lampH.position.set(1.6, .25, -1.3); cyl(.03, .1, 1.4, 0x78350F, 0, .7, 0, lampH); cyl(.15, .25, .3, BAS(0xFFE7B3), 0, 1.5, 0, lampH, 10); const lampHG = glow(1.6, 0xFFC97A, .7, lampH); lampHG.position.y = 1.5;
+const lampHL = new THREE.PointLight(0xFFB86B, 5, 6, 1.4); lampHL.position.set(1.6, 1.8, -1.0); S2.add(lampHL);
+const rug2 = cyl(1.3, 1.3, .02, 0xFDE68A, 0, .26, .2, S2, 20);
+const frame2 = plane(canvasTex(256, 200, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 200); g.font = "120px 'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🐶', 128, 105); g.strokeStyle = '#92400E'; g.lineWidth = 18; g.strokeRect(0, 0, 256, 200); }), .7, .55, 1.0, 2.2, -1.66, S2);
+const ICONS = ['❤️', '👍', '💬', '➕', '❤️', '❤️', '💬', '👍', '❤️', '➕', '❤️', '💬', '❤️', '👍'].map((e, i) => { const s = ES(e, .3); s.userData.p = i / 14; s.userData.x = rr(-1.4, 1.4); s.userData.z = rr(-.6, .9); return s; });
+
+// ===== SET 3: campo dourado (x=120) =====
+const S3 = SET(3); const fieldG = add(new THREE.PlaneGeometry(60, 60), MAT(0xBEF264, .95), 0, .0, 0, S3); fieldG.rotation.x = -Math.PI / 2; fieldG.castShadow = false;
+const GRASS = []; for (let i = 0; i < 400; i++) { const x = rr(-6, 6), z = rr(-14, 6); const m = add(new THREE.ConeGeometry(.04, rr(.15, .35), 3), MAT([0x84CC16, 0xA3E635, 0x65A30D][i % 3], .9), x, .1, z, S3); m.castShadow = false; GRASS.push(m); }
+for (let i = 0; i < 160; i++) { const m = ico(.05, MAT([0xF472B6, 0xFDE047, 0xFFFFFF, 0xFB923C, 0xA78BFA][i % 5], .7), rr(-6, 6), .2, rr(-14, 6), S3, 0); m.castShadow = false; }
+const HILLS = [[-6, -16, 5], [3, -18, 6], [10, -15, 4]].map(([x, z, r]) => { const m = ico(r, MAT(0x65A30D, .95), x, -r * .6, z, S3, 1); m.castShadow = false; return m; });
+const sunF = glow(14, 0xFFE9A8, .95, S3); sunF.position.set(0, 3.2, -22); ico(1.6, BAS(0xFFF7D6), 0, 3.2, -24, S3, 2);
+const RAYS3 = [-1.2, -.6, 0, .6, 1.2].map((r, i) => ray(S3, Math.sin(r) * 4, 3.2 + Math.cos(r) * 3, -21, 1.2, 9, -r, .22));
+const BUTT = Array.from({ length: 5 }, (_, i) => { const s = ES('🦋', .25, S3); s.userData.p = i * 1.3; return s; });
+const heartF = ES('❤️', .4);
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+function fixed(el, s, o = 1) { el.style.opacity = s > 0 ? o : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const IN = (t, a, b) => t >= a && t < b;
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+[[T.dez, 'ding'], [T.end, 'pop']].forEach(([t, k]) => ev(t, k));
+const sp3 = (s, on, t0, pos, sc, t) => { s.visible = on; if (on) { s.scale.setScalar((sc || s.userData.s) * pop(t - t0, .45)); s.position.copy(pos); } };
+const wp = o => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+const L = (a, b, k) => V(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+const X = i => i * 40;
+const sm = (t, a, b) => ease(clamp((t - a) / (b - a)));
+
+window.draw = function (t) {
+  let sky, cp, tg, ownOn = false; DOG.bandage.visible = false;
+  const inDream = IN(t, T.talvez, T.field);
+  if (t < T.tudo || inDream) { // clínica
+    sky = SKY_CLIN; DOG.root.position.set(0, .39, .05); DOG.root.rotation.y = 0; DOG.bandage.visible = true;
+    const lift = inDream ? 0 : sm(t, 2.0, 2.8) * (1 - sm(t, T.doente + .6, T.doente + 1.4));
+    dogPose(DOG, 'lie', t, { lid: inDream ? 1 : lerp(.55, .3, lift), sad: !inDream, lift, happy: inDream && t > T.talvez + .3 });
+    if (inDream) { const k = sm(t, T.talvez, T.field); cp = L([.6, 1.1, 2.1], [.4, 1.0, 1.7], k); tg = V(0, .7, .2); }
+    else { const k = sm(t, 0, T.tudo); cp = L([.2, 1.25, 3.0], [.05, .95, 1.85], k); tg = V(0, .6, .1); }
+    hemi.color.set(0xFFF1D6); hemi.intensity = .95; sun.color.set(0xFFD9A0); sun.intensity = 2.0; sun.position.set(4, 5, 2); }
+  else if (t < T.pet) { // lembranças
+    sky = SKY_MEM; const k = (t - T.tudo); const a = k * 1.25 + .5; const R = 1.7; const jump = IN(t, T.tudo + 2.1, T.tudo + 2.6) ? Math.sin((t - T.tudo - 2.1) / .5 * Math.PI) * .35 : 0;
+    DOG.root.position.set(X(1) + Math.cos(a) * R, .25, Math.sin(a) * R); DOG.root.rotation.y = -a; dogPose(DOG, 'run', t, { run: 1, happy: 1, lid: 0, jump });
+    const ba = a + .5; ball.position.set(Math.cos(ba) * R, .35 + Math.abs(Math.sin(t * 6)) * .35, Math.sin(ba) * R);
+    ownOn = true; OWN.root.position.set(X(1), .25, 0); OWN.root.rotation.y = -a + Math.PI / 2 + .4; poseP(OWN, { ...PP.cheer, lx: -2.6 + Math.sin(t * 5) * .2 }, 0, t); face(OWN, 'happy', t);
+    const dp = DOG.root.position; const ca = a + .55; cp = V(X(1) + Math.cos(ca) * (R + 2.9), 1.15, Math.sin(ca) * (R + 2.9)); tg = dp.clone().add(V(0, .5, 0));
+    hemi.color.set(0xFFF3D6); hemi.intensity = 1.2; sun.color.set(0xFFE2A8); sun.intensity = 2.3; sun.position.copy(tg).add(V(-4, 6, 3)); }
+  else if (t < T.talvez) { // abraço + redes
+    sky = SKY_HOME; DOG.root.position.set(X(2) + .42, .25, .12); DOG.root.rotation.y = -Math.PI / 2 + .35; DOG.bandage.visible = true;
+    dogPose(DOG, 'stand', t, { lid: .25, speed: .0001, happy: t > T.nada });
+    ownOn = true; OWN.root.position.set(X(2) - .45, .25, .28); OWN.root.rotation.y = Math.PI / 2 - .35;
+    poseP(OWN, { lx: -.85, lz: -.75, le: -1.3, rx: -.85, rz: .75, re: -1.3, hl: 0, kl: 1.6, hr: 0, kr: 1.6, hx: .3, hy: 0, hz: -.2, lean: .38, y: -.42 }, 0, t); face(OWN, 'calm', t);
+    if (t < T.nada) { const k = sm(t, T.pet, T.nada); cp = L([.25, 1.4, 3.4], [.1, 1.25, 2.8], k); tg = V(0, .95, .1); }
+    else if (t < T.seguir) { const k = sm(t, T.nada, T.seguir); cp = L([1.9, 1.2, 2.6], [1.6, 1.15, 2.3], k); tg = V(0, .8, .1); }
+    else { const k = sm(t, T.seguir, T.talvez); cp = L([-1.2, 1.6, 3.2], [.4, 1.8, 3.6], k); tg = V(0, 1.0, 0); }
+    cp.x += X(2); tg.x += X(2);
+    hemi.color.set(0xFFD7A8); hemi.intensity = .9; sun.color.set(0xFF9F5A); sun.intensity = 1.9; sun.position.copy(tg).add(V(4, 5, 4)); }
+  else { // campo dourado
+    sky = SKY_FIELD; const k = t - T.field; const z = -5 + k * 1.15; const stop = T.end + .4; const zz = t < stop ? z : -5 + (stop - T.field) * 1.15;
+    DOG.root.position.set(X(3) + Math.sin(k * .8) * .3, 0, zz); DOG.root.rotation.y = Math.cos(k * .8) * .24; dogPose(DOG, t < stop ? 'run' : 'sit', t, { run: 1, happy: 1, lid: 0, speed: 12 });
+    cp = V(X(3) + .4, .75 + Math.min(1, k * .1) * .3, zz + 2.6 + (t > stop ? (t - stop) * .25 : 0)); tg = V(X(3), .55, zz - .3);
+    hemi.color.set(0xFFF1C2); hemi.intensity = 1.25; sun.color.set(0xFFD27A); sun.intensity = 2.4; sun.position.copy(tg).add(V(-2, 4, -6)); }
+  scene.background = sky; OWN.root.visible = ownOn;
+  scene.add(DOG.root); DOG.root.updateMatrixWorld(true); OWN.root.updateMatrixWorld(true);
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true); sun.target.position.copy(tg);
+  // ---------- efeitos ----------
+  RAYS0.forEach((r, i) => r.material.opacity = .12 + .05 * Math.sin(t * .8 + i));
+  DUST.forEach(d => { const u = d.userData; d.position.set(u.x + Math.sin(t * .3 + u.p) * .15, u.y + Math.sin(t * .4 + u.p) * .1, u.z); });
+  sp3(dream, inDream && t > T.talvez + .2, T.talvez + .2, V(.4, 1.15, .3), .45, t);
+  ICONS.forEach(s => { const on = IN(t, T.nada + .3, T.talvez); if (!on) { s.visible = false; return; } const u = s.userData; const k = ((t - T.nada) * .22 + u.p) % 1; s.visible = true; s.position.set(X(2) + u.x + Math.sin(t * 1.5 + u.p * 9) * .08, .6 + k * 2.2, u.z); s.material.opacity = Math.min(1, k * 5) * (1 - k); s.scale.setScalar(.22 + .1 * Math.sin(u.p * 20)); });
+  BUTT.forEach((b, i) => { const k = t - T.field; b.visible = t > T.field; b.position.set(Math.sin(k * .7 + b.userData.p) * 1.4, .8 + Math.sin(k * 2 + i) * .3, DOG.root.position.z - 1.0 + Math.cos(k * .5 + i) * 1.2); b.scale.setScalar(.22 * (.7 + .3 * Math.abs(Math.sin(t * 9 + i)))); });
+  RAYS3.forEach((r, i) => r.material.opacity = .16 + .08 * Math.sin(t + i));
+  sp3(heartF, t > T.end + .2, T.end + .2, wp(DOG.head).add(V(0, .35, 0)), .35, t);
+  // ---------- HTML ----------
+  fixed($('cine'), 1, 1);
+  const memOn = IN(t, T.tudo, T.pet); $('mem').style.opacity = memOn ? Math.min(1, (t - T.tudo) * 3, (T.pet - t) * 3) * (.85 + .1 * Math.sin(t * 23)) : inDream ? .6 : 0; $('mem').style.transform = 'none';
+  fixed($('hook'), t < T.doente - .05 ? pop(t - .02, .3) : 0);
+  const gOn = IN(t, T.dez, T.talvez); const g = $('goal'); g.style.opacity = gOn ? 1 : 0; g.style.transform = `scale(${gOn ? pop(t - T.dez, .35) * (t > T.seguir ? .82 : 1) : .001}) translateY(${t > T.seguir ? -40 : 0}px)`;
+  const t1 = $('t1'), t2 = $('t2'); t1.style.opacity = 0; t2.style.opacity = 0;
+  const tag = (el, txt, cls, on, t0, rot2 = -2, y = 330) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, 540, y, pop(t - t0, .35), rot2); };
+  tag(t1, '🩺 ELE ESTÁ DOENTE', 'dark', IN(t, T.doente, T.tudo), T.doente);
+  tag(t1, '💛 VER ELE CORRER DE NOVO', 'white', IN(t, T.tudo, T.pet), T.tudo, 2);
+  tag(t1, '🐾 UM PET SHOP PROMETEU AJUDAR', 'green small', IN(t, T.pet, T.nada), T.pet);
+  tag(t1, '✅ NÃO CUSTA NADA', 'green', IN(t, T.nada, T.seguir), T.nada, 2);
+  tag(t1, '➕ SEGUE · 👍 CURTE · ❤️ COMENTA', 'white small', IN(t, T.seguir, T.talvez), T.seguir);
+  tag(t1, '⏱️ 1 SEGUNDO DO SEU DIA', 'purple', IN(t, T.talvez, T.end), T.talvez, 2);
+  fixed($('final'), t >= T.end ? pop(t - T.end, .45) : 0);
+  $('wm').style.opacity = 1;
+  let wTxt = null, wSt = 0;
+  for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap');
+  if (wTxt && t < T.end) { cap2.textContent = wTxt.toUpperCase().replace(/[,!?:…"“”]/g, '').replace(/\.$/, ''); cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
