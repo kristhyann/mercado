@@ -1,0 +1,1560 @@
+{
+"duration": 100.6,
+"sentences": [
+{
+"text": "Se o seu cachorro faz xixi na sua cama quando fica sozinho, não é vingança,",
+"words": [
+{
+"w": "Se",
+"start": 0.0,
+"end": 0.14
+},
+{
+"w": "o",
+"start": 0.14,
+"end": 0.24
+},
+{
+"w": "seu",
+"start": 0.24,
+"end": 0.36
+},
+{
+"w": "cachorro",
+"start": 0.36,
+"end": 0.88
+},
+{
+"w": "faz",
+"start": 0.88,
+"end": 1.14
+},
+{
+"w": "xixi",
+"start": 1.14,
+"end": 1.66
+},
+{
+"w": "na",
+"start": 1.66,
+"end": 1.78
+},
+{
+"w": "sua",
+"start": 1.78,
+"end": 1.96
+},
+{
+"w": "cama",
+"start": 1.96,
+"end": 2.32
+},
+{
+"w": "quando",
+"start": 2.32,
+"end": 2.52
+},
+{
+"w": "fica",
+"start": 2.52,
+"end": 2.78
+},
+{
+"w": "sozinho,",
+"start": 2.78,
+"end": 3.32
+},
+{
+"w": "não",
+"start": 3.52,
+"end": 3.7
+},
+{
+"w": "é",
+"start": 3.7,
+"end": 3.94
+},
+{
+"w": "vingança,",
+"start": 3.94,
+"end": 4.52
+}
+]
+},
+{
+"text": "e o motivo real vai quebrar o seu coração.",
+"words": [
+{
+"w": "e",
+"start": 4.78,
+"end": 4.88
+},
+{
+"w": "o",
+"start": 4.88,
+"end": 4.94
+},
+{
+"w": "motivo",
+"start": 4.94,
+"end": 5.16
+},
+{
+"w": "real",
+"start": 5.16,
+"end": 5.56
+},
+{
+"w": "vai",
+"start": 5.56,
+"end": 5.8
+},
+{
+"w": "quebrar",
+"start": 5.8,
+"end": 6.28
+},
+{
+"w": "o",
+"start": 6.28,
+"end": 6.46
+},
+{
+"w": "seu",
+"start": 6.46,
+"end": 6.56
+},
+{
+"w": "coração.",
+"start": 6.56,
+"end": 7.0
+}
+]
+},
+{
+"text": "Então, você chega em casa, vê a cama molhada e dá uma bronca na hora, achando que foi pirraça.",
+"words": [
+{
+"w": "Então,",
+"start": 7.7,
+"end": 8.08
+},
+{
+"w": "você",
+"start": 8.36,
+"end": 8.42
+},
+{
+"w": "chega",
+"start": 8.42,
+"end": 8.7
+},
+{
+"w": "em",
+"start": 8.7,
+"end": 8.84
+},
+{
+"w": "casa,",
+"start": 8.84,
+"end": 9.24
+},
+{
+"w": "vê",
+"start": 9.58,
+"end": 9.74
+},
+{
+"w": "a",
+"start": 9.74,
+"end": 9.9
+},
+{
+"w": "cama",
+"start": 9.9,
+"end": 10.08
+},
+{
+"w": "molhada",
+"start": 10.08,
+"end": 10.6
+},
+{
+"w": "e",
+"start": 10.6,
+"end": 10.92
+},
+{
+"w": "dá",
+"start": 10.92,
+"end": 11.06
+},
+{
+"w": "uma",
+"start": 11.06,
+"end": 11.2
+},
+{
+"w": "bronca",
+"start": 11.2,
+"end": 11.6
+},
+{
+"w": "na",
+"start": 11.6,
+"end": 11.86
+},
+{
+"w": "hora,",
+"start": 11.86,
+"end": 12.24
+},
+{
+"w": "achando",
+"start": 12.4,
+"end": 12.82
+},
+{
+"w": "que",
+"start": 12.82,
+"end": 12.94
+},
+{
+"w": "foi",
+"start": 12.94,
+"end": 13.06
+},
+{
+"w": "pirraça.",
+"start": 13.06,
+"end": 13.62
+}
+]
+},
+{
+"text": "Mas o cachorro não consegue planejar vingança.",
+"words": [
+{
+"w": "Mas",
+"start": 14.04,
+"end": 14.3
+},
+{
+"w": "o",
+"start": 14.3,
+"end": 14.4
+},
+{
+"w": "cachorro",
+"start": 14.4,
+"end": 14.68
+},
+{
+"w": "não",
+"start": 14.68,
+"end": 14.82
+},
+{
+"w": "consegue",
+"start": 14.82,
+"end": 15.34
+},
+{
+"w": "planejar",
+"start": 15.34,
+"end": 15.84
+},
+{
+"w": "vingança.",
+"start": 15.84,
+"end": 16.46
+}
+]
+},
+{
+"text": "Quando bate o pânico de ficar sozinho, ele corre para o lugar onde o seu cheiro é mais forte",
+"words": [
+{
+"w": "Quando",
+"start": 16.94,
+"end": 17.18
+},
+{
+"w": "bate",
+"start": 17.18,
+"end": 17.62
+},
+{
+"w": "o",
+"start": 17.62,
+"end": 17.78
+},
+{
+"w": "pânico",
+"start": 17.78,
+"end": 18.14
+},
+{
+"w": "de",
+"start": 18.14,
+"end": 18.28
+},
+{
+"w": "ficar",
+"start": 18.28,
+"end": 18.48
+},
+{
+"w": "sozinho,",
+"start": 18.48,
+"end": 19.04
+},
+{
+"w": "ele",
+"start": 19.18,
+"end": 19.26
+},
+{
+"w": "corre",
+"start": 19.26,
+"end": 19.62
+},
+{
+"w": "para",
+"start": 19.62,
+"end": 19.82
+},
+{
+"w": "o",
+"start": 19.82,
+"end": 19.88
+},
+{
+"w": "lugar",
+"start": 19.88,
+"end": 20.12
+},
+{
+"w": "onde",
+"start": 20.12,
+"end": 20.36
+},
+{
+"w": "o",
+"start": 20.36,
+"end": 20.52
+},
+{
+"w": "seu",
+"start": 20.52,
+"end": 20.72
+},
+{
+"w": "cheiro",
+"start": 20.72,
+"end": 21.16
+},
+{
+"w": "é",
+"start": 21.16,
+"end": 21.24
+},
+{
+"w": "mais",
+"start": 21.24,
+"end": 21.44
+},
+{
+"w": "forte",
+"start": 21.44,
+"end": 21.92
+}
+]
+},
+{
+"text": "para tentar se acalmar no próprio pico de ansiedade, mas ele perdeu o controle, ali mesmo.",
+"words": [
+{
+"w": "para",
+"start": 21.92,
+"end": 22.14
+},
+{
+"w": "tentar",
+"start": 22.14,
+"end": 22.42
+},
+{
+"w": "se",
+"start": 22.42,
+"end": 22.62
+},
+{
+"w": "acalmar",
+"start": 22.62,
+"end": 23.02
+},
+{
+"w": "no",
+"start": 23.02,
+"end": 23.84
+},
+{
+"w": "próprio",
+"start": 23.84,
+"end": 24.18
+},
+{
+"w": "pico",
+"start": 24.18,
+"end": 24.62
+},
+{
+"w": "de",
+"start": 24.62,
+"end": 24.76
+},
+{
+"w": "ansiedade,",
+"start": 24.76,
+"end": 25.38
+},
+{
+"w": "mas",
+"start": 25.46,
+"end": 25.64
+},
+{
+"w": "ele",
+"start": 25.64,
+"end": 25.8
+},
+{
+"w": "perdeu",
+"start": 25.8,
+"end": 26.2
+},
+{
+"w": "o",
+"start": 26.2,
+"end": 26.28
+},
+{
+"w": "controle,",
+"start": 26.28,
+"end": 26.7
+},
+{
+"w": "ali",
+"start": 26.76,
+"end": 26.96
+},
+{
+"w": "mesmo.",
+"start": 26.96,
+"end": 27.28
+}
+]
+},
+{
+"text": "Então, você coloca ele de castigo em outro cômodo, para ver se aprende a lição.",
+"words": [
+{
+"w": "Então,",
+"start": 27.28,
+"end": 28.16
+},
+{
+"w": "você",
+"start": 28.44,
+"end": 28.64
+},
+{
+"w": "coloca",
+"start": 28.64,
+"end": 29.06
+},
+{
+"w": "ele",
+"start": 29.06,
+"end": 29.44
+},
+{
+"w": "de",
+"start": 29.44,
+"end": 29.58
+},
+{
+"w": "castigo",
+"start": 29.58,
+"end": 30.14
+},
+{
+"w": "em",
+"start": 30.14,
+"end": 30.28
+},
+{
+"w": "outro",
+"start": 30.28,
+"end": 30.52
+},
+{
+"w": "cômodo,",
+"start": 30.52,
+"end": 31.02
+},
+{
+"w": "para",
+"start": 31.06,
+"end": 31.28
+},
+{
+"w": "ver",
+"start": 31.28,
+"end": 31.48
+},
+{
+"w": "se",
+"start": 31.48,
+"end": 31.6
+},
+{
+"w": "aprende",
+"start": 31.6,
+"end": 32.0
+},
+{
+"w": "a",
+"start": 32.0,
+"end": 32.06
+},
+{
+"w": "lição.",
+"start": 32.06,
+"end": 32.3
+}
+]
+},
+{
+"text": "Mas brigar na hora em que você chega só aumenta o estresse, ligado à solidão,",
+"words": [
+{
+"w": "Mas",
+"start": 32.88,
+"end": 33.18
+},
+{
+"w": "brigar",
+"start": 33.18,
+"end": 33.58
+},
+{
+"w": "na",
+"start": 33.58,
+"end": 33.74
+},
+{
+"w": "hora",
+"start": 33.74,
+"end": 33.96
+},
+{
+"w": "em",
+"start": 33.96,
+"end": 34.08
+},
+{
+"w": "que",
+"start": 34.08,
+"end": 34.12
+},
+{
+"w": "você",
+"start": 34.12,
+"end": 34.32
+},
+{
+"w": "chega",
+"start": 34.32,
+"end": 34.8
+},
+{
+"w": "só",
+"start": 34.8,
+"end": 35.1
+},
+{
+"w": "aumenta",
+"start": 35.1,
+"end": 35.74
+},
+{
+"w": "o",
+"start": 35.74,
+"end": 35.82
+},
+{
+"w": "estresse,",
+"start": 35.82,
+"end": 36.22
+},
+{
+"w": "ligado",
+"start": 36.4,
+"end": 36.66
+},
+{
+"w": "à",
+"start": 36.66,
+"end": 36.76
+},
+{
+"w": "solidão,",
+"start": 36.76,
+"end": 37.22
+}
+]
+},
+{
+"text": "o que dispara exatamente o mesmo surto na próxima vez que você sair.",
+"words": [
+{
+"w": "o",
+"start": 37.6,
+"end": 37.74
+},
+{
+"w": "que",
+"start": 37.74,
+"end": 37.82
+},
+{
+"w": "dispara",
+"start": 37.82,
+"end": 38.3
+},
+{
+"w": "exatamente",
+"start": 38.3,
+"end": 38.84
+},
+{
+"w": "o",
+"start": 38.84,
+"end": 39.34
+},
+{
+"w": "mesmo",
+"start": 39.34,
+"end": 39.58
+},
+{
+"w": "surto",
+"start": 39.58,
+"end": 40.1
+},
+{
+"w": "na",
+"start": 40.1,
+"end": 40.28
+},
+{
+"w": "próxima",
+"start": 40.28,
+"end": 40.54
+},
+{
+"w": "vez",
+"start": 40.54,
+"end": 40.88
+},
+{
+"w": "que",
+"start": 40.88,
+"end": 41.0
+},
+{
+"w": "você",
+"start": 41.0,
+"end": 41.16
+},
+{
+"w": "sair.",
+"start": 41.16,
+"end": 41.48
+}
+]
+},
+{
+"text": "Então, você tranca a porta do quarto para proteger o colchão.",
+"words": [
+{
+"w": "Então,",
+"start": 42.0,
+"end": 42.4
+},
+{
+"w": "você",
+"start": 42.66,
+"end": 42.86
+},
+{
+"w": "tranca",
+"start": 42.86,
+"end": 43.34
+},
+{
+"w": "a",
+"start": 43.34,
+"end": 43.48
+},
+{
+"w": "porta",
+"start": 43.48,
+"end": 43.68
+},
+{
+"w": "do",
+"start": 43.68,
+"end": 43.9
+},
+{
+"w": "quarto",
+"start": 43.9,
+"end": 44.22
+},
+{
+"w": "para",
+"start": 44.22,
+"end": 44.44
+},
+{
+"w": "proteger",
+"start": 44.44,
+"end": 44.94
+},
+{
+"w": "o",
+"start": 44.94,
+"end": 45.08
+},
+{
+"w": "colchão.",
+"start": 45.08,
+"end": 45.44
+}
+]
+},
+{
+"text": "Mas o medo continua lá, sem a cama, ele só troca o alvo para o seu sofá,",
+"words": [
+{
+"w": "Mas",
+"start": 45.96,
+"end": 46.2
+},
+{
+"w": "o",
+"start": 46.2,
+"end": 46.34
+},
+{
+"w": "medo",
+"start": 46.34,
+"end": 46.52
+},
+{
+"w": "continua",
+"start": 46.52,
+"end": 47.1
+},
+{
+"w": "lá,",
+"start": 47.1,
+"end": 47.4
+},
+{
+"w": "sem",
+"start": 47.6,
+"end": 48.0
+},
+{
+"w": "a",
+"start": 48.0,
+"end": 48.12
+},
+{
+"w": "cama,",
+"start": 48.12,
+"end": 48.48
+},
+{
+"w": "ele",
+"start": 48.64,
+"end": 48.78
+},
+{
+"w": "só",
+"start": 48.78,
+"end": 48.94
+},
+{
+"w": "troca",
+"start": 48.94,
+"end": 49.32
+},
+{
+"w": "o",
+"start": 49.32,
+"end": 49.44
+},
+{
+"w": "alvo",
+"start": 49.44,
+"end": 49.7
+},
+{
+"w": "para",
+"start": 49.7,
+"end": 49.88
+},
+{
+"w": "o",
+"start": 49.88,
+"end": 50.02
+},
+{
+"w": "seu",
+"start": 50.02,
+"end": 50.12
+},
+{
+"w": "sofá,",
+"start": 50.12,
+"end": 50.54
+}
+]
+},
+{
+"text": "para o tapete ou para o seu tênis, qualquer coisa que tenha o seu cheiro.",
+"words": [
+{
+"w": "para",
+"start": 50.96,
+"end": 51.0
+},
+{
+"w": "o",
+"start": 51.0,
+"end": 51.06
+},
+{
+"w": "tapete",
+"start": 51.06,
+"end": 51.52
+},
+{
+"w": "ou",
+"start": 51.52,
+"end": 51.86
+},
+{
+"w": "para",
+"start": 51.86,
+"end": 52.0
+},
+{
+"w": "o",
+"start": 52.0,
+"end": 52.1
+},
+{
+"w": "seu",
+"start": 52.1,
+"end": 52.2
+},
+{
+"w": "tênis,",
+"start": 52.2,
+"end": 52.68
+},
+{
+"w": "qualquer",
+"start": 53.06,
+"end": 53.34
+},
+{
+"w": "coisa",
+"start": 53.34,
+"end": 53.96
+},
+{
+"w": "que",
+"start": 53.96,
+"end": 54.18
+},
+{
+"w": "tenha",
+"start": 54.18,
+"end": 54.34
+},
+{
+"w": "o",
+"start": 54.34,
+"end": 54.46
+},
+{
+"w": "seu",
+"start": 54.46,
+"end": 54.56
+},
+{
+"w": "cheiro.",
+"start": 54.56,
+"end": 54.94
+}
+]
+},
+{
+"text": "Então, antes de sair, você faz uma despedida longa, cheia de abraço e tom de pena,",
+"words": [
+{
+"w": "Então,",
+"start": 55.46,
+"end": 55.76
+},
+{
+"w": "antes",
+"start": 56.0,
+"end": 56.42
+},
+{
+"w": "de",
+"start": 56.42,
+"end": 56.58
+},
+{
+"w": "sair,",
+"start": 56.58,
+"end": 56.88
+},
+{
+"w": "você",
+"start": 57.1,
+"end": 57.2
+},
+{
+"w": "faz",
+"start": 57.2,
+"end": 57.42
+},
+{
+"w": "uma",
+"start": 57.42,
+"end": 57.58
+},
+{
+"w": "despedida",
+"start": 57.58,
+"end": 58.02
+},
+{
+"w": "longa,",
+"start": 58.02,
+"end": 58.68
+},
+{
+"w": "cheia",
+"start": 58.82,
+"end": 59.1
+},
+{
+"w": "de",
+"start": 59.1,
+"end": 59.2
+},
+{
+"w": "abraço",
+"start": 59.2,
+"end": 59.78
+},
+{
+"w": "e",
+"start": 59.78,
+"end": 59.92
+},
+{
+"w": "tom",
+"start": 59.92,
+"end": 60.1
+},
+{
+"w": "de",
+"start": 60.1,
+"end": 60.22
+},
+{
+"w": "pena,",
+"start": 60.22,
+"end": 60.56
+}
+]
+},
+{
+"text": "tentando convencê -lo de que já volta.",
+"words": [
+{
+"w": "tentando",
+"start": 60.86,
+"end": 61.24
+},
+{
+"w": "convencê",
+"start": 61.24,
+"end": 61.9
+},
+{
+"w": "-lo",
+"start": 61.9,
+"end": 62.04
+},
+{
+"w": "de",
+"start": 62.04,
+"end": 62.26
+},
+{
+"w": "que",
+"start": 62.26,
+"end": 62.4
+},
+{
+"w": "já",
+"start": 62.4,
+"end": 62.68
+},
+{
+"w": "volta.",
+"start": 62.68,
+"end": 62.98
+}
+]
+},
+{
+"text": "Mas ele não entende as palavras.",
+"words": [
+{
+"w": "Mas",
+"start": 63.56,
+"end": 63.78
+},
+{
+"w": "ele",
+"start": 63.78,
+"end": 63.92
+},
+{
+"w": "não",
+"start": 63.92,
+"end": 64.04
+},
+{
+"w": "entende",
+"start": 64.04,
+"end": 64.42
+},
+{
+"w": "as",
+"start": 64.42,
+"end": 64.58
+},
+{
+"w": "palavras.",
+"start": 64.58,
+"end": 64.98
+}
+]
+},
+{
+"text": "Só lê sua atenção e o ritual dramático como um alarme de que algo ruim vai acontecer,",
+"words": [
+{
+"w": "Só",
+"start": 65.44,
+"end": 65.7
+},
+{
+"w": "lê",
+"start": 65.7,
+"end": 65.86
+},
+{
+"w": "sua",
+"start": 65.86,
+"end": 66.06
+},
+{
+"w": "atenção",
+"start": 66.06,
+"end": 66.54
+},
+{
+"w": "e",
+"start": 66.54,
+"end": 66.84
+},
+{
+"w": "o",
+"start": 66.84,
+"end": 66.9
+},
+{
+"w": "ritual",
+"start": 66.9,
+"end": 67.2
+},
+{
+"w": "dramático",
+"start": 67.2,
+"end": 67.88
+},
+{
+"w": "como",
+"start": 67.88,
+"end": 68.16
+},
+{
+"w": "um",
+"start": 68.16,
+"end": 68.32
+},
+{
+"w": "alarme",
+"start": 68.32,
+"end": 68.8
+},
+{
+"w": "de",
+"start": 68.8,
+"end": 68.96
+},
+{
+"w": "que",
+"start": 68.96,
+"end": 69.1
+},
+{
+"w": "algo",
+"start": 69.1,
+"end": 69.36
+},
+{
+"w": "ruim",
+"start": 69.36,
+"end": 69.7
+},
+{
+"w": "vai",
+"start": 69.7,
+"end": 69.92
+},
+{
+"w": "acontecer,",
+"start": 69.92,
+"end": 70.46
+}
+]
+},
+{
+"text": "disparando o pânico antes mesmo de você fechar a porta.",
+"words": [
+{
+"w": "disparando",
+"start": 70.94,
+"end": 71.54
+},
+{
+"w": "o",
+"start": 71.54,
+"end": 71.74
+},
+{
+"w": "pânico",
+"start": 71.74,
+"end": 72.06
+},
+{
+"w": "antes",
+"start": 72.06,
+"end": 72.54
+},
+{
+"w": "mesmo",
+"start": 72.54,
+"end": 72.94
+},
+{
+"w": "de",
+"start": 72.94,
+"end": 73.08
+},
+{
+"w": "você",
+"start": 73.08,
+"end": 73.26
+},
+{
+"w": "fechar",
+"start": 73.26,
+"end": 73.6
+},
+{
+"w": "a",
+"start": 73.6,
+"end": 73.72
+},
+{
+"w": "porta.",
+"start": 73.72,
+"end": 73.98
+}
+]
+},
+{
+"text": "Então, você sai sem drama, deixa uma camiseta usada sua na caminha dele,",
+"words": [
+{
+"w": "Então,",
+"start": 74.46,
+"end": 74.92
+},
+{
+"w": "você",
+"start": 75.2,
+"end": 75.48
+},
+{
+"w": "sai",
+"start": 75.48,
+"end": 75.7
+},
+{
+"w": "sem",
+"start": 75.7,
+"end": 75.96
+},
+{
+"w": "drama,",
+"start": 75.96,
+"end": 76.28
+},
+{
+"w": "deixa",
+"start": 76.64,
+"end": 76.8
+},
+{
+"w": "uma",
+"start": 76.8,
+"end": 76.94
+},
+{
+"w": "camiseta",
+"start": 76.94,
+"end": 77.42
+},
+{
+"w": "usada",
+"start": 77.42,
+"end": 77.86
+},
+{
+"w": "sua",
+"start": 77.86,
+"end": 78.22
+},
+{
+"w": "na",
+"start": 78.22,
+"end": 78.36
+},
+{
+"w": "caminha",
+"start": 78.36,
+"end": 78.72
+},
+{
+"w": "dele,",
+"start": 78.72,
+"end": 79.02
+}
+]
+},
+{
+"text": "para levar o seu cheiro até um lugar seguro e treina saidinhas curtinhas",
+"words": [
+{
+"w": "para",
+"start": 79.38,
+"end": 79.44
+},
+{
+"w": "levar",
+"start": 79.44,
+"end": 79.72
+},
+{
+"w": "o",
+"start": 79.72,
+"end": 79.94
+},
+{
+"w": "seu",
+"start": 79.94,
+"end": 80.02
+},
+{
+"w": "cheiro",
+"start": 80.02,
+"end": 80.42
+},
+{
+"w": "até",
+"start": 80.42,
+"end": 80.62
+},
+{
+"w": "um",
+"start": 80.62,
+"end": 80.74
+},
+{
+"w": "lugar",
+"start": 80.74,
+"end": 81.04
+},
+{
+"w": "seguro",
+"start": 81.04,
+"end": 81.46
+},
+{
+"w": "e",
+"start": 81.46,
+"end": 82.08
+},
+{
+"w": "treina",
+"start": 82.08,
+"end": 82.44
+},
+{
+"w": "saidinhas",
+"start": 82.44,
+"end": 83.04
+},
+{
+"w": "curtinhas",
+"start": 83.04,
+"end": 83.68
+}
+]
+},
+{
+"text": "para mostrar que você sempre volta.",
+"words": [
+{
+"w": "para",
+"start": 83.68,
+"end": 84.0
+},
+{
+"w": "mostrar",
+"start": 84.0,
+"end": 84.38
+},
+{
+"w": "que",
+"start": 84.38,
+"end": 84.56
+},
+{
+"w": "você",
+"start": 84.56,
+"end": 84.76
+},
+{
+"w": "sempre",
+"start": 84.76,
+"end": 85.2
+},
+{
+"w": "volta.",
+"start": 85.2,
+"end": 85.56
+}
+]
+},
+{
+"text": "Quando o pânico baixa, o xixi no lugar errado simplesmente desaparece.",
+"words": [
+{
+"w": "Quando",
+"start": 86.22,
+"end": 86.4
+},
+{
+"w": "o",
+"start": 86.4,
+"end": 86.58
+},
+{
+"w": "pânico",
+"start": 86.58,
+"end": 86.84
+},
+{
+"w": "baixa,",
+"start": 86.84,
+"end": 87.28
+},
+{
+"w": "o",
+"start": 87.56,
+"end": 87.6
+},
+{
+"w": "xixi",
+"start": 87.6,
+"end": 88.02
+},
+{
+"w": "no",
+"start": 88.02,
+"end": 88.1
+},
+{
+"w": "lugar",
+"start": 88.1,
+"end": 88.34
+},
+{
+"w": "errado",
+"start": 88.34,
+"end": 88.72
+},
+{
+"w": "simplesmente",
+"start": 88.72,
+"end": 89.4
+},
+{
+"w": "desaparece.",
+"start": 89.4,
+"end": 90.52
+}
+]
+},
+{
+"text": "Parabéns! Você acabou de descobrir que a pirraça do seu cachorro era, na verdade,",
+"words": [
+{
+"w": "Parabéns!",
+"start": 91.18,
+"end": 91.8
+},
+{
+"w": "Você",
+"start": 92.1,
+"end": 92.24
+},
+{
+"w": "acabou",
+"start": 92.24,
+"end": 92.68
+},
+{
+"w": "de",
+"start": 92.68,
+"end": 92.88
+},
+{
+"w": "descobrir",
+"start": 92.88,
+"end": 93.2
+},
+{
+"w": "que",
+"start": 93.2,
+"end": 93.46
+},
+{
+"w": "a",
+"start": 93.46,
+"end": 93.54
+},
+{
+"w": "pirraça",
+"start": 93.54,
+"end": 94.14
+},
+{
+"w": "do",
+"start": 94.14,
+"end": 94.26
+},
+{
+"w": "seu",
+"start": 94.26,
+"end": 94.4
+},
+{
+"w": "cachorro",
+"start": 94.4,
+"end": 94.98
+},
+{
+"w": "era,",
+"start": 94.98,
+"end": 95.32
+},
+{
+"w": "na",
+"start": 95.4,
+"end": 95.46
+},
+{
+"w": "verdade,",
+"start": 95.46,
+"end": 95.86
+}
+]
+},
+{
+"text": "uma declaração de carinho.",
+"words": [
+{
+"w": "uma",
+"start": 96.38,
+"end": 96.46
+},
+{
+"w": "declaração",
+"start": 96.46,
+"end": 97.04
+},
+{
+"w": "de",
+"start": 97.04,
+"end": 97.16
+},
+{
+"w": "carinho.",
+"start": 97.16,
+"end": 97.6
+}
+]
+}
+]
+}
