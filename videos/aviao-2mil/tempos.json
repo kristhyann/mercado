@@ -1,0 +1,320 @@
+{
+"duration": 23.6,
+"sentences": [
+{
+"text": "Atenção passageiros, esse avião só decola com 2 mil seguidores.",
+"words": [
+{
+"w": "Atenção",
+"start": 0.0,
+"end": 0.7
+},
+{
+"w": "passageiros,",
+"start": 0.7,
+"end": 1.34
+},
+{
+"w": "esse",
+"start": 1.74,
+"end": 1.94
+},
+{
+"w": "avião",
+"start": 1.94,
+"end": 2.26
+},
+{
+"w": "só",
+"start": 2.26,
+"end": 2.66
+},
+{
+"w": "decola",
+"start": 2.66,
+"end": 3.12
+},
+{
+"w": "com",
+"start": 3.12,
+"end": 3.34
+},
+{
+"w": "2",
+"start": 3.34,
+"end": 3.66
+},
+{
+"w": "mil",
+"start": 3.66,
+"end": 3.98
+},
+{
+"w": "seguidores.",
+"start": 3.98,
+"end": 4.52
+}
+]
+},
+{
+"text": "Eu construí um avião com 2 mil lugares, mas ele só decola quando todos estiverem ocupados.",
+"words": [
+{
+"w": "Eu",
+"start": 4.86,
+"end": 5.1
+},
+{
+"w": "construí",
+"start": 5.1,
+"end": 5.58
+},
+{
+"w": "um",
+"start": 5.58,
+"end": 5.66
+},
+{
+"w": "avião",
+"start": 5.66,
+"end": 6.0
+},
+{
+"w": "com",
+"start": 6.0,
+"end": 6.2
+},
+{
+"w": "2",
+"start": 6.2,
+"end": 6.52
+},
+{
+"w": "mil",
+"start": 6.52,
+"end": 6.8
+},
+{
+"w": "lugares,",
+"start": 6.8,
+"end": 7.22
+},
+{
+"w": "mas",
+"start": 7.68,
+"end": 7.86
+},
+{
+"w": "ele",
+"start": 7.86,
+"end": 8.02
+},
+{
+"w": "só",
+"start": 8.02,
+"end": 8.32
+},
+{
+"w": "decola",
+"start": 8.32,
+"end": 8.8
+},
+{
+"w": "quando",
+"start": 8.8,
+"end": 9.04
+},
+{
+"w": "todos",
+"start": 9.04,
+"end": 9.52
+},
+{
+"w": "estiverem",
+"start": 9.52,
+"end": 10.06
+},
+{
+"w": "ocupados.",
+"start": 10.06,
+"end": 10.62
+}
+]
+},
+{
+"text": "Cada seguidor ganha uma poltrona.",
+"words": [
+{
+"w": "Cada",
+"start": 11.0,
+"end": 11.2
+},
+{
+"w": "seguidor",
+"start": 11.2,
+"end": 11.68
+},
+{
+"w": "ganha",
+"start": 11.68,
+"end": 12.0
+},
+{
+"w": "uma",
+"start": 12.0,
+"end": 12.1
+},
+{
+"w": "poltrona.",
+"start": 12.1,
+"end": 12.72
+}
+]
+},
+{
+"text": "Quer seu nome em uma delas?",
+"words": [
+{
+"w": "Quer",
+"start": 13.06,
+"end": 13.16
+},
+{
+"w": "seu",
+"start": 13.16,
+"end": 13.32
+},
+{
+"w": "nome",
+"start": 13.32,
+"end": 13.5
+},
+{
+"w": "em",
+"start": 13.5,
+"end": 13.62
+},
+{
+"w": "uma",
+"start": 13.62,
+"end": 13.74
+},
+{
+"w": "delas?",
+"start": 13.74,
+"end": 14.08
+}
+]
+},
+{
+"text": "Comenta!",
+"words": [
+{
+"w": "Comenta!",
+"start": 14.42,
+"end": 14.82
+}
+]
+},
+{
+"text": "Quero o meu lugar.",
+"words": [
+{
+"w": "Quero",
+"start": 15.24,
+"end": 15.42
+},
+{
+"w": "o",
+"start": 15.42,
+"end": 15.52
+},
+{
+"w": "meu",
+"start": 15.52,
+"end": 15.56
+},
+{
+"w": "lugar.",
+"start": 15.56,
+"end": 15.86
+}
+]
+},
+{
+"text": "Quando lotar, a gente decola.",
+"words": [
+{
+"w": "Quando",
+"start": 16.42,
+"end": 16.56
+},
+{
+"w": "lotar,",
+"start": 16.56,
+"end": 17.14
+},
+{
+"w": "a",
+"start": 17.58,
+"end": 17.64
+},
+{
+"w": "gente",
+"start": 17.64,
+"end": 17.82
+},
+{
+"w": "decola.",
+"start": 17.82,
+"end": 18.32
+}
+]
+},
+{
+"text": "Embarque aberto!",
+"words": [
+{
+"w": "Embarque",
+"start": 18.84,
+"end": 19.28
+},
+{
+"w": "aberto!",
+"start": 19.28,
+"end": 19.64
+}
+]
+},
+{
+"text": "Será que a gente decola?",
+"words": [
+{
+"w": "Será",
+"start": 20.1,
+"end": 20.32
+},
+{
+"w": "que",
+"start": 20.32,
+"end": 20.5
+},
+{
+"w": "a",
+"start": 20.5,
+"end": 20.54
+},
+{
+"w": "gente",
+"start": 20.54,
+"end": 20.68
+},
+{
+"w": "decola?",
+"start": 20.68,
+"end": 21.12
+}
+]
+}
+]
+}
