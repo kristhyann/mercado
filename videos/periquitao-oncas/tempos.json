@@ -1,0 +1,1360 @@
+{
+"duration": 91.4,
+"sentences": [
+{
+"text": "10 mil onças famintas contra um periquitão. Isso mesmo, um passarinho.",
+"words": [
+{
+"w": "10",
+"start": 0.0,
+"end": 0.4
+},
+{
+"w": "mil",
+"start": 0.4,
+"end": 0.66
+},
+{
+"w": "onças",
+"start": 0.66,
+"end": 1.06
+},
+{
+"w": "famintas",
+"start": 1.06,
+"end": 1.78
+},
+{
+"w": "contra",
+"start": 1.78,
+"end": 2.04
+},
+{
+"w": "um",
+"start": 2.04,
+"end": 2.24
+},
+{
+"w": "periquitão.",
+"start": 2.24,
+"end": 2.82
+},
+{
+"w": "Isso",
+"start": 3.28,
+"end": 3.6
+},
+{
+"w": "mesmo,",
+"start": 3.6,
+"end": 3.86
+},
+{
+"w": "um",
+"start": 4.38,
+"end": 4.56
+},
+{
+"w": "passarinho.",
+"start": 4.56,
+"end": 5.1
+}
+]
+},
+{
+"text": "Quantos periquitões seriam necessários pra sobreviver a isso?",
+"words": [
+{
+"w": "Quantos",
+"start": 5.46,
+"end": 5.76
+},
+{
+"w": "periquitões",
+"start": 5.76,
+"end": 6.32
+},
+{
+"w": "seriam",
+"start": 6.32,
+"end": 6.62
+},
+{
+"w": "necessários",
+"start": 6.62,
+"end": 7.26
+},
+{
+"w": "pra",
+"start": 7.26,
+"end": 7.46
+},
+{
+"w": "sobreviver",
+"start": 7.46,
+"end": 7.92
+},
+{
+"w": "a",
+"start": 7.92,
+"end": 8.12
+},
+{
+"w": "isso?",
+"start": 8.12,
+"end": 8.36
+}
+]
+},
+{
+"text": "Cada onça pesa uns 100 quilos. O periquitão? 160 gramas, menos que um pão com mortadela.",
+"words": [
+{
+"w": "Cada",
+"start": 8.66,
+"end": 8.86
+},
+{
+"w": "onça",
+"start": 8.86,
+"end": 9.22
+},
+{
+"w": "pesa",
+"start": 9.22,
+"end": 9.48
+},
+{
+"w": "uns",
+"start": 9.48,
+"end": 9.62
+},
+{
+"w": "100",
+"start": 9.62,
+"end": 9.86
+},
+{
+"w": "quilos.",
+"start": 9.86,
+"end": 10.28
+},
+{
+"w": "O",
+"start": 10.56,
+"end": 10.66
+},
+{
+"w": "periquitão?",
+"start": 10.66,
+"end": 11.12
+},
+{
+"w": "160",
+"start": 11.44,
+"end": 11.9
+},
+{
+"w": "gramas,",
+"start": 11.9,
+"end": 12.62
+},
+{
+"w": "menos",
+"start": 12.8,
+"end": 13.1
+},
+{
+"w": "que",
+"start": 13.1,
+"end": 13.26
+},
+{
+"w": "um",
+"start": 13.26,
+"end": 13.36
+},
+{
+"w": "pão",
+"start": 13.36,
+"end": 13.6
+},
+{
+"w": "com",
+"start": 13.6,
+"end": 13.72
+},
+{
+"w": "mortadela.",
+"start": 13.72,
+"end": 14.24
+}
+]
+},
+{
+"text": "A onça tem uma das mordidas mais poderosas entre os felinos.",
+"words": [
+{
+"w": "A",
+"start": 14.58,
+"end": 14.72
+},
+{
+"w": "onça",
+"start": 14.72,
+"end": 15.0
+},
+{
+"w": "tem",
+"start": 15.0,
+"end": 15.16
+},
+{
+"w": "uma",
+"start": 15.16,
+"end": 15.3
+},
+{
+"w": "das",
+"start": 15.3,
+"end": 15.44
+},
+{
+"w": "mordidas",
+"start": 15.44,
+"end": 15.84
+},
+{
+"w": "mais",
+"start": 15.84,
+"end": 16.2
+},
+{
+"w": "poderosas",
+"start": 16.2,
+"end": 16.8
+},
+{
+"w": "entre",
+"start": 16.8,
+"end": 17.04
+},
+{
+"w": "os",
+"start": 17.04,
+"end": 17.18
+},
+{
+"w": "felinos.",
+"start": 17.18,
+"end": 17.52
+}
+]
+},
+{
+"text": "Fura casco de tartaruga como quem abre pacote de bolacha.",
+"words": [
+{
+"w": "Fura",
+"start": 17.82,
+"end": 18.14
+},
+{
+"w": "casco",
+"start": 18.14,
+"end": 18.5
+},
+{
+"w": "de",
+"start": 18.5,
+"end": 18.62
+},
+{
+"w": "tartaruga",
+"start": 18.62,
+"end": 19.12
+},
+{
+"w": "como",
+"start": 19.12,
+"end": 19.34
+},
+{
+"w": "quem",
+"start": 19.34,
+"end": 19.5
+},
+{
+"w": "abre",
+"start": 19.5,
+"end": 19.68
+},
+{
+"w": "pacote",
+"start": 19.68,
+"end": 20.1
+},
+{
+"w": "de",
+"start": 20.1,
+"end": 20.24
+},
+{
+"w": "bolacha.",
+"start": 20.24,
+"end": 20.66
+}
+]
+},
+{
+"text": "Ele quebra semente. E grita. Mas tem um detalhe. O periquitão não foge.",
+"words": [
+{
+"w": "Ele",
+"start": 21.06,
+"end": 21.2
+},
+{
+"w": "quebra",
+"start": 21.2,
+"end": 21.5
+},
+{
+"w": "semente.",
+"start": 21.5,
+"end": 22.0
+},
+{
+"w": "E",
+"start": 22.34,
+"end": 22.56
+},
+{
+"w": "grita.",
+"start": 22.56,
+"end": 22.88
+},
+{
+"w": "Mas",
+"start": 23.24,
+"end": 23.4
+},
+{
+"w": "tem",
+"start": 23.4,
+"end": 23.54
+},
+{
+"w": "um",
+"start": 23.54,
+"end": 23.62
+},
+{
+"w": "detalhe.",
+"start": 23.62,
+"end": 24.04
+},
+{
+"w": "O",
+"start": 24.28,
+"end": 24.36
+},
+{
+"w": "periquitão",
+"start": 24.36,
+"end": 24.88
+},
+{
+"w": "não",
+"start": 24.88,
+"end": 25.2
+},
+{
+"w": "foge.",
+"start": 25.2,
+"end": 25.74
+}
+]
+},
+{
+"text": "E sabe por quê? Porque atrás dele tem um buraco no tronco.",
+"words": [
+{
+"w": "E",
+"start": 26.04,
+"end": 26.16
+},
+{
+"w": "sabe",
+"start": 26.16,
+"end": 26.28
+},
+{
+"w": "por",
+"start": 26.28,
+"end": 26.52
+},
+{
+"w": "quê?",
+"start": 26.52,
+"end": 26.66
+},
+{
+"w": "Porque",
+"start": 27.0,
+"end": 27.2
+},
+{
+"w": "atrás",
+"start": 27.2,
+"end": 27.48
+},
+{
+"w": "dele",
+"start": 27.48,
+"end": 27.78
+},
+{
+"w": "tem",
+"start": 27.78,
+"end": 28.0
+},
+{
+"w": "um",
+"start": 28.0,
+"end": 28.12
+},
+{
+"w": "buraco",
+"start": 28.12,
+"end": 28.46
+},
+{
+"w": "no",
+"start": 28.46,
+"end": 28.66
+},
+{
+"w": "tronco.",
+"start": 28.66,
+"end": 29.08
+}
+]
+},
+{
+"text": "E lá dentro estão a periquita e os filhotes.",
+"words": [
+{
+"w": "E",
+"start": 29.08,
+"end": 29.48
+},
+{
+"w": "lá",
+"start": 29.48,
+"end": 29.56
+},
+{
+"w": "dentro",
+"start": 29.56,
+"end": 29.88
+},
+{
+"w": "estão",
+"start": 29.88,
+"end": 30.12
+},
+{
+"w": "a",
+"start": 30.12,
+"end": 30.26
+},
+{
+"w": "periquita",
+"start": 30.26,
+"end": 30.82
+},
+{
+"w": "e",
+"start": 30.82,
+"end": 31.02
+},
+{
+"w": "os",
+"start": 31.02,
+"end": 31.14
+},
+{
+"w": "filhotes.",
+"start": 31.14,
+"end": 31.7
+}
+]
+},
+{
+"text": "Ele não está defendendo uma árvore. Está defendendo a família.",
+"words": [
+{
+"w": "Ele",
+"start": 31.98,
+"end": 32.14
+},
+{
+"w": "não",
+"start": 32.14,
+"end": 32.26
+},
+{
+"w": "está",
+"start": 32.26,
+"end": 32.5
+},
+{
+"w": "defendendo",
+"start": 32.5,
+"end": 32.98
+},
+{
+"w": "uma",
+"start": 32.98,
+"end": 33.16
+},
+{
+"w": "árvore.",
+"start": 33.16,
+"end": 33.54
+},
+{
+"w": "Está",
+"start": 33.72,
+"end": 34.02
+},
+{
+"w": "defendendo",
+"start": 34.02,
+"end": 34.52
+},
+{
+"w": "a",
+"start": 34.52,
+"end": 34.64
+},
+{
+"w": "família.",
+"start": 34.64,
+"end": 35.06
+}
+]
+},
+{
+"text": "Só que tem um problema. Onça sobe em árvore.",
+"words": [
+{
+"w": "Só",
+"start": 35.44,
+"end": 35.62
+},
+{
+"w": "que",
+"start": 35.62,
+"end": 35.72
+},
+{
+"w": "tem",
+"start": 35.72,
+"end": 35.84
+},
+{
+"w": "um",
+"start": 35.84,
+"end": 35.94
+},
+{
+"w": "problema.",
+"start": 35.94,
+"end": 36.22
+},
+{
+"w": "Onça",
+"start": 36.64,
+"end": 37.0
+},
+{
+"w": "sobe",
+"start": 37.0,
+"end": 37.48
+},
+{
+"w": "em",
+"start": 37.48,
+"end": 37.58
+},
+{
+"w": "árvore.",
+"start": 37.58,
+"end": 37.94
+}
+]
+},
+{
+"text": "E são 10 mil chegando. Ele estufa o peito, abre as asas e continua do tamanho de um pão.",
+"words": [
+{
+"w": "E",
+"start": 38.22,
+"end": 38.34
+},
+{
+"w": "são",
+"start": 38.34,
+"end": 38.52
+},
+{
+"w": "10",
+"start": 38.52,
+"end": 39.0
+},
+{
+"w": "mil",
+"start": 39.0,
+"end": 39.32
+},
+{
+"w": "chegando.",
+"start": 39.32,
+"end": 39.9
+},
+{
+"w": "Ele",
+"start": 40.2,
+"end": 40.38
+},
+{
+"w": "estufa",
+"start": 40.38,
+"end": 40.8
+},
+{
+"w": "o",
+"start": 40.8,
+"end": 40.86
+},
+{
+"w": "peito,",
+"start": 40.86,
+"end": 41.2
+},
+{
+"w": "abre",
+"start": 41.48,
+"end": 41.8
+},
+{
+"w": "as",
+"start": 41.8,
+"end": 42.0
+},
+{
+"w": "asas",
+"start": 42.0,
+"end": 42.44
+},
+{
+"w": "e",
+"start": 42.44,
+"end": 42.82
+},
+{
+"w": "continua",
+"start": 42.82,
+"end": 43.26
+},
+{
+"w": "do",
+"start": 43.26,
+"end": 43.44
+},
+{
+"w": "tamanho",
+"start": 43.44,
+"end": 43.68
+},
+{
+"w": "de",
+"start": 43.68,
+"end": 43.88
+},
+{
+"w": "um",
+"start": 43.88,
+"end": 43.98
+},
+{
+"w": "pão.",
+"start": 43.98,
+"end": 44.18
+}
+]
+},
+{
+"text": "Sozinho não dá. Mas talvez exista uma chance.",
+"words": [
+{
+"w": "Sozinho",
+"start": 44.48,
+"end": 45.02
+},
+{
+"w": "não",
+"start": 45.02,
+"end": 45.38
+},
+{
+"w": "dá.",
+"start": 45.38,
+"end": 45.62
+},
+{
+"w": "Mas",
+"start": 46.04,
+"end": 46.18
+},
+{
+"w": "talvez",
+"start": 46.18,
+"end": 46.5
+},
+{
+"w": "exista",
+"start": 46.5,
+"end": 47.04
+},
+{
+"w": "uma",
+"start": 47.04,
+"end": 47.16
+},
+{
+"w": "chance.",
+"start": 47.16,
+"end": 47.52
+}
+]
+},
+{
+"text": "Pra empatar no peso com uma onça, seriam necessários uns 600 periquitões.",
+"words": [
+{
+"w": "Pra",
+"start": 47.92,
+"end": 48.04
+},
+{
+"w": "empatar",
+"start": 48.04,
+"end": 48.36
+},
+{
+"w": "no",
+"start": 48.36,
+"end": 48.6
+},
+{
+"w": "peso",
+"start": 48.6,
+"end": 48.86
+},
+{
+"w": "com",
+"start": 48.86,
+"end": 49.08
+},
+{
+"w": "uma",
+"start": 49.08,
+"end": 49.36
+},
+{
+"w": "onça,",
+"start": 49.36,
+"end": 49.82
+},
+{
+"w": "seriam",
+"start": 49.92,
+"end": 50.16
+},
+{
+"w": "necessários",
+"start": 50.16,
+"end": 50.7
+},
+{
+"w": "uns",
+"start": 50.7,
+"end": 50.88
+},
+{
+"w": "600",
+"start": 50.88,
+"end": 51.38
+},
+{
+"w": "periquitões.",
+"start": 51.38,
+"end": 52.16
+}
+]
+},
+{
+"text": "Agora imagina enfrentar 10 mil onças. Você precisaria de 6 milhões de periquitões.",
+"words": [
+{
+"w": "Agora",
+"start": 52.56,
+"end": 52.8
+},
+{
+"w": "imagina",
+"start": 52.8,
+"end": 53.3
+},
+{
+"w": "enfrentar",
+"start": 53.3,
+"end": 53.78
+},
+{
+"w": "10",
+"start": 53.78,
+"end": 54.26
+},
+{
+"w": "mil",
+"start": 54.26,
+"end": 54.56
+},
+{
+"w": "onças.",
+"start": 54.56,
+"end": 55.06
+},
+{
+"w": "Você",
+"start": 55.4,
+"end": 55.66
+},
+{
+"w": "precisaria",
+"start": 55.66,
+"end": 56.24
+},
+{
+"w": "de",
+"start": 56.24,
+"end": 56.42
+},
+{
+"w": "6",
+"start": 56.42,
+"end": 56.82
+},
+{
+"w": "milhões",
+"start": 56.82,
+"end": 57.38
+},
+{
+"w": "de",
+"start": 57.38,
+"end": 57.72
+},
+{
+"w": "periquitões.",
+"start": 57.72,
+"end": 58.24
+}
+]
+},
+{
+"text": "E sabe qual é a vantagem dele?",
+"words": [
+{
+"w": "E",
+"start": 58.24,
+"end": 58.78
+},
+{
+"w": "sabe",
+"start": 58.78,
+"end": 58.96
+},
+{
+"w": "qual",
+"start": 58.96,
+"end": 59.14
+},
+{
+"w": "é",
+"start": 59.14,
+"end": 59.24
+},
+{
+"w": "a",
+"start": 59.24,
+"end": 59.28
+},
+{
+"w": "vantagem",
+"start": 59.28,
+"end": 59.74
+},
+{
+"w": "dele?",
+"start": 59.74,
+"end": 59.94
+}
+]
+},
+{
+"text": "Periquitão anda em bando. E o bando é você.",
+"words": [
+{
+"w": "Periquitão",
+"start": 60.24,
+"end": 60.82
+},
+{
+"w": "anda",
+"start": 60.82,
+"end": 61.06
+},
+{
+"w": "em",
+"start": 61.06,
+"end": 61.18
+},
+{
+"w": "bando.",
+"start": 61.18,
+"end": 61.58
+},
+{
+"w": "E",
+"start": 61.9,
+"end": 61.96
+},
+{
+"w": "o",
+"start": 61.96,
+"end": 62.04
+},
+{
+"w": "bando",
+"start": 62.04,
+"end": 62.44
+},
+{
+"w": "é",
+"start": 62.44,
+"end": 62.72
+},
+{
+"w": "você.",
+"start": 62.72,
+"end": 63.2
+}
+]
+},
+{
+"text": "Você tem 48 horas pra reunir reforços.",
+"words": [
+{
+"w": "Você",
+"start": 63.58,
+"end": 63.78
+},
+{
+"w": "tem",
+"start": 63.78,
+"end": 63.96
+},
+{
+"w": "48",
+"start": 63.96,
+"end": 64.36
+},
+{
+"w": "horas",
+"start": 64.36,
+"end": 64.88
+},
+{
+"w": "pra",
+"start": 64.88,
+"end": 65.08
+},
+{
+"w": "reunir",
+"start": 65.08,
+"end": 65.38
+},
+{
+"w": "reforços.",
+"start": 65.38,
+"end": 65.88
+}
+]
+},
+{
+"text": "Curtiu? Chega um periquitão. Comentou? Chega um 10.",
+"words": [
+{
+"w": "Curtiu?",
+"start": 66.2,
+"end": 66.56
+},
+{
+"w": "Chega",
+"start": 66.86,
+"end": 67.14
+},
+{
+"w": "um",
+"start": 67.14,
+"end": 67.22
+},
+{
+"w": "periquitão.",
+"start": 67.22,
+"end": 67.64
+},
+{
+"w": "Comentou?",
+"start": 67.9,
+"end": 68.34
+},
+{
+"w": "Chega",
+"start": 68.6,
+"end": 68.8
+},
+{
+"w": "um",
+"start": 68.8,
+"end": 68.9
+},
+{
+"w": "10.",
+"start": 68.9,
+"end": 69.16
+}
+]
+},
+{
+"text": "Mandou pra um amigo? 50. Seguiu o canal? 100.",
+"words": [
+{
+"w": "Mandou",
+"start": 69.48,
+"end": 69.76
+},
+{
+"w": "pra",
+"start": 69.76,
+"end": 69.86
+},
+{
+"w": "um",
+"start": 69.86,
+"end": 69.94
+},
+{
+"w": "amigo?",
+"start": 69.94,
+"end": 70.16
+},
+{
+"w": "50.",
+"start": 70.38,
+"end": 70.78
+},
+{
+"w": "Seguiu",
+"start": 71.16,
+"end": 71.48
+},
+{
+"w": "o",
+"start": 71.48,
+"end": 71.6
+},
+{
+"w": "canal?",
+"start": 71.6,
+"end": 71.74
+},
+{
+"w": "100.",
+"start": 72.04,
+"end": 72.38
+}
+]
+},
+{
+"text": "Mas ainda falta uma coisa. Um plano pra derrotar as onças.",
+"words": [
+{
+"w": "Mas",
+"start": 72.78,
+"end": 72.9
+},
+{
+"w": "ainda",
+"start": 72.9,
+"end": 73.06
+},
+{
+"w": "falta",
+"start": 73.06,
+"end": 73.34
+},
+{
+"w": "uma",
+"start": 73.34,
+"end": 73.64
+},
+{
+"w": "coisa.",
+"start": 73.64,
+"end": 74.04
+},
+{
+"w": "Um",
+"start": 74.42,
+"end": 74.54
+},
+{
+"w": "plano",
+"start": 74.54,
+"end": 74.96
+},
+{
+"w": "pra",
+"start": 74.96,
+"end": 75.16
+},
+{
+"w": "derrotar",
+"start": 75.16,
+"end": 75.58
+},
+{
+"w": "as",
+"start": 75.58,
+"end": 75.74
+},
+{
+"w": "onças.",
+"start": 75.74,
+"end": 76.02
+}
+]
+},
+{
+"text": "Capacete? Moto? Soltar sua sogra na frente?",
+"words": [
+{
+"w": "Capacete?",
+"start": 76.4,
+"end": 76.86
+},
+{
+"w": "Moto?",
+"start": 77.2,
+"end": 77.58
+},
+{
+"w": "Soltar",
+"start": 77.92,
+"end": 78.2
+},
+{
+"w": "sua",
+"start": 78.2,
+"end": 78.38
+},
+{
+"w": "sogra",
+"start": 78.38,
+"end": 78.72
+},
+{
+"w": "na",
+"start": 78.72,
+"end": 78.86
+},
+{
+"w": "frente?",
+"start": 78.86,
+"end": 79.1
+}
+]
+},
+{
+"text": "O comentário mais curtido vira a arma secreta.",
+"words": [
+{
+"w": "O",
+"start": 79.46,
+"end": 79.56
+},
+{
+"w": "comentário",
+"start": 79.56,
+"end": 80.04
+},
+{
+"w": "mais",
+"start": 80.04,
+"end": 80.34
+},
+{
+"w": "curtido",
+"start": 80.34,
+"end": 80.88
+},
+{
+"w": "vira",
+"start": 80.88,
+"end": 81.2
+},
+{
+"w": "a",
+"start": 81.2,
+"end": 81.26
+},
+{
+"w": "arma",
+"start": 81.26,
+"end": 81.44
+},
+{
+"w": "secreta.",
+"start": 81.44,
+"end": 82.1
+}
+]
+},
+{
+"text": "E eu mostro essa batalha na parte 2. A família dele depende de você.",
+"words": [
+{
+"w": "E",
+"start": 82.32,
+"end": 82.42
+},
+{
+"w": "eu",
+"start": 82.42,
+"end": 82.52
+},
+{
+"w": "mostro",
+"start": 82.52,
+"end": 82.84
+},
+{
+"w": "essa",
+"start": 82.84,
+"end": 83.02
+},
+{
+"w": "batalha",
+"start": 83.02,
+"end": 83.4
+},
+{
+"w": "na",
+"start": 83.4,
+"end": 83.52
+},
+{
+"w": "parte",
+"start": 83.52,
+"end": 83.72
+},
+{
+"w": "2.",
+"start": 83.72,
+"end": 84.02
+},
+{
+"w": "A",
+"start": 84.44,
+"end": 84.52
+},
+{
+"w": "família",
+"start": 84.52,
+"end": 84.86
+},
+{
+"w": "dele",
+"start": 84.86,
+"end": 85.24
+},
+{
+"w": "depende",
+"start": 85.24,
+"end": 85.64
+},
+{
+"w": "de",
+"start": 85.64,
+"end": 85.92
+},
+{
+"w": "você.",
+"start": 85.92,
+"end": 86.24
+}
+]
+},
+{
+"text": "A periquita está contando com você.",
+"words": [
+{
+"w": "A",
+"start": 86.24,
+"end": 86.7
+},
+{
+"w": "periquita",
+"start": 86.7,
+"end": 87.2
+},
+{
+"w": "está",
+"start": 87.2,
+"end": 87.46
+},
+{
+"w": "contando",
+"start": 87.46,
+"end": 88.06
+},
+{
+"w": "com",
+"start": 88.06,
+"end": 88.2
+},
+{
+"w": "você.",
+"start": 88.2,
+"end": 88.52
+}
+]
+}
+]
+}
