@@ -1,0 +1,460 @@
+{
+"duration": 33.6,
+"sentences": [
+{
+"text": "Até onde vocês conseguem aumentar a força desse homem?",
+"words": [
+{
+"w": "Até",
+"start": 0.0,
+"end": 0.28
+},
+{
+"w": "onde",
+"start": 0.28,
+"end": 0.52
+},
+{
+"w": "vocês",
+"start": 0.52,
+"end": 0.84
+},
+{
+"w": "conseguem",
+"start": 0.84,
+"end": 1.3
+},
+{
+"w": "aumentar",
+"start": 1.3,
+"end": 1.52
+},
+{
+"w": "a",
+"start": 1.52,
+"end": 1.9
+},
+{
+"w": "força",
+"start": 1.9,
+"end": 2.18
+},
+{
+"w": "desse",
+"start": 2.18,
+"end": 2.42
+},
+{
+"w": "homem?",
+"start": 2.42,
+"end": 2.7
+}
+]
+},
+{
+"text": "Atualmente, ele mal consegue levantar uma cadeira, mas cada novo seguidor vai aumentar",
+"words": [
+{
+"w": "Atualmente,",
+"start": 3.24,
+"end": 3.92
+},
+{
+"w": "ele",
+"start": 4.1,
+"end": 4.28
+},
+{
+"w": "mal",
+"start": 4.28,
+"end": 4.64
+},
+{
+"w": "consegue",
+"start": 4.64,
+"end": 5.06
+},
+{
+"w": "levantar",
+"start": 5.06,
+"end": 5.56
+},
+{
+"w": "uma",
+"start": 5.56,
+"end": 5.66
+},
+{
+"w": "cadeira,",
+"start": 5.66,
+"end": 6.24
+},
+{
+"w": "mas",
+"start": 6.64,
+"end": 6.8
+},
+{
+"w": "cada",
+"start": 6.8,
+"end": 7.2
+},
+{
+"w": "novo",
+"start": 7.2,
+"end": 7.56
+},
+{
+"w": "seguidor",
+"start": 7.56,
+"end": 8.08
+},
+{
+"w": "vai",
+"start": 8.08,
+"end": 8.48
+},
+{
+"w": "aumentar",
+"start": 8.48,
+"end": 8.84
+}
+]
+},
+{
+"text": "sua força em cem quilos, cada curtida vai aumentar sua energia, e o comentário mais",
+"words": [
+{
+"w": "sua",
+"start": 8.84,
+"end": 9.06
+},
+{
+"w": "força",
+"start": 9.06,
+"end": 9.4
+},
+{
+"w": "em",
+"start": 9.4,
+"end": 9.56
+},
+{
+"w": "cem",
+"start": 9.56,
+"end": 9.96
+},
+{
+"w": "quilos,",
+"start": 9.96,
+"end": 10.36
+},
+{
+"w": "cada",
+"start": 10.8,
+"end": 11.16
+},
+{
+"w": "curtida",
+"start": 11.16,
+"end": 11.7
+},
+{
+"w": "vai",
+"start": 11.7,
+"end": 11.86
+},
+{
+"w": "aumentar",
+"start": 11.86,
+"end": 12.22
+},
+{
+"w": "sua",
+"start": 12.22,
+"end": 12.46
+},
+{
+"w": "energia,",
+"start": 12.46,
+"end": 12.86
+},
+{
+"w": "e",
+"start": 13.26,
+"end": 13.38
+},
+{
+"w": "o",
+"start": 13.38,
+"end": 13.44
+},
+{
+"w": "comentário",
+"start": 13.44,
+"end": 13.94
+},
+{
+"w": "mais",
+"start": 13.94,
+"end": 14.3
+}
+]
+},
+{
+"text": "curtido vai decidir o próximo objeto que ele deverá levantar, um carro, um prédio",
+"words": [
+{
+"w": "curtido",
+"start": 14.3,
+"end": 14.84
+},
+{
+"w": "vai",
+"start": 14.84,
+"end": 15.22
+},
+{
+"w": "decidir",
+"start": 15.22,
+"end": 15.64
+},
+{
+"w": "o",
+"start": 15.64,
+"end": 15.84
+},
+{
+"w": "próximo",
+"start": 15.84,
+"end": 16.16
+},
+{
+"w": "objeto",
+"start": 16.16,
+"end": 16.58
+},
+{
+"w": "que",
+"start": 16.58,
+"end": 16.82
+},
+{
+"w": "ele",
+"start": 16.82,
+"end": 16.9
+},
+{
+"w": "deverá",
+"start": 16.9,
+"end": 17.26
+},
+{
+"w": "levantar,",
+"start": 17.26,
+"end": 17.78
+},
+{
+"w": "um",
+"start": 18.16,
+"end": 18.3
+},
+{
+"w": "carro,",
+"start": 18.3,
+"end": 18.66
+},
+{
+"w": "um",
+"start": 19.08,
+"end": 19.14
+},
+{
+"w": "prédio",
+"start": 19.14,
+"end": 19.62
+}
+]
+},
+{
+"text": "ou até mesmo o planeta Terra, tudo depende de vocês, siga agora, deixe sua curtida",
+"words": [
+{
+"w": "ou",
+"start": 19.62,
+"end": 19.98
+},
+{
+"w": "até",
+"start": 19.98,
+"end": 20.18
+},
+{
+"w": "mesmo",
+"start": 20.18,
+"end": 20.5
+},
+{
+"w": "o",
+"start": 20.5,
+"end": 20.68
+},
+{
+"w": "planeta",
+"start": 20.68,
+"end": 20.98
+},
+{
+"w": "Terra,",
+"start": 20.98,
+"end": 21.56
+},
+{
+"w": "tudo",
+"start": 22.04,
+"end": 22.26
+},
+{
+"w": "depende",
+"start": 22.26,
+"end": 22.66
+},
+{
+"w": "de",
+"start": 22.66,
+"end": 22.84
+},
+{
+"w": "vocês,",
+"start": 22.84,
+"end": 23.2
+},
+{
+"w": "siga",
+"start": 23.7,
+"end": 24.04
+},
+{
+"w": "agora,",
+"start": 24.04,
+"end": 24.38
+},
+{
+"w": "deixe",
+"start": 24.74,
+"end": 25.0
+},
+{
+"w": "sua",
+"start": 25.0,
+"end": 25.14
+},
+{
+"w": "curtida",
+"start": 25.14,
+"end": 25.64
+}
+]
+},
+{
+"text": "e comente o que ele deverá levantar na parte 2.",
+"words": [
+{
+"w": "e",
+"start": 25.64,
+"end": 25.96
+},
+{
+"w": "comente",
+"start": 25.96,
+"end": 26.4
+},
+{
+"w": "o",
+"start": 26.4,
+"end": 26.5
+},
+{
+"w": "que",
+"start": 26.5,
+"end": 26.56
+},
+{
+"w": "ele",
+"start": 26.56,
+"end": 26.66
+},
+{
+"w": "deverá",
+"start": 26.66,
+"end": 27.02
+},
+{
+"w": "levantar",
+"start": 27.02,
+"end": 27.48
+},
+{
+"w": "na",
+"start": 27.48,
+"end": 27.62
+},
+{
+"w": "parte",
+"start": 27.62,
+"end": 27.9
+},
+{
+"w": "2.",
+"start": 27.9,
+"end": 28.3
+}
+]
+},
+{
+"text": "Vamos criar o homem mais forte do universo!",
+"words": [
+{
+"w": "Vamos",
+"start": 28.3,
+"end": 29.06
+},
+{
+"w": "criar",
+"start": 29.06,
+"end": 29.38
+},
+{
+"w": "o",
+"start": 29.38,
+"end": 29.6
+},
+{
+"w": "homem",
+"start": 29.6,
+"end": 29.78
+},
+{
+"w": "mais",
+"start": 29.78,
+"end": 30.24
+},
+{
+"w": "forte",
+"start": 30.24,
+"end": 30.7
+},
+{
+"w": "do",
+"start": 30.7,
+"end": 30.9
+},
+{
+"w": "universo!",
+"start": 30.9,
+"end": 31.18
+}
+]
+}
+]
+}
