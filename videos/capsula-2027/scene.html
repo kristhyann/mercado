@@ -1,0 +1,266 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:250px;text-align:center;font-weight:900;font-size:84px;line-height:1.05}
+#hook b{color:#4ADE80;display:block;font-size:120px}
+#cap{width:1080px;top:1420px;text-align:center;font-weight:900;font-size:104px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:54px;padding:8px 28px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#16A34A;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}.tag.purple{background:#8B5CF6;color:#fff}.tag.orange{background:#F97316;color:#fff}.tag.dark{background:#1F2937;color:#fff}
+.small{font-size:44px;padding:6px 22px}
+#big{width:1080px;top:470px;text-align:center;font-weight:900;font-size:150px;line-height:1}
+#final{left:50px;width:980px;top:1150px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:58px;line-height:1.16;padding:30px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#16A34A}
+#fade{left:0;top:0;width:1080px;height:1920px;background:#000}
+#big b{display:block;font-size:80px;color:#FDE047}
+.pill{position:absolute;top:150px;opacity:0;font-weight:900;font-size:46px;padding:8px 24px;border-radius:40px;border:6px solid #111;box-shadow:0 7px 0 #111}
+#clock{left:36px;background:#F97316;color:#fff;top:300px}
+#army{right:36px;background:#0EA5E9;color:#fff;top:300px;font-size:64px}
+#panel{position:absolute;right:36px;top:240px;width:560px}
+#panel div{opacity:0;display:flex;justify-content:space-between;background:#1F2937;color:#fff;font-weight:900;font-size:38px;padding:10px 22px;border-radius:24px;border:5px solid #111;margin-bottom:12px}
+#panel div.on{background:#FDE047;color:#111}
+#plus{width:1080px;top:1180px;text-align:center;font-weight:900;font-size:96px;color:#FDE047}
+#final{top:1050px}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#meter{left:270px;top:430px;width:540px}#meter .l{font-weight:900;font-size:42px;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-align:center}#meter .b{height:44px;border:7px solid #111;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 7px 0 #111}#meter i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#FDE047,#F97316,#DC2626)}
+#stats{left:60px;top:200px;width:560px;background:rgba(15,23,42,.88);border:7px solid #FDE047;border-radius:30px;padding:14px 24px;color:#fff;font-weight:900;box-shadow:0 10px 0 #111}#stats .r{display:flex;align-items:center;justify-content:space-between;font-size:38px;margin:6px 0}#stats b{font-size:50px;color:#FDE047}#stats .b{width:250px;height:30px;border-radius:18px;background:#334155;overflow:hidden;border:4px solid #111}#stats i{display:block;height:100%;width:5%;background:linear-gradient(90deg,#FACC15,#F97316)}
+#cmt{left:90px;width:900px;top:1060px;background:#fff;border:8px solid #111;border-radius:36px;box-shadow:0 12px 0 #111;padding:24px 34px;font-weight:900}#cmt .u{font-size:38px;color:#6B7280}#cmt .u b{color:#111}#cmt .c{font-size:58px;color:#111;margin:8px 0}#cmt .l{font-size:34px;color:#DC2626}
+#opts{left:60px;width:960px;top:1020px;background:#fff;border:8px solid #111;border-radius:36px;box-shadow:0 12px 0 #111;padding:22px;font-weight:900;text-align:center}#opts .h{font-size:46px;color:#111}#opts .row{display:flex;justify-content:space-around;margin:16px 0}#opts .row span{font-size:50px;background:#FDE047;border:6px solid #111;border-radius:24px;padding:8px 18px}#opts .p{font-size:52px;color:#7C3AED}
+#follow{left:0;width:1080px;top:1060px;text-align:center;font-weight:900}#follow #fbtn{display:inline-block;font-size:80px;background:#EF4444;color:#fff;border:9px solid #111;border-radius:40px;padding:14px 44px;box-shadow:0 12px 0 #111}#follow #lk{display:inline-block;font-size:130px;margin-left:30px;vertical-align:middle}
+#cnt{left:190px;width:700px;top:1180px;display:flex;align-items:center;justify-content:center;gap:18px;background:#0F172A;border:7px solid #FACC15;border-radius:34px;padding:14px 20px;color:#fff;font-weight:900;font-size:42px;box-shadow:0 10px 0 #111}#cnt b{font-size:72px;color:#FACC15}#cnt i{font-style:normal;color:#CBD5E1}
+</style></head><body>
+<div id="big" class="o stroke"></div>
+<div id="cnt" class="o"><span>💬 COMENTÁRIOS</span><b id="cn">0</b><i>/ 2.000</i></div>
+<div id="cmt" class="o"><div class="u">👤 <b id="cu">joão</b> · 2026</div><div class="c" id="cc">arroz, feijão e ovo 🍳</div><div class="l">❤️ Curtir · Responder</div></div>
+
+<div id="t1" class="o tag"></div>
+<div id="t2" class="o tag"></div>
+<div id="plus" class="o stroke"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Deixa seu recado pra 2027 ✍️<br>Comenta aí 👇<br><em>Segue 👉 @olhaso_3D</em></span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face, mixP } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = 64.6;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const BAS = (c, ex = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, ex));
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 8) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ico = (r, c, x, y, z, par = scene, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { c, g }; return t; };
+const sprite = (t, s, ex = {}) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, transparent: true, depthWrite: false }, ex))); sp.scale.setScalar(s); return sp; };
+const emo = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const ES = (e, s, par = scene) => { const sp = sprite(emo(e), s); par.add(sp); sp.userData.s = s; sp.visible = false; return sp; };
+const txtTex = (txt, bg, fg = '#fff') => canvasTex(640, 150, g => { g.fillStyle = '#111'; g.beginPath(); g.roundRect(4, 4, 632, 142, 40); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(14, 12, 612, 120, 32); g.fill(); g.fillStyle = fg; g.font = "900 64px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 320, 78); });
+const label = (txt, bg, w, par = scene, fg) => { const s = sprite(txtTex(txt, bg, fg), 1); s.scale.set(w, w * 150 / 640, 1); s.userData.w = w; par.add(s); s.visible = false; return s; };
+const GLOW = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+const glow = (s, c = 0xFFFFFF, o = .8, par = scene) => { const g = sprite(GLOW, s, { color: c, opacity: o, blending: THREE.AdditiveBlending }); par.add(g); return g; };
+
+cam.fov = 42; cam.updateProjectionMatrix();
+const T = { se: WA(/^Se$/), por: WA(/^Por$/), porque: WA(/Porque/), dia: WA(/^dia$/), trancar: WA(/trancar/), ninguem: WA(/ninguém/), nem1: WA(/Nem/), nem2: WA(/Nem/, 1), nem3: WA(/Nem/, 2), antes2: WA(/Antes/), quero: WA(/quero/), entao: WA(/Então/), curte: WA(/Curte/), letra: WA(/letra/), emoji: WA(/emoji/), almocou: WA(/^O$/, 0, 22.5), porque2: WA(/Porque/, 1), abrir: WA(/abrir/), todo: WA(/todo/), joao: WA(/João/), arroz: WA(/Arroz/), daqui: WA(/Daqui/), ana: WA(/Ana/), espero: WA(/Espero/), lucas: WA(/Lucas/), primeiro: WA(/Primeiro/), foi: WA(/^foi$/), evoce: WA(/você\?/), entao2: WA(/Então/, 1), corre: WA(/corre/), ese: WA(/^se$/, 0, 52.5), da: WA(/^dá$/), eles: WA(/^Eles$/), eeu: WA(/também/), esqueci: WA(/Esqueci/), end: 61.4 };
+const HL = /2027|tempo|trancar|vídeo|ninguém|mãe|comentários|mil|curte|comenta|letra|emoji|almoçou|2026|viajou|joão|arroz|ovo|fome|ana|matemática|lucas|primeiro|1\.012|corre|vindo|oi|chave|fora/i;
+const skyTex = c => canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => r.addColorStop(i / (c.length - 1), x)); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+scene.background = skyTex(['#0B0530', '#3B0F6B', '#9D174D', '#F97316']); scene.fog = new THREE.Fog(0x2A0B4F, 30, 90);
+const hemi = new THREE.HemisphereLight(0xF5E9FF, 0x3B2A6B, 1.7); scene.add(hemi); const front = new THREE.DirectionalLight(0xFFFFFF, .9); front.position.set(0, 4, 12); scene.add(front);
+const sun = new THREE.DirectionalLight(0xFFE4C4, 2.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: .5, far: 50 }); sun.shadow.bias = -.0005; scene.add(sun); scene.add(sun.target);
+const doorL = new THREE.PointLight(0xFDE68A, 0, 12); doorL.position.set(0, 2, -1.6); scene.add(doorL);
+// praça
+const fl = add(new THREE.PlaneGeometry(200, 200), MAT(0x4C1D95, .9), 0, 0, 0); fl.rotation.x = -Math.PI / 2; fl.castShadow = false;
+for (let i = -6; i <= 6; i++) for (let j = -2; j <= 6; j++) if ((i + j) % 2 === 0) { const t2 = add(new THREE.PlaneGeometry(1.5, 1.5), MAT(0x5B21B6, .9), i * 1.5, .005, j * 1.5); t2.rotation.x = -Math.PI / 2; t2.castShadow = false; }
+// cidade ao fundo
+for (let i = 0; i < 26; i++) { const h = 3 + (i * 37 % 9); const b = box(2.4, h, 2.4, MAT([0x312E81, 0x3B0764, 0x1E1B4B][i % 3], .8), -32 + i * 2.6, h / 2, -26 - (i % 3) * 3); for (let k = 0; k < h - 1; k += 1.2) if ((i + k) % 2 < 1.2) box(.4, .4, .05, BAS(0xFDE68A), -32.6 + i * 2.6, .9 + k, -24.75 - (i % 3) * 3); }
+// cordão de luzes
+const bulbs = []; for (let i = 0; i < 24; i++) { const x = -7 + i * .6; const b = ico(.07, BAS([0xFDE047, 0xF472B6, 0x22D3EE][i % 3]), x, 4.6 - Math.sin(i / 23 * Math.PI) * .7, 1.5); bulbs.push(b); }
+// ---------- COFRE DO TEMPO ----------
+const VX = 0, VZ = -2.2;
+const VA = grp(); VA.position.set(VX, 0, VZ);
+const STEEL = MAT(0x94A3B8, .4, { metalness: .3 }), DSTEEL = MAT(0x475569, .45, { metalness: .3 }), GOLD = MAT(0xF59E0B, .3, { metalness: .7 });
+box(5.2, 4.6, 2.6, STEEL, 0, 2.3, -1.3, VA); box(5.4, .3, 2.8, DSTEEL, 0, 4.65, -1.3, VA); box(5.4, .3, 2.8, DSTEEL, 0, .15, -1.3, VA);
+for (const s of [-1, 1]) for (let k = 0; k < 6; k++) ico(.08, GOLD, s * 2.45, .6 + k * .7, .02, VA, 0);
+const ring = add(new THREE.TorusGeometry(1.55, .16, 10, 40), DSTEEL, 0, 2.2, .02, VA);
+const hole = add(new THREE.CircleGeometry(1.45, 40), BAS(0x0B0B12), 0, 2.2, .01, VA); hole.castShadow = false;
+const innerGlow = glow(4, 0xFDE68A, 0); innerGlow.position.set(VX, 2.2, VZ - .2);
+const DOOR = grp(VA); DOOR.position.set(1.5, 2.2, .15); // dobradiça
+const dface = grp(DOOR); dface.position.set(-1.5, 0, 0);
+{ const d = cyl(1.45, 1.45, .3, STEEL, 0, 0, 0, dface, 40); d.rotation.x = Math.PI / 2; const d2 = cyl(1.1, 1.1, .34, DSTEEL, 0, 0, 0, dface, 40); d2.rotation.x = Math.PI / 2;
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; ico(.07, GOLD, Math.cos(a) * 1.28, Math.sin(a) * 1.28, .17, dface, 0); } }
+const WHEEL = grp(dface); WHEEL.position.z = .25; { const r = add(new THREE.TorusGeometry(.5, .06, 8, 24), GOLD, 0, 0, 0, WHEEL); for (let k = 0; k < 3; k++) { const s = box(1.0, .08, .08, GOLD, 0, 0, 0, WHEEL); s.rotation.z = k * Math.PI / 3; } ico(.12, GOLD, 0, 0, 0, WHEEL); }
+const LOCK = ES('🔒', 1.0); const CHAINS = []; for (const s of [-1, 1]) { const c = grp(VA); c.position.set(0, 2.2, .45); c.rotation.z = s * .75; for (let k = -8; k <= 8; k++) { const l = add(new THREE.TorusGeometry(.12, .035, 6, 12), MAT(0x9CA3AF, .3, { metalness: .8 }), k * .2, 0, 0, c); l.rotation.y = k % 2 ? Math.PI / 2 : 0; } CHAINS.push(c); }
+const signT = canvasTex(1024, 300, g => { g.fillStyle = '#7C2D12'; g.beginPath(); g.roundRect(0, 0, 1024, 300, 40); g.fill(); g.strokeStyle = '#FDE68A'; g.lineWidth = 14; g.strokeRect(20, 20, 984, 260); g.fillStyle = '#FDE68A'; g.font = '900 96px P'; g.textAlign = 'center'; g.fillText('SÓ ABRE NO', 512, 128); g.fillText('FIM DE 2027 🔒', 512, 236); });
+const SIGN = add(new THREE.PlaneGeometry(3.2, .94), new THREE.MeshBasicMaterial({ map: signT, transparent: true }), 0, 5.4, -.1, VA); SIGN.castShadow = false;
+// 2027 gigante em cima
+function digit3D(txt, c) { const g = grp(); const tex = canvasTex(256, 320, x => { x.fillStyle = '#fff'; x.font = '900 300px P'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 172); }); for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.75), new THREE.MeshBasicMaterial({ map: tex, transparent: true, color: i ? new THREE.Color(c).multiplyScalar(.45) : c, alphaTest: .5, toneMapped: false })); m.position.z = -i * .02; g.add(m); } return g; }
+const BIG = grp(); BIG.position.set(VX, 6.9, VZ - 1.5); const BD = ['2', '0', '2', '7'].map((d, i) => { const g = digit3D(d, [0x22D3EE, 0xFDE047, 0xF472B6, 0xFB923C][i]); g.position.x = (i - 1.5) * 1.35; BIG.add(g); return g; });
+// relógio de contagem
+const clkT = canvasTex(512, 160, () => {}); const CLK = add(new THREE.PlaneGeometry(2.6, .8), new THREE.MeshBasicMaterial({ map: clkT, toneMapped: false }), 3.9, 3.6, -.9); CLK.rotation.y = -.35; CLK.castShadow = false; box(2.8, 1.0, .15, DSTEEL, 3.92, 3.6, -.98).rotation.y = -.35; cyl(.06, .06, 3.2, DSTEEL, 3.95, 1.6, -1.05);
+function paintClk(txt, col) { const g = clkT.userData.g; g.fillStyle = '#0B0B12'; g.fillRect(0, 0, 512, 160); g.fillStyle = col; g.font = '900 104px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 256, 86); clkT.needsUpdate = true; }
+// ---------- pessoas ----------
+const P = (o, x, z, s = 1) => { const p = buildPerson(o); p.root.position.set(x, 0, z); p.root.scale.setScalar(s); scene.add(p.root); return p; };
+const NAR = P({ skin: 0x8D5524, shirt: 0xF97316, pants: 0x1E3A8A, shoes: 0xF8FAFC, hair: 0x1A1A1A, hairStyle: 'short', glasses: true }, 0, 1.6, 1.15);
+const hat = cyl(0, .15, .38, MAT(0x22D3EE, .5), 0, .3, -.02, NAR.head, 10); ico(.05, BAS(0xFDE047), 0, .5, -.02, NAR.head, 0);
+const MOM = P({ skin: 0xC68642, shirt: 0xEC4899, pants: 0x374151, hair: 0x4B2E1F, hairStyle: 'bun', glasses: true }, 1.15, .7, 1.05);
+const FR = [P({ skin: 0xF1C27D, shirt: 0x22C55E, pants: 0x1F2937 }, -1.0, .6), P({ skin: 0xE0AC69, shirt: 0x8B5CF6, pants: 0x1F2937, hairStyle: 'bun' }, -1.55, .1), P({ skin: 0x8D5524, shirt: 0xFDE047, pants: 0x1F2937 }, -.55, .0)];
+const JOAO = P({ skin: 0xE0AC69, shirt: 0xEF4444, pants: 0x1E3A8A, hair: 0x3F2A1D }, -1.2, 1.2, 1.1), ANA = P({ skin: 0xF1C27D, shirt: 0xA855F7, pants: 0x0F172A, hair: 0xB45309, hairStyle: 'bun' }, -1.2, 1.2, 1.05), LUC = P({ skin: 0x8D5524, shirt: 0x16A34A, pants: 0x0F172A, hair: 0x111111 }, -1.2, 1.2, 1.1);
+const CROWD = []; for (let i = 0; i < 12; i++) CROWD.push(P({ skin: [0xD9A27A, 0x8D5524, 0xF1C27D, 0xC68642][i % 4], shirt: [0xF472B6, 0x22D3EE, 0xFDE047, 0xA78BFA, 0xFB923C, 0x4ADE80][i % 6], pants: 0x1F2937, hairStyle: i % 3 ? 'short' : 'bun' }, 0, 0));
+// papel na mão
+const noteTex = (txt, bg = '#FEF9C3', fs = 120) => canvasTex(320, 320, g => { g.fillStyle = bg; g.fillRect(0, 0, 320, 320); g.strokeStyle = '#93C5FD'; g.lineWidth = 4; for (let y = 70; y < 320; y += 50) { g.beginPath(); g.moveTo(10, y); g.lineTo(310, y); g.stroke(); } g.fillStyle = '#111'; g.font = `900 ${fs}px P,'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 160, 170); });
+const NOTE_TX = ['A', '😂', 'oi', '🍛', '2026', '❤️', 'kkk', 'fui eu', '🍳', 'B', '🔥', 'olá 2027', '😎', '✌️', 'Z', '🎉'].map((x, i) => noteTex(x, ['#FEF9C3', '#FBCFE8', '#BFDBFE', '#BBF7D0'][i % 4], x.length > 3 ? 70 : 120));
+const NOTES = []; for (let i = 0; i < 40; i++) { const m = add(new THREE.PlaneGeometry(.42, .42), new THREE.MeshStandardMaterial({ map: NOTE_TX[i % NOTE_TX.length], side: THREE.DoubleSide, roughness: .8 }), 0, 0, 0); m.castShadow = false; m.visible = false; NOTES.push(m); }
+const HELD = add(new THREE.PlaneGeometry(.55, .55), new THREE.MeshStandardMaterial({ map: noteTex('2027?', '#FEF9C3', 90), side: THREE.DoubleSide }), 0, 0, 0); HELD.castShadow = false; HELD.visible = false;
+const HTX = { joao: noteTex('🍛🍳'), ana: noteTex('📐 2,0?', '#FBCFE8', 80), lucas: noteTex('1º!', '#BBF7D0'), you: noteTex('2027?', '#FEF9C3', 90), oi: noteTex('oi! 👋', '#BFDBFE', 90) };
+// prato 3D
+const PLATE = grp(); { cyl(.42, .34, .07, MAT(0xF8FAFC, .4), 0, 0, 0, PLATE, 24); for (let i = 0; i < 40; i++) ico(.035, MAT(0xFFFFFF), rr(-.25, .05), .05, rr(-.25, .25), PLATE, 0); for (let i = 0; i < 22; i++) ico(.035, MAT(0x5A2A14), rr(.05, .28), .05, rr(-.22, .15), PLATE, 0); const eg = cyl(.16, .16, .03, MAT(0xFFFFFF, .5), .08, .06, .2, PLATE, 16); ico(.07, MAT(0xFACC15, .4), .08, .09, .2, PLATE, 1); } PLATE.visible = false;
+const CAL = grp(); { box(1.1, 1.2, .08, MAT(0xFFFFFF, .7), 0, 0, 0, CAL); box(1.1, .32, .1, MAT(0xDC2626, .6), 0, .45, 0, CAL); const ct = canvasTex(256, 280, g => { g.fillStyle = '#111'; g.font = '900 150px P'; g.textAlign = 'center'; g.fillText('31', 128, 175); g.font = '900 54px P'; g.fillText('DEZ', 128, 250); }); const p = add(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshBasicMaterial({ map: ct, transparent: true }), 0, -.12, .05, CAL); p.castShadow = false; } CAL.visible = false;
+const XB = ES('❌', .6), HEART = ES('❤️', .5), KEY = ES('🔑', .5), PORTAL = []; for (let i = 0; i < 4; i++) { const r = add(new THREE.TorusGeometry(.6 + i * .25, .05, 6, 40), BAS([0x22D3EE, 0xA855F7, 0xF472B6, 0xFDE047][i]), 0, 0, 0); r.castShadow = false; r.visible = false; PORTAL.push(r); }
+const SWEAT = ES('💦', .3), WOW = ES('✨', .5);
+// fogos
+const FW = []; for (let k = 0; k < 4; k++) { const n = 40; const m = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 6, 4), new THREE.MeshBasicMaterial({ color: [0xFDE047, 0xF472B6, 0x22D3EE, 0xFB923C][k], toneMapped: false, transparent: true }), n); m.frustumCulled = false; scene.add(m); FW.push(m); }
+// ---------- interior do cofre (x=60) ----------
+const IX = 60; const IN0 = grp(); IN0.position.set(IX, 0, 0);
+box(9, 5, .2, MAT(0x334155, .5, { metalness: .4 }), 0, 2.5, -3, IN0); box(.2, 5, 8, MAT(0x3F4A5C, .5, { metalness: .4 }), -4.5, 2.5, 0, IN0); box(.2, 5, 8, MAT(0x3F4A5C, .5, { metalness: .4 }), 4.5, 2.5, 0, IN0); box(9, .2, 8, MAT(0x1E293B, .6), 0, 5, 0, IN0);
+const inFl = add(new THREE.PlaneGeometry(9, 8), MAT(0x1E293B, .7), 0, .01, 0, IN0); inFl.rotation.x = -Math.PI / 2;
+for (let i = 0; i < 60; i++) { const m = add(new THREE.PlaneGeometry(.45, .45), new THREE.MeshStandardMaterial({ map: NOTE_TX[i % NOTE_TX.length], roughness: .8 }), -4 + (i % 15) * .57, .8 + Math.floor(i / 15) * .7 + (i % 2) * .1, -2.88, IN0); m.rotation.z = rr(-.25, .25); m.castShadow = false; }
+const inLamp = new THREE.PointLight(0xFDE68A, 14, 12); inLamp.position.set(IX, 4, 1); scene.add(inLamp);
+const INDOOR = grp(IN0); INDOOR.position.set(0, 2.2, 3.9); { const d = cyl(1.45, 1.45, .3, STEEL, 0, 0, 0, INDOOR, 40); d.rotation.x = Math.PI / 2; } INDOOR.visible = false;
+const INP = []; for (let i = 0; i < 5; i++) INP.push(P({ skin: [0xF1C27D, 0x8D5524, 0xE0AC69, 0xC68642, 0xF1C27D][i], shirt: [0xEF4444, 0xA855F7, 0x16A34A, 0x0EA5E9, 0xF59E0B][i], pants: 0x0F172A, hairStyle: i % 2 ? 'bun' : 'short' }, IX - 2 + i, -1.2));
+// ---------- util ----------
+const $ = id => document.getElementById(id);
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+function place(el, on, x, y, s = 1, rot2 = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot2}deg)`; }
+const IN = (t, a, b) => t >= a && t < b;
+const L = (a, b, k) => V(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+const sm = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const wp = o => o.getWorldPosition(new THREE.Vector3());
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+[[.05, 'whoosh'], [T.se, 'pop'], [T.dia, 'pop'], [T.trancar + .3, 'clang'], [T.ninguem + .2, 'clang'], [T.nem1, 'pop'], [T.nem2, 'pop'], [T.nem3, 'pop'], [T.antes2, 'whoosh'], [T.curte, 'pop'], [T.letra, 'pop'], [T.emoji, 'pop'], [T.almocou, 'pop'], [T.abrir, 'whoosh'], [T.todo, 'whoosh'], [T.joao, 'ding'], [T.ana, 'ding'], [T.lucas, 'ding'], [T.foi, 'win'], [T.corre, 'whoosh'], [T.ese, 'whoosh'], [T.eeu, 'pop'], [T.esqueci + .3, 'clang'], [T.end, 'pop']].forEach(([t, k]) => ev(t, k));
+const tmp = new THREE.Object3D(); const Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
+const WAVE = Object.assign({}, PP.stand, { rx: -2.6, rz: -.5, re: -.6 });
+const HOLDP = { lx: -1.1, lz: -.2, le: -.6, rx: -1.1, rz: .2, re: -.6, hl: 0, kl: 0, hr: 0, kr: 0, hx: .1, hy: 0, hz: 0, lean: 0, y: 0 };
+const RUN = Object.assign({}, PP.stand, { lx: -.6, rx: .6, le: -1.2, re: -1.2 });
+function hold(p, tex, on, t) { if (!on) return; HELD.visible = true; HELD.material.map = tex; const h = wp(p.armL.hand).add(wp(p.armR.hand)).multiplyScalar(.5); const f = V(Math.sin(p.root.rotation.y), 0, Math.cos(p.root.rotation.y)); HELD.position.copy(h).add(f.multiplyScalar(.1)).add(V(0, .05, 0)); HELD.rotation.set(0, p.root.rotation.y, Math.sin(t * 2) * .05); HELD.scale.setScalar(p.root.scale.x * .72); }
+window.draw = function (t) {
+  // estado do cofre: aberto antes de 'trancar', fecha, reabre em 'abrir'
+  let door = 1.9; if (t > T.trancar) door = lerp(1.9, 0, sm(t, T.trancar, T.trancar + .8)); if (t > T.porque2) door = lerp(0, 1.9, sm(t, T.abrir - .2, T.abrir + .6)); if (t > T.corre) door = lerp(1.9, 0, sm(t, T.corre, T.corre + .8));
+  DOOR.rotation.y = door; WHEEL.rotation.z = t > T.trancar && t < T.trancar + 1 ? (t - T.trancar) * 6 : 0;
+  const locked = (t > T.ninguem && t < T.porque2) || t > T.corre + .6; CHAINS.forEach(c => { c.visible = locked; c.scale.setScalar(locked ? pop(t - (t < 30 ? T.ninguem : T.corre + .6), .3) : 1); });
+  LOCK.visible = locked; if (locked) { LOCK.position.set(VX, 2.2, VZ + .75); LOCK.scale.setScalar(1.0 * pop(t - (t < 30 ? T.ninguem : T.corre + .6) - .15, .3)); }
+  innerGlow.material.opacity = door > .3 ? .55 * (door / 1.9) : 0; doorL.intensity = door / 1.9 * 6;
+  SIGN.visible = t > T.ninguem; SIGN.scale.setScalar(t > T.ninguem ? pop(t - T.ninguem, .35) : 1);
+  BD.forEach((g, i) => { g.position.y = Math.sin(t * 2 + i) * .1; g.rotation.y = Math.sin(t * .8 + i) * .15; });
+  let bz = VZ - 1.5; if (t > T.corre) bz += sm(t, T.corre, T.ese) * 3.5; BIG.position.z = bz;
+  bulbs.forEach((b, i) => b.scale.setScalar(1 + .4 * Math.max(0, Math.sin(t * 5 + i))));
+  // relógio
+  const remain = Math.max(0, 5 * 86400 - t * 1800); const dd = Math.floor(remain / 86400), hh = Math.floor(remain % 86400 / 3600), mm = Math.floor(remain % 3600 / 60), ss = Math.floor(remain % 60);
+  paintClk(t > T.corre ? '00:00:0' + Math.max(0, Math.ceil(5 - (t - T.corre) * 2)) : `${dd}d ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, t > T.corre ? '#F87171' : '#4ADE80');
+  // fogos (abertura e corre)
+  FW.forEach((m, k) => { const per = 2.2, ph = k * .55; const on = t < T.se + .5 || IN(t, T.corre, T.ese + 1) || t > T.esqueci; m.visible = on; if (!on) return; const lt = ((t + ph) % per) / per; const c = V(-4 + k * 2.6, 7 + (k % 2) * 1.5, -8); m.material.opacity = 1 - lt; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, b = (i * 7 % 40) / 40 * Math.PI - Math.PI / 2; const r = easeOut(clamp(lt * 1.6)) * 1.8; tmp.position.set(c.x + Math.cos(a) * Math.cos(b) * r, c.y + Math.sin(b) * r - lt * lt * .8, c.z + Math.sin(a) * Math.cos(b) * r); tmp.scale.setScalar(1 - lt * .6); tmp.updateMatrix(); m.setMatrixAt(i, tmp.matrix); } m.instanceMatrix.needsUpdate = true; });
+  // personagens: esconder por padrão
+  [MOM, ...FR, JOAO, ANA, LUC, ...CROWD].forEach(p => p.root.visible = false); HELD.visible = false; PLATE.visible = false; CAL.visible = false; XB.visible = false; HEART.visible = false; KEY.visible = false; SWEAT.visible = false; WOW.visible = false; PORTAL.forEach(r => r.visible = false); NOTES.forEach(n => n.visible = false); INDOOR.visible = false;
+  NAR.root.visible = true; let np = PP.stand, ne = 'happy', nx = 0, nz = 1.6, ny = 0, walk = 0;
+  if (t < T.se) { NAR.root.visible = false; }
+  else if (t < T.porque) { const k = sm(t, T.se, T.se + 1.2); nx = lerp(-4, 0, k); nz = lerp(2.4, 1.6, k); ny = lerp(1.2, 0, k); np = k < 1 ? RUN : PP.shrug; walk = k < 1 ? 1 : 0; ne = 'shock'; SWEAT.visible = t > T.por - .3; SWEAT.position.copy(wp(NAR.head)).add(V(.25, .25, .1)); }
+  else if (t < T.ninguem) { np = PP.point; ny = -.6; ne = 'talk'; nx = 1.3; CAL.visible = IN(t, T.dia, T.trancar + .4); if (CAL.visible) { CAL.position.set(-1.3, 2.4, 1.2); CAL.scale.setScalar(pop(t - T.dia, .35)); CAL.rotation.y = .3; } }
+  else if (t < T.antes2) { ne = 'talk'; np = PP.arms; ny = 0; if (t < T.nem1) nx = 1.4;
+    if (t > T.nem1) { np = Object.assign({}, PP.point, { hy: 0 }); ny = 0; }
+    if (t > T.nem2) { FR.forEach((p, i) => { p.root.visible = true; p.root.rotation.y = 0; poseP(p, PP.shrug, 0, t); face(p, 'sad', t + i); p.root.scale.setScalar(pop(t - T.nem2 - i * .1, .3)); }); }
+    if (t > T.nem3) { MOM.root.visible = true; MOM.root.rotation.y = -.4; poseP(MOM, PP.phone, 0, t); face(MOM, 'angry', t); MOM.root.scale.setScalar(1.05 * pop(t - T.nem3, .3)); XB.visible = true; XB.position.copy(wp(MOM.head)).add(V(0, .4, 0)); XB.scale.setScalar(.6 * pop(t - T.nem3 - .15, .3)); } }
+  else if (t < T.porque2) { ne = 'talk'; np = t > T.curte ? PP.cheer : PP.arms; nx = 1.5; nz = 1.4; ny = -.35;
+    HEART.visible = IN(t, T.curte, T.curte + 1.2); if (HEART.visible) { HEART.position.set(.9, 2.6 + (t - T.curte) * .3, 1.8); HEART.scale.setScalar(.6 * pop(t - T.curte, .3)); }
+    const nOn = t > T.quero; if (nOn) NOTES.forEach((n, i) => { const t0 = T.quero + i * .14; const k = (t - t0) / 1.3; if (k < 0 || k > 1) return; n.visible = true; const a = i * 2.4; const st = V(Math.cos(a) * 3.5, 1 + (i % 4) * .6, 3.5 + Math.sin(a)); const en = V(VX + rr(-.3, .3) * 0, 2.2, VZ - .2); n.position.copy(st.lerp(en, easeOut(k))); n.position.y += Math.sin(k * Math.PI) * 1.2; n.rotation.set(t * 3 + i, t * 2, 0); n.scale.setScalar(1.9 - k * .9); });
+    if (t > T.letra) { NOTES[0].visible = true; } }
+  else if (t < T.joao) { ne = 'happy'; np = t > T.todo ? PP.cheer : PP.arms; if (t < T.todo) { nx = 1.7; ny = -.4; } if (t > T.todo) { PORTAL.forEach((r, i) => { r.visible = true; r.position.copy(wp(NAR.hips)).add(V(0, .2, -.1)); r.rotation.set(Math.PI / 2 + Math.sin(t + i) * .3, 0, t * (2 + i)); r.scale.setScalar(pop(t - T.todo - i * .08, .3) * (1 + .1 * Math.sin(t * 6 + i))); }); WOW.visible = true; WOW.position.copy(wp(NAR.head)).add(V(.4, .3, 0)); } }
+  else if (t < T.evoce) { NAR.root.visible = false;
+    const who = t < T.ana ? JOAO : t < T.lucas ? ANA : LUC; who.root.visible = true; who.root.position.set(0, 0, 1.4); who.root.rotation.y = 0; poseP(who, HOLDP, 0, t); face(who, 'happy', t);
+    hold(who, who === JOAO ? HTX.joao : who === ANA ? HTX.ana : HTX.lucas, true, t);
+    PLATE.visible = IN(t, T.arroz, T.ana); if (PLATE.visible) { PLATE.position.set(-.9, 1.9 + Math.sin(t * 2) * .05, 1.8); PLATE.rotation.set(.6, t * .6, 0); PLATE.scale.setScalar(1.4 * pop(t - T.arroz, .3)); }
+    if (t > T.foi && who === LUC) face(LUC, 'shock', t); }
+  else if (t < T.corre) { np = HOLDP; ne = 'talk'; }
+  else if (t < T.ese) { np = RUN; walk = 1; ne = 'shock'; nx = Math.sin(t * 2) * .8; }
+  else { // dentro do cofre
+    NAR.root.visible = t > T.eeu - .2; }
+  NAR.root.position.set(nx, 0, nz); NAR.root.rotation.y = ny; poseP(NAR, np, walk, t); face(NAR, ne, t);
+  if (IN(t, T.evoce, T.corre)) hold(NAR, HTX.you, true, t);
+  // interior
+  const inside = t >= T.ese; INP.forEach((p, i) => { p.root.visible = inside; if (inside) { const on = t > T.da; poseP(p, on && Math.sin(t * 6 + i) > -.2 ? WAVE : PP.stand, 0, t); face(p, on ? 'happy' : 'neutral', t + i); p.root.rotation.y = 0; } });
+  if (inside && t > T.eeu - .2) { NAR.root.position.set(IX + .3, 0, .6); NAR.root.rotation.y = 0; poseP(NAR, t > T.esqueci ? PP.shrug : WAVE, 0, t); face(NAR, t > T.esqueci + .3 ? 'shock' : 'happy', t); }
+  INDOOR.visible = inside && t > T.esqueci; if (INDOOR.visible) { INDOOR.position.set(lerp(-4.2, -2.6, sm(t, T.esqueci, T.esqueci + .6)), 2.2, 1.6); }
+  KEY.visible = t > T.esqueci + .7 && t < T.end + 3; if (KEY.visible) { KEY.position.set(VX + .6, .1, VZ + 1.1); KEY.scale.setScalar(.5 * pop(t - T.esqueci - .7, .3)); }
+  // câmera
+  let cp, tg; const nh = wp(NAR.head);
+  if (t < T.se) { const k = sm(t, 0, T.se); cp = L([0, 3.4, 13], [0, 4.0, 10.5], k); tg = V(0, 4.6, -2); }
+  else if (t < T.porque) { cp = V(1.2, 1.9, 6.6); tg = V(-.3, 1.35, 1.2); }
+  else if (t < T.trancar) { cp = V(-2.2, 2.4, 5.6); tg = V(-.4, 2.0, 0); }
+  else if (t < T.nem1) { const k = sm(t, T.trancar, T.nem1); cp = L([1.6, 2.4, 4.0], [0, 2.6, 5.4], k); tg = V(0, 2.2, -1.6); }
+  else if (t < T.nem2) { cp = nh.clone().add(V(.2, .05, 2.3)); tg = nh.clone().add(V(0, -.2, 0)); }
+  else if (t < T.antes2) { cp = V(0, 2.0, 8.4); tg = V(0, 1.3, .8); }
+  else if (t < T.curte) { const k = sm(t, T.antes2, T.curte); cp = L([4.5, 3.0, 7], [2.5, 2.6, 6.5], k); tg = V(0, 2.2, -1); }
+  else if (t < T.porque2) { const k = sm(t, T.curte, T.porque2); const a = lerp(-.25, .25, k); cp = V(Math.sin(a) * 5.4, 2.0, 1.6 + Math.cos(a) * 3.6); tg = V(0, 1.8, 1.0); }
+  else if (t < T.todo) { const k = sm(t, T.porque2, T.todo); cp = L([0, 2.6, 4.8], [0, 2.4, 2.6], k); tg = V(0, 2.2, -2); }
+  else if (t < T.joao) { const k = sm(t, T.todo, T.joao); cp = L([1.4, 1.9, 7.4], [-1.0, 1.9, 6.8], k); tg = V(0, 1.45, 1.6); }
+  else if (t < T.evoce) { const seg = t < T.ana ? 0 : t < T.lucas ? 1 : 2; const s = seg % 2 ? -1 : 1; cp = V(s * .7, 1.8, 5.6); tg = V(-.2 * s, 1.5, 1.4); }
+  else if (t < T.corre) { const k = sm(t, T.evoce, T.corre); cp = L([.6, 1.9, 5.8], [.3, 1.9, 5.2], k); tg = V(0, 1.5, 1.6); }
+  else if (t < T.ese) { const k = sm(t, T.corre, T.ese); cp = L([0, 2.2, 9], [0, 4.0, 7.5], k); tg = V(0, 4.2, -2); }
+  else { const k = sm(t, T.ese, 64.6); cp = L([IX + .2, 1.9, 4.6], [IX + .3, 1.9, 4.2], k); tg = V(IX, 1.6, -.5); }
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true);
+  sun.position.copy(tg).add(V(-8, 14, 10)); sun.target.position.copy(tg);
+  // HTML
+  const big = $('big'); let bh = null, b0 = 0, fs = 96;
+  if (t < T.se) { bh = 'ASSISTE ISSO<b>ANTES DE 2027 ⏳</b>'; fs = 100; }
+  
+  else if (IN(t, T.corre, T.ese)) { bh = 'CORRE!<b>2027 JÁ TÁ VINDO 🏃</b>'; b0 = T.corre; fs = 110; }
+  if (bh) { big.innerHTML = bh; big.style.fontSize = fs + 'px'; big.style.top = '1040px'; fixed(big, pop(t - b0, .3)); } else fixed(big, 0);
+  const t1 = $('t1'); t1.style.opacity = 0;
+  const tag = (txt, cls, on, t0, rot2 = -2, y = 330) => { if (!on) return; t1.textContent = txt; t1.className = 'o tag ' + cls; place(t1, true, 540, y, pop(t - t0, .3), rot2); };
+  tag('⏰ DEU TEMPO... POR POUCO!', 'orange', IN(t, T.se, T.porque), T.se);
+  tag('🔒 31/12: VÍDEO TRANCADO', 'red', IN(t, T.porque, T.ninguem), T.porque, 2);
+  tag('🚫 NINGUÉM ASSISTE ATÉ 2027', 'dark', IN(t, T.ninguem, T.nem1), T.ninguem);
+  tag('👉 NEM VOCÊ', 'white', IN(t, T.nem1, T.nem2), T.nem1, 2);
+  tag('👥 NEM SEUS AMIGOS', 'purple', IN(t, T.nem2, T.nem3), T.nem2);
+  tag('👩 NEM A MINHA MÃE', 'red', IN(t, T.nem3, T.antes2), T.nem3, 2);
+  tag('💬 QUERO 2.000 COMENTÁRIOS', 'dark', IN(t, T.antes2, T.curte), T.antes2); tag('❤️ CURTE + 💬 COMENTA', 'red', IN(t, T.curte, T.letra), T.curte);
+  tag('🔤 UMA LETRA', 'white', IN(t, T.letra, T.emoji), T.letra, 2);
+  tag('😂 UM EMOJI', 'blue', IN(t, T.emoji, T.almocou), T.emoji);
+  tag('🍛 O QUE VOCÊ ALMOÇOU?', 'orange', IN(t, T.almocou, T.porque2), T.almocou, 2);
+  tag('📼 SEU COMENTÁRIO DE 2026', 'blue', IN(t, T.porque2, T.todo), T.porque2);
+  tag('🌀 VIAJOU NO TEMPO!', 'purple', IN(t, T.todo, T.joao), T.todo, 2);
+  tag('✍️ E VOCÊ? O QUE DIRIA PRA 2027?', 'white small', IN(t, T.evoce, T.corre), T.evoce);
+  tag('👋 DÁ UM OI PRA ELES', 'blue', IN(t, T.ese, T.eeu), T.ese);
+  tag('🔑 ESQUECI A CHAVE LÁ FORA', 'red', IN(t, T.eeu, T.end), T.eeu, 2);
+  const cOn = IN(t, T.quero, T.porque2) || IN(t, T.lucas, T.evoce); fixed($('cnt'), cOn ? 1 : 0);
+  let nc = 0; if (t > T.quero && t < T.porque2) nc = Math.floor(sm(t, T.quero, T.porque2) * 296); if (t >= T.lucas) nc = t < T.foi ? 1000 : Math.min(1012, 1000 + Math.floor((t - T.foi) * 30)); $('cn').textContent = nc.toLocaleString('pt-BR');
+  const cm = IN(t, T.joao, T.evoce); if (cm) { const seg = t < T.ana ? 0 : t < T.lucas ? 1 : 2; const D = [['joão', 'arroz, feijão e ovo 🍳'], ['ana', 'espero que você tenha passado em matemática 📐'], ['lucas', t > T.foi ? 'PRIMEIRO! 🥇 (foi o 1.012º 😅)' : 'PRIMEIRO! 🥇']][seg]; $('cu').textContent = D[0]; $('cc').textContent = D[1]; $('cc').style.fontSize = D[1].length > 30 ? '44px' : '58px'; const t0 = [T.joao, T.ana, T.lucas][seg]; fixed($('cmt'), pop(t - t0, .3)); } else fixed($('cmt'), 0);
+  fixed($('final'), t >= T.end ? pop(t - T.end, .35) : 0);
+  $('wm').style.opacity = 1;
+  let wTxt = null, wSt = 0; for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .25) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap');
+  if (wTxt && t < T.end) { cap2.textContent = wTxt.toUpperCase().replace(/[,!?:…"“”]/g, '').replace(/\.$/, ''); cap2.className = 'o stroke' + (HL.test(wTxt.replace(/[,!?.]$/g, '')) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
