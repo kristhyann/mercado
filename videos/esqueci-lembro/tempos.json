@@ -1,0 +1,210 @@
+{
+"duration": 14.0,
+"sentences": [
+{
+"text": "Você já parou pra pensar que quando você esquece algo, o seu cérebro lembra que esqueceu?",
+"words": [
+{
+"w": "Você",
+"start": 0.0,
+"end": 0.3
+},
+{
+"w": "já",
+"start": 0.3,
+"end": 0.5
+},
+{
+"w": "parou",
+"start": 0.5,
+"end": 0.86
+},
+{
+"w": "pra",
+"start": 0.86,
+"end": 0.98
+},
+{
+"w": "pensar",
+"start": 0.98,
+"end": 1.32
+},
+{
+"w": "que",
+"start": 1.32,
+"end": 1.56
+},
+{
+"w": "quando",
+"start": 1.56,
+"end": 1.76
+},
+{
+"w": "você",
+"start": 1.76,
+"end": 2.04
+},
+{
+"w": "esquece",
+"start": 2.04,
+"end": 2.62
+},
+{
+"w": "algo,",
+"start": 2.62,
+"end": 3.2
+},
+{
+"w": "o",
+"start": 3.2,
+"end": 3.26
+},
+{
+"w": "seu",
+"start": 3.26,
+"end": 3.36
+},
+{
+"w": "cérebro",
+"start": 3.36,
+"end": 3.76
+},
+{
+"w": "lembra",
+"start": 3.76,
+"end": 4.2
+},
+{
+"w": "que",
+"start": 4.2,
+"end": 4.3
+},
+{
+"w": "esqueceu?",
+"start": 4.3,
+"end": 5.0
+}
+]
+},
+{
+"text": "Tipo, se foi ele que esqueceu, como ele lembra que esqueceu, mas não lembra do que esqueceu?",
+"words": [
+{
+"w": "Tipo,",
+"start": 5.16,
+"end": 5.66
+},
+{
+"w": "se",
+"start": 5.66,
+"end": 5.76
+},
+{
+"w": "foi",
+"start": 5.76,
+"end": 5.98
+},
+{
+"w": "ele",
+"start": 5.98,
+"end": 6.24
+},
+{
+"w": "que",
+"start": 6.24,
+"end": 6.38
+},
+{
+"w": "esqueceu,",
+"start": 6.38,
+"end": 7.14
+},
+{
+"w": "como",
+"start": 7.14,
+"end": 7.3
+},
+{
+"w": "ele",
+"start": 7.3,
+"end": 7.44
+},
+{
+"w": "lembra",
+"start": 7.44,
+"end": 7.9
+},
+{
+"w": "que",
+"start": 7.9,
+"end": 8.0
+},
+{
+"w": "esqueceu,",
+"start": 8.0,
+"end": 8.58
+},
+{
+"w": "mas",
+"start": 8.58,
+"end": 8.68
+},
+{
+"w": "não",
+"start": 8.68,
+"end": 8.84
+},
+{
+"w": "lembra",
+"start": 8.84,
+"end": 9.26
+},
+{
+"w": "do",
+"start": 9.26,
+"end": 9.36
+},
+{
+"w": "que",
+"start": 9.36,
+"end": 9.6
+},
+{
+"w": "esqueceu?",
+"start": 9.6,
+"end": 10.3
+}
+]
+},
+{
+"text": "Isso não faz sentido nenhum!",
+"words": [
+{
+"w": "Isso",
+"start": 10.48,
+"end": 10.66
+},
+{
+"w": "não",
+"start": 10.66,
+"end": 10.8
+},
+{
+"w": "faz",
+"start": 10.8,
+"end": 10.96
+},
+{
+"w": "sentido",
+"start": 10.96,
+"end": 11.3
+},
+{
+"w": "nenhum!",
+"start": 11.3,
+"end": 12.0
+}
+]
+}
+]
+}

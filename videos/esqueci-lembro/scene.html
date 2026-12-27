@@ -1,0 +1,175 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;opacity:0}
+#wm{left:40px;top:60px;opacity:.9;font-weight:900;font-size:40px;color:#fff;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#tag{left:0;top:190px;width:1080px;text-align:center}
+#tag span{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:54px;padding:12px 34px;border-radius:40px;border:6px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+#cap{left:40px;width:1000px;top:1380px;text-align:center;font-weight:900;font-size:104px;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap.hl{color:#FFD43B}
+#cap.rd{color:#FF5A5F}
+#final{left:60px;width:960px;top:640px;text-align:center}
+#final div{background:#fff;color:#111;font-weight:900;font-size:76px;line-height:1.15;padding:40px;border:10px solid #111;border-radius:46px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#E11D48}
+#final small{display:block;font-size:56px;margin-top:14px}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+</style></head><body>
+<div id="wm" class="o">@olhaso_3D</div>
+<div id="tag" class="o"><span id="tagt"></span></div>
+<div id="cap" class="o"></div>
+<div id="final" class="o"><div>Já aconteceu<br>com você? 🤔<br><em>Comenta aí! 👇</em><small>Segue 👉 @olhaso_3D</small></div></div>
+<div id="flash" class="o"></div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face, mixP } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json(); window.DURATION = TP.duration;
+const ALL = TP.sentences.flatMap(s => s.words);
+const WA = (re, after = 0) => ALL.find(w => w.start >= after && re.test(w.w)).start;
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .05, 200);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (p = scene) => { const g = new THREE.Group(); p.add(g); return g; };
+const MAT = (c, r = .7, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const GLOW = (c, i = 1.6) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i });
+const add = (geo, mat, x, y, z, p = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
+const box = (w, h, d, c, x, y, z, p) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const cyl = (a, b, h, c, x, y, z, p, s = 12) => add(new THREE.CylinderGeometry(a, b, h, s), c, x, y, z, p);
+const sph = (r, c, x, y, z, p, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, p);
+const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { g }; return t; };
+const emo = (e, s, p = scene) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(160, 160, g => { g.font = "120px 'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 92); }), transparent: true, depthWrite: false })); sp.scale.setScalar(s); p.add(sp); return sp; };
+const lbl = (t, bg, fg, w = 512, h = 160, fs = 80) => canvasTex(w, h, g => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12); g.fillStyle = fg; g.font = `900 ${fs}px P,'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 5); });
+const plane = (tex, w, h, x, y, z, p = scene) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); m.position.set(x, y, z); p.add(m); return m; };
+const ramp = (t, a, d) => clamp((t - a) / d);
+// tempos
+const T = { esq: WA(/esquece$/), algo: WA(/algo/), cer: WA(/cérebro/), tipo: WA(/Tipo/), como: WA(/como/), mas: WA(/mas/), isso: WA(/Isso/), fim: 11.9 };
+const EV = [{ t: T.algo + .1, type: 'puf' }, { t: T.cer - .1, type: 'whoosh' }, { t: T.cer + .6, type: 'buzz' }, { t: T.tipo - .1, type: 'whoosh' }, { t: T.mas - .1, type: 'whoosh' }, { t: T.mas + .5, type: 'puf' }, { t: T.isso - .1, type: 'boing' }, { t: T.fim + .1, type: 'pop' }];
+// luz
+scene.add(new THREE.HemisphereLight(0xFFF4FF, 0x50407A, 1.2));
+const sun = new THREE.DirectionalLight(0xFFF1DE, 2.2); sun.position.set(3, 8, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); sun.shadow.bias = -.0005; scene.add(sun); scene.add(sun.target);
+const bgTex = (a, b) => canvasTex(4, 256, (g) => { const r = g.createLinearGradient(0, 0, 0, 256); r.addColorStop(0, a); r.addColorStop(1, b); g.fillStyle = r; g.fillRect(0, 0, 4, 256); });
+const BG = { room: bgTex('#5EEAD4', '#A78BFA'), head: bgTex('#1E1B4B', '#312E81'), int: bgTex('#111827', '#1F2937'), arq: bgTex('#7C2D12', '#F59E0B') };
+// ===== QUARTO (0,0,0)
+const ROOM = grp(); ROOM.position.set(0, 0, 0);
+box(10, .2, 8, MAT(0xF5D0A9, .8), 0, -.1, 0, ROOM); box(10, 6, .2, MAT(0x7DD3FC, .9), 0, 3, -3, ROOM); box(.2, 6, 8, MAT(0xA5B4FC, .9), -4, 3, 0, ROOM);
+const poster = plane(lbl('NÃO ESQUECER!', '#FDE047', '#111', 512, 160, 62), 1.6, .5, 1.6, 2.6, -2.88, ROOM);
+for (let i = 0; i < 4; i++) { const n = plane(lbl(['???', 'LEITE', 'CHAVE', '???'][i], ['#FBCFE8', '#BBF7D0', '#FED7AA', '#BFDBFE'][i], '#111', 256, 256, 70), .5, .5, -1.8 + i * .55, 2.4 + (i % 2) * .4, -2.88, ROOM); n.rotation.z = (i - 1.5) * .1; }
+box(1.6, .9, .8, MAT(0x8B5CF6), -2.6, .45, -2.3, ROOM); box(.5, .7, .5, MAT(0x92400E), 2.6, .35, -2.5, ROOM);
+const GUY = buildPerson({ shirt: 0xF97316, pants: 0x15803D, skin: 0x8D5524, hair: 0x1A1A1A, hairStyle: 'short' }); scene.add(GUY.root); GUY.root.scale.setScalar(1.15);
+const qm = emo('❓', .55); const bubble = grp(); const bub = sph(.55, MAT(0xFFFFFF, .5), 0, 0, 0, bubble, 2); bub.scale.set(1.3, 1, .5); [[-.5, -.7, .16], [-.75, -1.0, .1]].forEach(([x, y, r]) => sph(r, MAT(0xFFFFFF), x, y, 0, bubble, 1));
+const ALGO = grp(bubble); box(.45, .32, .32, MAT(0xD6A15A), 0, 0, .25, ALGO); const al = plane(lbl('ALGO', '#FDE68A', '#111', 256, 128, 70), .36, .16, 0, 0, .42, ALGO);
+const PIX = []; for (let i = 0; i < 24; i++) { const p = box(.07, .07, .07, MAT(0xD6A15A), 0, 0, 0, scene); p.visible = false; PIX.push({ p, d: V(Math.random() - .5, Math.random() * .8, Math.random() - .5).normalize() }); }
+// ===== CÉREBRO personagem
+const brainTex = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#F9A8D4'; g.fillRect(0, 0, w, h); g.strokeStyle = '#E879B5'; g.lineWidth = 9; g.lineCap = 'round'; for (let i = 0; i < 46; i++) { g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let j = 0; j < 5; j++) { const nx = x + (Math.random() - .5) * 70, ny = y + (Math.random() - .5) * 50; g.quadraticCurveTo(x + (Math.random() - .5) * 60, y + (Math.random() - .5) * 60, nx, ny); x = nx; y = ny; } g.stroke(); } });
+function brain() {
+  const root = new THREE.Group(); const body = grp(root); body.position.y = 1.05;
+  const pink = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .6 });
+  for (const s of [-1, 1]) { const h = sph(.42, pink, s * .2, 0, 0, body, 2); h.scale.set(.9, 1, 1.15); }
+  const eyes = [-1, 1].map(s => { const g = grp(body); g.position.set(s * .17, .02, .46); sph(.12, MAT(0xFFFFFF, .3), 0, 0, 0, g, 2); const pu = sph(.055, MAT(0x111111, .2), 0, 0, .09, g, 1); return { g, pu }; });
+  const mouth = add(new THREE.TorusGeometry(.08, .02, 5, 12, Math.PI), MAT(0x7F1D1D), 0, -.2, .47, body); mouth.rotation.z = Math.PI;
+  const mo = sph(.07, MAT(0x7F1D1D), 0, -.22, .46, body, 1); mo.scale.z = .4; mo.visible = false;
+  const arms = [-1, 1].map(s => { const p = grp(body); p.position.set(s * .5, -.15, 0); cyl(.045, .04, .45, MAT(0xF9A8D4), 0, -.22, 0, p, 6); sph(.09, MAT(0xFFFFFF, .5), 0, -.47, 0, p, 1); p.rotation.z = s * .4; return p; });
+  const legs = [-1, 1].map(s => { const p = grp(body); p.position.set(s * .16, -.4, 0); cyl(.05, .045, .45, MAT(0xF9A8D4), 0, -.22, 0, p, 6); box(.16, .1, .26, MAT(0x2563EB), 0, -.47, .05, p); return p; });
+  return { root, body, eyes, mouth, mo, arms, legs };
+}
+const BR = brain(); scene.add(BR.root);
+// ===== CABEÇA / SALA DE CONTROLE (30,0,0)
+const HEAD = grp(); HEAD.position.set(30, 0, 0);
+box(8, .2, 6, MAT(0x4C1D95, .8), 0, -.1, 0, HEAD); box(8, 6, .2, MAT(0x5B21B6, .9), 0, 3, -2.6, HEAD);
+const SCR = []; for (let i = 0; i < 3; i++) SCR.push(plane(lbl('', '#0F172A', '#fff'), 1.2, .7, -1.4 + i * 1.4, 2.2, -2.48, HEAD));
+const alarmTex = lbl('⚠️ ESQUECEU ALGO!', '#DC2626', '#fff', 1024, 256, 110); const okTex = lbl('MEMÓRIA OK ✅', '#16A34A', '#fff', 1024, 256, 110);
+const bigScr = plane(okTex, 3.0, .75, 0, 3.4, -2.48, HEAD);
+box(4, .9, 1, MAT(0x334155, .5), 0, .45, -1.4, HEAD); for (let i = 0; i < 8; i++) sph(.07, GLOW([0xEF4444, 0x22C55E, 0xFACC15, 0x3B82F6][i % 4], 1.5), -1.5 + i * .42, .95, -1.1, HEAD, 0);
+const siren = sph(.25, GLOW(0xEF4444, 0), 2.6, 3.3, -2.3, HEAD, 1); const sirL = new THREE.PointLight(0xFF3030, 0, 10); sirL.position.set(2.6, 3.3, -1.5); HEAD.add(sirL);
+// ===== INTERROGATÓRIO (60,0,0)
+const INT = grp(); INT.position.set(60, 0, 0);
+box(8, .2, 6, MAT(0x374151, .9), 0, -.1, 0, INT); box(8, 6, .2, MAT(0x4B5563, .9), 0, 3, -2.6, INT);
+box(2.2, .1, 1.1, MAT(0x78350F), 0, .9, 0, INT); for (const [x, z] of [[-1, -.45], [1, -.45], [-1, .45], [1, .45]]) box(.08, .9, .08, MAT(0x451A03), x, .45, z, INT);
+const lamp = grp(INT); lamp.position.set(0, 3.4, 0); add(new THREE.ConeGeometry(.45, .4, 16, 1, true), MAT(0x111827, .5, { side: THREE.DoubleSide }), 0, 0, 0, lamp); cyl(.01, .01, 2.6, MAT(0x111111), 0, 1.3, 0, lamp, 4);
+const spot = new THREE.SpotLight(0xFFF3C4, 40, 8, .6, .4); spot.position.set(0, 3.3, 0); INT.add(spot); spot.target.position.set(0, 0, 0); INT.add(spot.target);
+const beam = add(new THREE.ConeGeometry(1.6, 3.2, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xFFF3C4, transparent: true, opacity: .08, depthWrite: false, side: THREE.DoubleSide }), 0, 1.75, 0, INT); beam.castShadow = false;
+const folder = grp(INT); folder.position.set(.3, .96, .1); box(.7, .03, .5, MAT(0xFCD34D), 0, 0, 0, folder); const fl = plane(lbl('???', '#FCD34D', '#111', 256, 160, 90), .5, .3, 0, .02, 0, folder); fl.rotation.x = -Math.PI / 2;
+const MAG = grp(); add(new THREE.TorusGeometry(.16, .025, 6, 20), MAT(0x111827), 0, 0, 0, MAG); add(new THREE.CircleGeometry(.15, 20), new THREE.MeshStandardMaterial({ color: 0xBFE9FF, transparent: true, opacity: .4 }), 0, 0, 0, MAG); cyl(.025, .025, .3, MAT(0x78350F), 0, -.3, 0, MAG, 6);
+GUY.armR.hand.add(MAG); MAG.position.set(0, -.18, .05); MAG.visible = false;
+const hat = grp(GUY.head); cyl(.24, .24, .03, MAT(0x6B4F2A), 0, .14, 0, hat, 16); cyl(.15, .17, .16, MAT(0x6B4F2A), 0, .22, 0, hat, 16); hat.visible = false;
+// ===== ARQUIVO (90,0,0)
+const ARQ = grp(); ARQ.position.set(90, 0, 0);
+box(8, .2, 6, MAT(0xFDBA74, .8), 0, -.1, 0, ARQ); box(8, 6, .2, MAT(0xFB923C, .9), 0, 3, -2.6, ARQ);
+const sign = plane(lbl('MEMÓRIAS 🗂️', '#fff', '#111', 768, 180, 100), 2.4, .56, 0, 4.2, -2.48, ARQ);
+const CAB = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 4; r++) { const g = grp(ARQ); g.position.set(-1.3 + c * 1.3, .45 + r * .82, -2.1); box(1.2, .78, .9, MAT(0x64748B, .5, { metalness: .3 }), 0, 0, 0, g); const d = grp(g); box(1.1, .66, .05, MAT(0x94A3B8, .4, { metalness: .3 }), 0, 0, .47, d); box(.3, .06, .06, MAT(0x1E293B), 0, .1, .51, d); plane(lbl(['FÉRIAS', 'SENHA', 'NOMES', 'CHAVE', 'ANIVER', '??????', 'CONTAS', 'MÚSICA', 'PROVA', 'RECEITA', 'FILMES', 'ROSTO'][c * 4 + r], '#fff', '#111', 256, 96, 50), .5, .18, 0, -.12, .5, d); CAB.push({ g, d, hero: c === 1 && r === 1 }); }
+const DUST = []; for (let i = 0; i < 12; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xD6D3D1, transparent: true, opacity: 0, depthWrite: false })); scene.add(s); DUST.push(s); }
+const ARQQ = [emo('❓', .5), emo('❓', .4), emo('❓', .45)];
+// ===== FINAL (gira) estrelas
+const STARS = [0, 1, 2, 3, 4].map(() => emo('💫', .4)); const swirl = emo('😵‍💫', .6);
+// ===== legenda e tags
+const TAGS = [[0, '🤔 JÁ PAROU PRA PENSAR?'], [T.esq - .2, '📦 VOCÊ ESQUECE ALGO...'], [T.cer - .1, '🧠 ELE LEMBRA QUE ESQUECEU!'], [T.tipo, '🕵️ SE FOI ELE QUE ESQUECEU...'], [T.como, '❓ COMO ELE LEMBRA?'], [T.mas, '🗂️ MAS NÃO LEMBRA O QUÊ!'], [T.isso, '🤯 NÃO FAZ SENTIDO!']];
+const $ = id => document.getElementById(id);
+const HL = /esquece|algo|cérebro|lembra|esqueceu|sentido|nenhum/i;
+let lastTag = '';
+const HANDS = Object.assign({}, PP.stand, { lx: -2.7, lz: -.55, le: -2.1, rx: -2.7, rz: .55, re: -2.1, hx: -.15 });
+const SCRATCH = Object.assign({}, PP.stand, { rx: -2.6, rz: .5, re: -2.0, hx: .1, hz: .12 });
+const INSPECT = Object.assign({}, PP.stand, { rx: -1.3, rz: -.1, re: -.6, lean: .25, hx: .25 });
+window.draw = function (t) {
+  let set = 'room'; if (t >= T.cer - .1) set = 'head'; if (t >= T.tipo - .1) set = 'int'; if (t >= T.mas - .1) set = 'arq'; if (t >= T.isso - .1) set = 'room';
+  scene.background = BG[set === 'room' ? 'room' : set];
+  GUY.root.visible = set === 'room' || set === 'int'; hat.visible = MAG.visible = set === 'int'; qm.visible = false; bubble.visible = false; PIX.forEach(p => p.p.visible = false);
+  let cp, ct;
+  // brain base
+  BR.mo.visible = false; BR.mouth.visible = true; BR.body.rotation.set(0, 0, 0); BR.root.rotation.set(0, 0, 0); BR.arms[0].rotation.set(0, 0, .4); BR.arms[1].rotation.set(0, 0, -.4); BR.legs.forEach(l => l.rotation.set(0, 0, 0)); BR.eyes.forEach(e => { e.g.scale.setScalar(1); e.pu.position.set(0, 0, .09); });
+  BR.root.visible = set !== 'room' || t > T.isso;
+  STARS.forEach(s => s.visible = false); swirl.visible = false;
+  if (set === 'room' && t < T.cer) {
+    GUY.root.position.set(0, 0, 0); GUY.root.rotation.y = 0;
+    const scr = t > T.esq; poseP(GUY, scr ? mixP(PP.stand, SCRATCH, .6 + Math.sin(t * 12) * .2) : mixP(PP.think, PP.stand, 0), 0, t); face(GUY, scr ? 'shock' : 'neutral', t);
+    qm.visible = true; qm.position.set(.55, 2.55 + Math.sin(t * 4) * .05, 0); qm.scale.setScalar(.55 * pop(t - .2, .3));
+    const kb = t - (T.esq - .5); bubble.visible = kb > 0; bubble.position.set(-.75, 2.75, .3); bubble.scale.setScalar(.72 * pop(kb, .3)); ALGO.visible = t < T.algo + .2; ALGO.rotation.y = Math.sin(t * 3) * .3;
+    const kp = t - T.algo - .2; PIX.forEach((p, i) => { p.p.visible = kp > 0 && kp < .9; if (p.p.visible) { p.p.position.copy(V(-.75, 2.75, .5)).addScaledVector(p.d, kp * 1.6); p.p.scale.setScalar(1 - kp); } });
+    const k = ramp(t, 0, T.cer); cp = V(lerp(.8, .1, ease(k)), lerp(1.9, 2.2, ease(k)), lerp(6.4, 4.4, ease(k))); ct = V(-.2, lerp(1.6, 2.1, ease(k)), 0);
+  } else if (set === 'head') {
+    BR.root.position.set(30, 0, 0); const k2 = t - T.cer; const alarm = k2 > .5;
+    bigScr.material.map = alarm && Math.sin(t * 14) > -.3 ? alarmTex : okTex; siren.material.emissiveIntensity = alarm ? 1 + Math.sin(t * 16) : 0; sirL.intensity = alarm ? 15 * (.5 + .5 * Math.sin(t * 16)) : 0;
+    const jump = alarm ? Math.abs(Math.sin(k2 * 7)) * .25 * (1 - ramp(k2, 1.4, .4)) : 0; BR.root.position.y = jump; BR.arms[0].rotation.z = alarm ? 2.6 : .4; BR.arms[1].rotation.z = alarm ? -2.6 : -.4; BR.mo.visible = alarm; BR.mouth.visible = !alarm; BR.eyes.forEach(e => e.g.scale.setScalar(alarm ? 1.25 : 1));
+    BR.root.rotation.y = alarm ? 0 : Math.PI * .9 * (1 - ramp(k2, .2, .3));
+    cp = V(30 + lerp(1.2, .3, ease(ramp(k2, 0, 1.5))), lerp(2.6, 2.0, ease(ramp(k2, 0, 1.5))), lerp(7.5, 5.4, ease(ramp(k2, 0, 1.5)))); ct = V(30, lerp(2.4, 1.8, ease(ramp(k2, 0, 1.5))), -.5);
+  } else if (set === 'int') {
+    const k3 = t - T.tipo; BR.root.position.set(60 + .6, 0, .9); BR.root.rotation.y = -.5; BR.eyes.forEach(e => { e.pu.position.x = Math.sin(t * 5) * .03; });
+    BR.arms[0].rotation.z = .8 + Math.sin(t * 9) * .1; BR.arms[1].rotation.z = -.8; BR.body.position.y = 1.05 + Math.sin(t * 20) * .01;
+    GUY.root.position.set(60 - .6, 0, .9); GUY.root.rotation.y = .9; poseP(GUY, mixP(INSPECT, PP.point, t > T.como ? .5 + .5 * Math.sin(t * 6) * 0 : 0), 0, t); face(GUY, t > T.como ? 'talk' : 'angry', t);
+    if (t < T.como) { cp = V(60, 2.0, 6.4); ct = V(60, 1.4, .6); } else { cp = V(60 + 1.2, 1.7, 4.8); ct = V(60 + .45, 1.3, .8); }
+    cp.x += Math.sin(t * 2) * .05;
+  } else if (set === 'arq') {
+    const k4 = t - T.mas; BR.root.position.set(90 + .85, 0, -.9); BR.root.rotation.y = Math.PI + .6;
+    const hero = CAB.find(c => c.hero); const op = easeOut(ramp(k4, .2, .4)); hero.d.position.z = op * .7; BR.arms.forEach(a => a.rotation.x = -1.4 * (1 - ramp(k4, .5, .3)));
+    DUST.forEach((d, i) => { const kd = k4 - .5 - i * .03; d.visible = kd > 0 && kd < 1.2; if (d.visible) { d.position.set(90 + (Math.random() - .5) * 0 + Math.sin(i * 2) * .5 * kd, 1.27 + kd * .4 + Math.cos(i) * .2, -1.2 + kd * .5); d.scale.setScalar(.3 + kd * .6); d.material.opacity = .6 * (1 - kd / 1.2); } });
+    ARQQ.forEach((q, i) => { q.visible = k4 > .7 + i * .2; q.position.set(90 - .5 + i * .5, 2.3 + i * .15 + Math.sin(t * 4 + i) * .06, -.3); q.scale.setScalar(.45 * pop(k4 - .7 - i * .2, .3)); });
+    if (k4 > .9) { BR.root.rotation.y = lerp(Math.PI + .6, .2, easeOut(ramp(k4, .9, .4))); BR.mo.visible = true; BR.mouth.visible = false; BR.arms[0].rotation.z = 1.6; BR.arms[1].rotation.z = -1.6; }
+    cp = V(90 + lerp(1.0, .6, ease(ramp(k4, 0, 1.8))), 2.1, lerp(5.4, 4.6, ease(ramp(k4, 0, 1.8)))); ct = V(90 + .3, 1.45, -1.2);
+  } else {
+    const k5 = t - T.isso; GUY.root.position.set(-.5, 0, 0); GUY.root.rotation.y = .25; poseP(GUY, HANDS, 0, t); face(GUY, 'shock', t); GUY.head.rotation.z = Math.sin(t * 9) * .06;
+    BR.root.position.set(.6, 0, .4); BR.root.rotation.y = t * 6; BR.mo.visible = true; BR.mouth.visible = false;
+    STARS.forEach((s, i) => { s.visible = true; const a = t * 4 + i * 1.26; s.position.set(.6 + Math.cos(a) * .5, 1.85, .4 + Math.sin(a) * .5); });
+    cp = V(lerp(.3, .05, ease(ramp(k5, 0, 1))), 1.9, lerp(6.4, 5.7, ease(ramp(k5, 0, 1)))); ct = V(.05, 1.5, 0);
+    if (t > T.fim) { cp = V(0, 2.2, 7.2); ct = V(0, 1.6, 0); }
+  }
+  cam.position.copy(cp); cam.lookAt(ct); sun.target.position.copy(ct); sun.position.copy(ct).add(V(3, 8, 6));
+  // HTML
+  let tg = ''; for (const [a, s] of TAGS) if (t >= a) tg = s; const tagEl = $('tag'); if (tg !== lastTag) { $('tagt').textContent = tg; lastTag = tg; tagEl.dataset.t = t; }
+  let t0 = 0; for (const [a] of TAGS) if (t >= a) t0 = a; tagEl.style.opacity = t < T.fim ? 1 : 0; tagEl.style.transform = `scale(${pop(t - t0, .25)})`; $('tagt').style.fontSize = tg.length > 30 ? '46px' : '54px';
+  let w = null; for (const x of ALL) if (t >= x.start - .03 && t < x.end + .15) w = x;
+  const cap = $('cap'); if (w && t < T.fim) { cap.textContent = w.w.toUpperCase().replace(/[,!?.]/g, ''); cap.className = 'o' + (/^isso|^não|faz|sentido|nenhum/i.test(w.w) && t > T.isso ? ' rd' : HL.test(w.w) ? ' hl' : ''); const k = t - w.start; cap.style.opacity = 1; cap.style.transform = `scale(${k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1})`; } else cap.style.opacity = 0;
+  const fin = $('final'); fin.style.opacity = t > T.fim ? 1 : 0; fin.style.transform = `scale(${pop(t - T.fim, .35)})`;
+  let fl = 0; for (const a of [T.cer - .1, T.tipo - .1, T.mas - .1, T.isso - .1]) { const d = t - a; if (d >= 0 && d < .2) fl = (1 - d / .2) * .5; } $('flash').style.opacity = fl;
+  $('wm').style.opacity = .9;
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV; window.ready = true;
+</script></body></html>
