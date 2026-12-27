@@ -1,0 +1,304 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;opacity:0}
+#wm{left:40px;top:60px;opacity:.9;font-weight:900;font-size:40px;color:#fff;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#tag{left:0;top:190px;width:1080px;text-align:center}
+#tag span{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:54px;padding:12px 34px;border-radius:40px;border:6px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+#num{left:0;width:1080px;top:330px;text-align:center;color:#fff;font-weight:900}
+#num b{display:block;font-size:170px;line-height:1;-webkit-text-stroke:16px #111;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.35)}
+#num i{font-style:normal;display:inline-block;font-size:52px;background:#111;padding:6px 28px;border-radius:30px;margin-top:10px}
+#goal{left:90px;width:900px;top:340px}
+.gb{background:#fff;border:7px solid #111;border-radius:30px;padding:16px 26px;margin-bottom:22px;box-shadow:0 10px 0 #111}
+.gb p{margin:0 0 8px;font-weight:900;font-size:44px;color:#111;display:flex;justify-content:space-between}
+.gb .bar{height:40px;background:#E5E7EB;border:5px solid #111;border-radius:22px;overflow:hidden}
+.gb .bar div{height:100%;width:0}
+#cap{left:40px;width:1000px;top:1400px;text-align:center;font-weight:900;font-size:104px;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap.hl{color:#FFD43B}
+#final{left:60px;width:960px;top:620px;text-align:center}
+#final div{background:#fff;color:#111;font-weight:900;font-size:72px;line-height:1.15;padding:40px;border:10px solid #111;border-radius:46px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#E11D48}
+#final small{display:block;font-size:54px;margin-top:16px;color:#16A34A}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+</style></head><body>
+<div id="wm" class="o">@olhaso_3D</div>
+<div id="tag" class="o"><span id="tagt"></span></div>
+<div id="num" class="o"><b id="numb">0</b><i id="numi"></i></div>
+<div id="goal" class="o">
+  <div class="gb"><p><span>▶️ YouTube</span><span id="g1">8.038 / 10 MIL</span></p><div class="bar"><div id="b1" style="background:#EF4444"></div></div></div>
+  <div class="gb"><p><span>📸 Instagram</span><span id="g2">4.903 / 10 MIL</span></p><div class="bar"><div id="b2" style="background:linear-gradient(90deg,#8B5CF6,#EC4899,#F59E0B)"></div></div></div>
+</div>
+<div id="cap" class="o"></div>
+<div id="final" class="o"><div>Isso é só o<br>começo! 🚀<br><em>De qual cidade você assiste? 👇</em><small>Segue 👉 @olhaso_3D</small></div></div>
+<div id="flash" class="o"></div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop } from '/_kit/kit.js';
+import { buildPerson, PP, poseP, face, mixP } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json(); window.DURATION = TP.duration;
+const ALL = TP.sentences.flatMap(s => s.words);
+const WA = (re, after = 0) => ALL.find(w => w.start >= after && re.test(w.w)).start;
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(42, W / H, .05, 300);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (p = scene) => { const g = new THREE.Group(); p.add(g); return g; };
+const MAT = (c, r = .7, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const GLOW = (c, i = 1.4) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i });
+const add = (geo, mat, x, y, z, p = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
+const box = (w, h, d, c, x, y, z, p) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const cyl = (a, b, h, c, x, y, z, p, s = 12) => add(new THREE.CylinderGeometry(a, b, h, s), c, x, y, z, p);
+const sph = (r, c, x, y, z, p, d = 1) => add(new THREE.IcosahedronGeometry(r, d), c, x, y, z, p);
+const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const emo = (e, s, p = scene) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(160, 160, g => { g.font = "120px 'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 92); }), transparent: true, depthWrite: false })); sp.scale.setScalar(s); p.add(sp); return sp; };
+const lbl = (t, bg, fg, w = 512, h = 160, fs = 80) => canvasTex(w, h, g => { g.fillStyle = bg; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 30); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 12; g.stroke(); g.fillStyle = fg; g.font = `900 ${fs}px P,'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 5); });
+const plane = (tex, w, h, x, y, z, p = scene) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); m.position.set(x, y, z); p.add(m); return m; };
+const ramp = (t, a, d) => clamp((t - a) / d);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ===== tempos
+const T = { ig: WA(/^E$/), voces: WA(/Vocês/), se: WA(/^Se$/), somando: WA(/Somando/), tudo: WA(/Tudo/), sem: WA(/^sem$/, 25), cada: WA(/^Cada/, 26), perso: WA(/personagem/), cen: WA(/cenário/), ded: WA(/dedicação/), mas: WA(/^Mas/), curt: WA(/curtida/), com: WA(/comentário/), comp: WA(/compartilhamento/), pessoa: WA(/pessoa/, 39), constr: WA(/construir/), quero: WA(/Quero/), olha: WA(/Olha/), podem: WA(/podem/), hist: WA(/histórias/), cur: WA(/curiosidades/), sim: WA(/simulações/), des: WA(/desafios/), nossa: WA(/Nossa/), comenta: WA(/Comenta/), quero2: WA(/Quero/, 63), muito: WA(/Muito/), isso: WA(/Isso/, 69) };
+T.end = TP.duration;
+const CUTS = [['yt', 0], ['ig', T.ig - .05], ['me', T.voces - .1], ['crowd', T.se - .05], ['views', T.somando - .05], ['code', T.tudo - .05], ['gal', T.cada - .1], ['icons', T.mas - .05], ['comm', T.pessoa - .35], ['heart', T.quero - .05], ['gifts', T.podem - .1], ['mount', T.nossa - .05], ['globe', T.comenta - .05], ['end', T.muito - .05]];
+const setAt = t => { let s = CUTS[0][0], a = 0; for (const [n, c] of CUTS) if (t >= c) { s = n; a = c; } return [s, a]; };
+// ===== luz
+scene.add(new THREE.HemisphereLight(0xFFF7E8, 0x6B5A8A, 1.25));
+const sun = new THREE.DirectionalLight(0xFFF1DE, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: .5, far: 40 }); sun.shadow.bias = -.0005; scene.add(sun); scene.add(sun.target);
+const bgTex = (a, b) => canvasTex(4, 256, g => { const r = g.createLinearGradient(0, 0, 0, 256); r.addColorStop(0, a); r.addColorStop(1, b); g.fillStyle = r; g.fillRect(0, 0, 4, 256); });
+const BG = { yt: bgTex('#FDE047', '#F97316'), ig: bgTex('#A855F7', '#F472B6'), me: bgTex('#FBBF24', '#FB923C'), crowd: bgTex('#38BDF8', '#C4B5FD'), views: bgTex('#1E3A8A', '#7C3AED'), code: bgTex('#0F172A', '#1E293B'), gal: bgTex('#FDBA74', '#FDE68A'), icons: bgTex('#F472B6', '#FDE047'), comm: bgTex('#5EEAD4', '#FDE68A'), heart: bgTex('#FB7185', '#FDE047'), gifts: bgTex('#818CF8', '#F0ABFC'), mount: bgTex('#38BDF8', '#BAE6FD'), globe: bgTex('#020617', '#1E1B4B'), end: bgTex('#FBBF24', '#F472B6') };
+// ===== mascote (capacete verde, óculos, bigode, macacão)
+function mascot() {
+  const p = buildPerson({ shirt: 0xFDE68A, pants: 0x2563EB, skin: 0xF2C39A, hair: 0x6B3F1D, hairStyle: 'bald', shoes: 0x3F2A14 });
+  p.head.scale.setScalar(1.75); p.head.position.y = .26; p.eyes.forEach(e => e.visible = false); p.brows.forEach(b => b.scale.set(1, 1.6, 1));
+  const hat = MAT(0x34D399, .5); const dome = add(new THREE.SphereGeometry(.18, 10, 6, 0, Math.PI * 2, 0, Math.PI * .5), hat, 0, .055, -.005, p.head); dome.scale.set(1, .95, 1.05);
+  cyl(.215, .215, .02, hat, 0, .06, .02, p.head, 14); box(.03, .04, .3, MAT(0x10B981), 0, .2, 0, p.head);
+  const BE = [-1, 1].map(s => { const w = sph(.042, MAT(0xFFFFFF, .3), s * .06, .025, .14, p.head, 2); w.scale.z = .6; const pu = sph(.022, MAT(0x111111, .2), s * .06, .022, .168, p.head, 1); add(new THREE.TorusGeometry(.05, .008, 5, 14), MAT(0x111111), s * .06, .025, .165, p.head); return pu; });
+  box(.03, .008, .008, MAT(0x111111), 0, .03, .17, p.head);
+  for (const s of [-1, 1]) { const m = box(.07, .028, .03, MAT(0x6B3F1D), s * .033, -.04, .158, p.head); m.rotation.z = s * -.25; }
+  box(.3, .24, .06, MAT(0x2563EB), 0, .25, .13, p.hips); for (const s of [-1, 1]) { box(.05, .28, .04, MAT(0x2563EB), s * .1, .44, .13, p.hips); sph(.02, MAT(0xFBBF24), s * .1, .34, .17, p.hips, 0); }
+  p.BE = BE; scene.add(p.root); return p;
+}
+const MAS = mascot();
+const happy = (p, t) => { face(p, 'happy', t); };
+// ===== A: YouTube
+const SA = grp(); SA.position.set(0, 0, 0);
+const floorM = c => MAT(c, .9);
+cyl(5, 5, .3, floorM(0xFFF7ED), 0, -.15, 0, SA, 32);
+const YT = grp(SA); YT.position.set(-.35, 1.7, -.9); YT.scale.setScalar(.85); box(2.2, 1.55, .5, MAT(0xEF4444, .4), 0, 0, 0, YT); for (const [x, y] of [[-1.1, .78], [1.1, .78], [-1.1, -.78], [1.1, -.78]]) cyl(.25, .25, .5, MAT(0xEF4444, .4), x * .9, y * .85, 0, YT).rotation.x = Math.PI / 2;
+const tri = new THREE.Shape(); tri.moveTo(-.3, -.42); tri.lineTo(.48, 0); tri.lineTo(-.3, .42); tri.closePath(); add(new THREE.ExtrudeGeometry(tri, { depth: .1, bevelEnabled: false }), MAT(0xFFFFFF, .4), 0, 0, .24, YT);
+const BARS = []; for (let i = 0; i < 8; i++) { const b = box(.32, 1, .32, MAT(i === 7 ? 0x22C55E : 0x60A5FA, .5), -1.9 + i * .5, .5, -2.2, SA); BARS.push(b); }
+// ===== B: Instagram-ish
+const SB = grp(); SB.position.set(30, 0, 0); cyl(5, 5, .3, floorM(0xFDF4FF), 0, -.15, 0, SB, 32);
+const igTex = canvasTex(256, 256, g => { const r = g.createLinearGradient(0, 256, 256, 0); r.addColorStop(0, '#F59E0B'); r.addColorStop(.5, '#EC4899'); r.addColorStop(1, '#7C3AED'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+const IG = grp(SB); IG.position.set(-.3, 1.75, -.9); const igb = box(1.8, 1.8, .5, new THREE.MeshStandardMaterial({ map: igTex, roughness: .4 }), 0, 0, 0, IG);
+add(new THREE.TorusGeometry(.42, .09, 8, 28), MAT(0xFFFFFF, .4), 0, 0, .28, IG); sph(.09, MAT(0xFFFFFF), .5, .5, .28, IG); const igR = add(new THREE.TorusGeometry(.72, .08, 6, 4), MAT(0xFFFFFF, .4), 0, 0, .28, IG); igR.rotation.z = Math.PI / 4; igR.scale.set(1.08, 1.08, 1);
+const HEARTS = []; for (let i = 0; i < 10; i++) { const h = emo('❤️', .4, SB); HEARTS.push(h); }
+// ===== D: multidão
+const SD = grp(); SD.position.set(60, 0, 0); cyl(16, 16, .3, floorM(0xE2E8F0), 0, -.15, 0, SD, 40); cyl(1.4, 1.5, .6, MAT(0xFBBF24), 0, .3, 6, SD, 16);
+const NC = 1400; const bodyI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.16, .2, .7, 6), MAT(0xffffff), NC); const headI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.16, 0), MAT(0xF2C39A), NC); SD.add(bodyI, headI); bodyI.castShadow = true;
+const CROWD = []; const SHIRTS = [0xEF4444, 0x3B82F6, 0x22C55E, 0xF59E0B, 0xA855F7, 0xEC4899, 0x14B8A6, 0xF97316, 0xFFFFFF];
+const SKINS = [0xF2C39A, 0xC68642, 0x8D5524, 0xE0AC69, 0x5C3A21];
+for (let i = 0; i < NC; i++) { const a = rnd() * Math.PI * 2, r = 2.2 + Math.sqrt(rnd()) * 13; const p = { x: Math.cos(a) * r, z: Math.sin(a) * r * .9 - 1, d: r, ph: rnd() * 6 }; if (p.z > 4.2 && Math.abs(p.x) < 2.2) p.z -= 6; CROWD.push(p); bodyI.setColorAt(i, new THREE.Color(SHIRTS[i % SHIRTS.length])); headI.setColorAt(i, new THREE.Color(SKINS[i % 5])); }
+CROWD.sort((a, b) => a.d - b.d);
+const dum = new THREE.Object3D();
+// ===== E: visualizações
+const SE = grp(); SE.position.set(100, 0, 0); cyl(5, 5, .3, floorM(0x312E81), 0, -.15, 0, SE, 32);
+const EYE = grp(SE); EYE.position.set(0, 2.1, -1); const eW = sph(1, MAT(0xFFFFFF, .3), 0, 0, 0, EYE, 3); eW.scale.set(1.4, .9, .6); const iris = sph(.5, MAT(0x3B82F6, .3), 0, 0, .42, EYE, 2); iris.scale.z = .3; const pupil = sph(.25, MAT(0x0F172A, .2), 0, 0, .56, EYE, 2); pupil.scale.z = .3; sph(.08, GLOW(0xFFFFFF, 1), .15, .15, .63, EYE, 1);
+const lid = add(new THREE.SphereGeometry(1.02, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), MAT(0xF2C39A, .6), 0, 0, 0, EYE); lid.scale.set(1.4, .9, .62);
+const ARW = grp(SE); const arwPts = []; for (let i = 0; i <= 20; i++) { const x = -2.6 + i * .26; arwPts.push(V(x, .3 + Math.pow(i / 20, 2.6) * 3.6 + Math.sin(i) * .08, .8)); }
+const arwCurve = new THREE.CatmullRomCurve3(arwPts); const arwG = new THREE.TubeGeometry(arwCurve, 80, .09, 8); const arwM = add(arwG, GLOW(0x22C55E, .6), 0, 0, 0, ARW); const arwHead = add(new THREE.ConeGeometry(.25, .5, 8), GLOW(0x22C55E, .6), 0, 0, 0, ARW);
+// ===== F: código
+const SF = grp(); SF.position.set(130, 0, 0); box(10, .2, 8, MAT(0x334155, .9), 0, -.1, 0, SF);
+box(3, .12, 1.4, MAT(0x92400E), 0, 1.0, 0, SF); for (const [x, z] of [[-1.4, -.6], [1.4, -.6], [-1.4, .6], [1.4, .6]]) box(.1, 1, .1, MAT(0x451A03), x, .5, z, SF);
+box(2, 1.25, .1, MAT(0x111827), 0, 1.85, -.3, SF); box(.15, .35, .15, MAT(0x111827), 0, 1.2, -.3, SF); box(1.2, .05, .4, MAT(0x1F2937), 0, 1.09, .25, SF);
+const CODE = ['const cena = new Scene();', 'cubo.position.y += 1;', 'luz.cor = "#FBBF24";', 'personagem.anda(t);', 'camera.olha(alvo);', 'render(cena, camera);', 'for (peca of pecas)', '  peca.encaixa();', 'video.salva("3D")', 'seguidores++;'];
+const codeTex = canvasTex(1024, 640, g => { }); const codeCv = codeTex.image; const codeG = codeCv.getContext('2d');
+const scr = plane(codeTex, 1.85, 1.12, 0, 1.85, -.24, SF);
+const PIECES = []; const PCOL = [0xEF4444, 0x3B82F6, 0x22C55E, 0xFBBF24, 0xA855F7, 0xF97316];
+const BUILD = [[0, 0, 0], [.32, 0, 0], [-.32, 0, 0], [0, .32, 0], [.32, .32, 0], [-.32, .32, 0], [0, .64, 0], [0, .96, 0], [-.32, .64, 0], [.32, .64, 0]];
+BUILD.forEach((b, i) => PIECES.push({ m: box(.24, .24, .24, MAT(PCOL[i % 6], .5), 0, 0, 0, SF), to: V(1.25 + b[0] * .8, 1.2 + b[1] * .8, .3 + b[2]) }));
+const CAMR = grp(SF); CAMR.position.set(-2.0, 0, .3); for (const a of [0, 2.1, 4.2]) { const l = cyl(.03, .03, 1.6, MAT(0x111111), Math.cos(a) * .25, .75, Math.sin(a) * .25, CAMR, 5); l.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); }
+box(.5, .32, .3, MAT(0x1F2937), 0, 1.65, 0, CAMR); cyl(.12, .14, .2, MAT(0x111111), 0, 1.65, .22, CAMR).rotation.x = Math.PI / 2; const recL = sph(.04, GLOW(0xEF4444, 2), .18, 1.78, .16, CAMR, 0);
+const noCam = emo('🚫', 1.1, SF); noCam.position.set(-2.0, 1.65, .7);
+// ===== G: galeria
+const SG = grp(); SG.position.set(160, 0, 0); box(16, .2, 8, MAT(0xFFEDD5, .9), 0, -.1, 0, SG);
+const PED = [-4, 0, 4].map(x => { const g = grp(SG); g.position.set(x, 0, 0); cyl(.9, 1, .7, MAT(0xFFFFFF, .5), 0, .35, 0, g, 16); const top = grp(g); top.position.y = .7; return top; });
+function quad(c, o = {}) { const g = new THREE.Group(); const m = MAT(c, .7); const b = sph(.42, m, 0, .75, 0, g, 1); b.scale.set(.75, .7, 1.25); const n = sph(.28, m, 0, 1.1, .5, g, 1); const sn = sph(.14, MAT(o.snout || c), 0, 1.04, .76, g, 1); sph(.05, MAT(0x111111), 0, 1.07, .9, g, 0); for (const s of [-1, 1]) { sph(.06, MAT(0xFFFFFF), s * .12, 1.2, .72, g, 1); sph(.032, MAT(0x111111), s * .12, 1.2, .77, g, 0); const e = add(new THREE.ConeGeometry(.09, .2, 4), m, s * .17, 1.36, .45, g); e.rotation.z = s * -.4; }
+  for (const [x, z] of [[-.2, .4], [.2, .4], [-.2, -.4], [.2, -.4]]) cyl(.07, .06, .55, m, x, .3, z, g, 6); const tl = cyl(.04, .03, .4, m, 0, .9, -.6, g, 5); tl.rotation.x = -.8; if (o.humps) { sph(.24, m, 0, 1.0, -.25, g, 1); sph(.22, m, 0, 1.0, .12, g, 1); } return g; }
+const DOGG = quad(0xC2884A, { snout: 0xE8C08A }); PED[0].add(DOGG); DOGG.scale.setScalar(1.1);
+const CAMEL = quad(0xC08A4E, { humps: true }); PED[1].add(CAMEL);
+const BIRD = grp(PED[2]); { const g = MAT(0x22C55E, .5); const b = sph(.42, g, 0, .62, 0, BIRD, 1); b.scale.set(.85, 1.05, .85); sph(.3, g, 0, 1.2, .08, BIRD, 1); const bk = add(new THREE.ConeGeometry(.09, .22, 4), MAT(0xFBBF24), 0, 1.15, .4, BIRD); bk.rotation.x = Math.PI / 2; for (const s of [-1, 1]) { sph(.075, MAT(0xFFFFFF), s * .12, 1.28, .3, BIRD, 1); sph(.04, MAT(0x111111), s * .12, 1.28, .36, BIRD, 0); const w = sph(.25, MAT(0x16A34A), s * .38, .65, -.05, BIRD, 1); w.scale.set(.3, .9, .7); } for (const s of [-1, 1]) box(.05, .25, .05, MAT(0xF59E0B), s * .12, .14, 0, BIRD); const tl = box(.18, .5, .06, MAT(0x2563EB), 0, .35, -.4, BIRD); tl.rotation.x = .6; }
+const DIO = grp(SG); DIO.position.set(0, 0, 0); // cenário mini: casinhas
+const dioBase = grp(DIO); dioBase.position.set(8.5, 0, 0); cyl(1.6, 1.7, .5, MAT(0x86EFAC, .8), 0, .25, 0, dioBase, 10);
+[[-.6, -.4, 0xF87171], [.5, -.5, 0x60A5FA], [0, .5, 0xFBBF24], [.8, .4, 0xA78BFA]].forEach(([x, z, c]) => { box(.5, .5, .5, MAT(c), x, .75, z, dioBase); const r = add(new THREE.ConeGeometry(.42, .35, 4), MAT(0x7C2D12), x, 1.17, z, dioBase); r.rotation.y = Math.PI / 4; });
+for (const [x, z] of [[-1, .6], [-.9, -1], [1.2, -.9]]) { cyl(.04, .05, .3, MAT(0x78350F), x, .65, z, dioBase, 5); sph(.2, MAT(0x16A34A), x, .95, z, dioBase, 0); }
+const GLBL = [['🎬 ANIMAÇÃO', -4], ['🧸 PERSONAGEM', 0], ['🌳 CENÁRIO', 4]].map(([t, x], i) => plane(lbl(t, '#fff', '#111', 640, 150, 58), 1.2, .29, x, .4, 1.03, SG));
+const clap = grp(PED[0]); // claquete flutuante sobre o cachorro? não — fica ao lado
+// ===== H: ícones
+const SH = grp(); SH.position.set(200, 0, 0); cyl(5, 5, .3, floorM(0xFFF1F2), 0, -.15, 0, SH, 32);
+const heartShape = new THREE.Shape(); { const x = 0, y = 0; heartShape.moveTo(x, y + .25); heartShape.bezierCurveTo(x, y + .25, x - .05, y + .5, x - .3, y + .5); heartShape.bezierCurveTo(x - .65, y + .5, x - .65, y + .12, x - .65, y + .12); heartShape.bezierCurveTo(x - .65, y - .1, x - .42, y - .35, x, y - .6); heartShape.bezierCurveTo(x + .42, y - .35, x + .65, y - .1, x + .65, y + .12); heartShape.bezierCurveTo(x + .65, y + .12, x + .65, y + .5, x + .3, y + .5); heartShape.bezierCurveTo(x + .05, y + .5, x, y + .25, x, y + .25); }
+const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth: .3, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }); heartGeo.center();
+const IC = grp(SH);
+const ICL = grp(IC); add(heartGeo, MAT(0xEF4444, .4), 0, 0, 0, ICL);
+const ICC = grp(IC); { const b = box(1.1, .8, .3, MAT(0x3B82F6, .4), 0, 0, 0, ICC); const t = add(new THREE.ConeGeometry(.18, .3, 3), MAT(0x3B82F6, .4), -.25, -.5, 0, ICC); t.rotation.z = Math.PI; for (let i = -1; i <= 1; i++) sph(.08, MAT(0xFFFFFF), i * .28, 0, .17, ICC, 1); }
+const ICS = grp(IC); { const s = new THREE.Shape(); s.moveTo(-.5, -.15); s.lineTo(.1, -.15); s.lineTo(.1, -.45); s.lineTo(.6, 0); s.lineTo(.1, .45); s.lineTo(.1, .15); s.lineTo(-.5, .15); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: .25, bevelEnabled: true, bevelSize: .04, bevelThickness: .04 }); g.center(); const m = add(g, MAT(0x22C55E, .4), 0, 0, 0, ICS); m.rotation.z = .35; }
+const ICLB = [['23,4 MIL', ICL], ['1,5 MIL', ICC], ['6,1 MIL', ICS]].map(([t, g]) => { const p = plane(lbl(t, '#111', '#fff', 512, 140, 74), 1.2, .33, 0, -.85, .2, g); return p; });
+const PLUS = []; for (let i = 0; i < 12; i++) PLUS.push(emo(['❤️', '💬', '🔁'][i % 3], .35, SH));
+// ===== I: comunidade
+const SI = grp(); SI.position.set(230, 0, 0); cyl(6, 6, .3, floorM(0xF0FDFA), 0, -.15, 0, SI, 32);
+const FRIENDS = []; for (let i = 0; i < 10; i++) { const p = buildPerson({ shirt: SHIRTS[i % 9], pants: [0x1E3A8A, 0x374151, 0x065F46][i % 3], skin: SKINS[i % 5], hair: 0x1A1A1A, hairStyle: i % 3 === 1 ? 'bun' : 'short' }); SI.add(p.root); const a = Math.PI * (.15 + .7 * (i / 9)); FRIENDS.push({ p, a, to: V(Math.cos(a) * 2.2, 0, -Math.sin(a) * 1.4 + .3), from: V(Math.cos(a) * 8, 0, -Math.sin(a) * 6) }); }
+const BLOCKS = []; const word = 'COMUNIDADE'; for (let i = 0; i < word.length; i++) { const g = grp(SI); box(.28, .28, .28, MAT(PCOL[i % 6], .5), 0, 0, 0, g); plane(lbl(word[i], 'rgba(0,0,0,0)', '#fff', 128, 128, 100), .25, .25, 0, 0, .145, g); BLOCKS.push({ g, x: -1.35 + i * .3 }); }
+// ===== J: coração
+const SJ = grp(); SJ.position.set(260, 0, 0); cyl(5, 5, .3, floorM(0xFFE4E6), 0, -.15, 0, SJ, 32);
+const BIGH = add(heartGeo, MAT(0xEF4444, .35, { emissive: 0x7F1D1D, emissiveIntensity: .25 }), 0, 2.4, -.8, SJ); BIGH.scale.setScalar(2.2);
+const hl = plane(lbl('OLHA SÓ 3D', '#FBBF24', '#111', 640, 160, 90), 1.7, .42, 0, 3.4, -.1, SJ);
+const SPARK = []; for (let i = 0; i < 14; i++) SPARK.push(emo(i % 2 ? '✨' : '💛', .35, SJ));
+// ===== K: presentes
+const SK = grp(); SK.position.set(290, 0, 0); cyl(6, 6, .3, floorM(0xEDE9FE), 0, -.15, 0, SK, 32);
+const GIFTS = [['📖', 'HISTÓRIAS', 0xEF4444], ['❓', 'CURIOSIDADES', 0x3B82F6], ['🌍', 'SIMULAÇÕES', 0x22C55E], ['🏆', 'DESAFIOS', 0xF59E0B]].map(([e, n, c], i) => {
+  const g = grp(SK); g.position.set(-2.4 + i * 1.6, 0, 0); const b = box(1.1, 1, 1.1, MAT(c, .5), 0, .5, 0, g); box(.18, 1.02, 1.12, MAT(0xFFFFFF, .4), 0, .5, 0, g); box(1.12, 1.02, .18, MAT(0xFFFFFF, .4), 0, .5, 0, g);
+  const lid = grp(g); lid.position.y = 1.0; box(1.22, .22, 1.22, MAT(c, .45), 0, .11, 0, lid); box(.2, .24, 1.24, MAT(0xFFFFFF, .4), 0, .11, 0, lid); for (const s of [-1, 1]) { const bw = add(new THREE.TorusGeometry(.14, .05, 6, 10), MAT(0xFFFFFF, .4), s * .14, .32, 0, lid); bw.rotation.y = Math.PI / 2; }
+  const em = emo(e, .9, g); const lb = plane(lbl(n, '#fff', '#111', 640, 150, n.length > 10 ? 64 : 76), 1.3, .3, 0, 2.6, .3, g); return { g, lid, em, lb, c };
+});
+// ===== L: montanha
+const SL = grp(); SL.position.set(330, 0, 0); cyl(16, 16, .3, floorM(0x86EFAC), 0, -.15, 0, SL, 32);
+const MTN = add(new THREE.ConeGeometry(6, 7, 9, 3), MAT(0x78716C, .9), 0, 3.5, -2, SL); const snow = add(new THREE.ConeGeometry(1.75, 2.05, 9, 1), MAT(0xFFFFFF, .8), 0, 6.0, -2, SL);
+const FLAG = grp(SL); FLAG.position.set(0, 7, -2); cyl(.04, .04, 1.4, MAT(0x6B7280), 0, .7, 0, FLAG, 6); const flg = plane(lbl('10 MIL 🏁', '#FBBF24', '#111', 512, 256, 110), 1.1, .55, .58, 1.1, 0, FLAG); flg.material.side = THREE.DoubleSide;
+for (const [x, z] of [[-7, 3], [6, 2], [-5, -6], [7, -5], [-9, -1], [9, 0]]) { cyl(.12, .16, .8, MAT(0x78350F), x, .4, z, SL, 5); const c = add(new THREE.ConeGeometry(.8, 1.8, 7), MAT(0x15803D), x, 1.6, z, SL); }
+const slopeR = y => 6 * (1 - y / 7);
+// ===== M: globo
+const SM = grp(); SM.position.set(370, 0, 0);
+const gGeo = new THREE.IcosahedronGeometry(2.4, 4); { const pos = gGeo.attributes.position; const col = []; const c = new THREE.Color(); const n = (x, y, z) => Math.sin(x * 1.7 + 1.3) * Math.cos(y * 1.9) + Math.sin(z * 1.4 + y * .8) * .8 + Math.sin(x * 3.1 + z * 2.3) * .35; for (let i = 0; i < pos.count; i += 3) { let cx = 0, cy = 0, cz = 0; for (let k = 0; k < 3; k++) { cx += pos.getX(i + k); cy += pos.getY(i + k); cz += pos.getZ(i + k); } const v = n(cx / 3, cy / 3, cz / 3); c.set(Math.abs(cy / 3) > 2.1 ? 0xF8FAFC : v > .35 ? (v > .9 ? 0x15803D : 0x22C55E) : 0x2563EB); for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b); } gGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); }
+const GLOBE = grp(SM); GLOBE.position.set(0, 2.6, 0); add(gGeo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .8 }), 0, 0, 0, GLOBE);
+const atm = add(new THREE.SphereGeometry(2.62, 32, 16), new THREE.MeshBasicMaterial({ color: 0x7DD3FC, transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide }), 0, 0, 0, GLOBE); atm.castShadow = false;
+const PINS = []; for (let i = 0; i < 26; i++) { const g = grp(GLOBE); const u = rnd(), v = rnd(); const th = (u - .5) * 1.6 + .4, ph = -1.2 + v * 2.2; const dir = V(Math.cos(th) * Math.sin(ph), Math.sin(th) * .8, Math.cos(th) * Math.cos(ph)).normalize(); g.position.copy(dir.clone().multiplyScalar(2.38)); g.quaternion.setFromUnitVectors(V(0, 1, 0), dir); add(new THREE.ConeGeometry(.07, .3, 6), MAT(0xEF4444, .4), 0, .15, 0, g).rotation.x = Math.PI; sph(.11, MAT(0xEF4444, .4), 0, .34, 0, g, 1); PINS.push({ g, t: i * .2 }); }
+const STARS = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: 1200 }, (_, i) => { const k = i % 3; return k === 0 ? (rnd() - .5) * 120 : k === 1 ? (rnd() - .5) * 120 : -20 - rnd() * 40; }), 3)), new THREE.PointsMaterial({ color: 0xffffff, size: .12 })); SM.add(STARS);
+const CITY = ['📍 Parnaíba', '📍 São Paulo', '📍 Fortaleza', '📍 Rio', '📍 Teresina', '📍 Salvador'].map(t => plane(lbl(t, '#fff', '#111', 640, 150, 70), 1.05, .25, 0, 0, 0, SM));
+// ===== N: final
+const SN = grp(); SN.position.set(410, 0, 0); cyl(5, 5, .3, floorM(0xFEF3C7), 0, -.15, 0, SN, 32);
+const CONF = []; for (let i = 0; i < 140; i++) { const m = box(.08, .14, .02, MAT(PCOL[i % 6], .5), 0, 0, 0, SN); m.castShadow = false; CONF.push({ m, x: (rnd() - .5) * 7, z: (rnd() - .5) * 4 - .5, s: .6 + rnd() * .8, ph: rnd() * 6, d: rnd() * 1.5 }); }
+const big3d = plane(lbl('OBRIGADO, FAMÍLIA! 💛', '#fff', '#111', 1024, 200, 72), 2.2, .43, 0, 3.0, -.8, SN);
+// grupos por cena
+const SETG = { yt: SA, ig: SB, me: SA, crowd: SD, views: SE, code: SF, gal: SG, icons: SH, comm: SI, heart: SJ, gifts: SK, mount: SL, globe: SM, end: SN };
+// tags
+const TAGS = [[0, '🎉 800 ➜ 8 MIL!'], [T.ig - .05, '📸 E AGORA NO INSTAGRAM...'], [T.voces - .1, '🥹 VOCÊS TÊM IDEIA?'], [T.se - .05, '👥 SE JUNTÁSSEMOS TODO MUNDO...'], [T.somando - .05, '👀 MAIS DE 1 MILHÃO!'], [T.tudo - .05, '💻 TUDO FEITO COM CÓDIGO'], [T.sem - .05, '🙈 SEM APARECER!'], [T.cada - .1, '🎬 CADA DETALHE...'], [T.ded - .2, '🛠️ FEITO COM DEDICAÇÃO'], [T.mas - .05, '🙌 NADA DISSO SEM VOCÊS'], [T.pessoa - .35, '🤝 NOSSA COMUNIDADE'], [T.quero - .05, '❤️ OBRIGADO DE CORAÇÃO'], [T.podem - .1, '🎁 PREPARA QUE VEM MAIS!'], [T.nossa - .05, '🏔️ PRÓXIMA MISSÃO'], [T.comenta - .05, '📍 DE QUAL CIDADE VOCÊ É?'], [T.muito - .05, '💛 MUITO OBRIGADO!'], [T.isso - .05, '🚀 É SÓ O COMEÇO']];
+const $ = id => document.getElementById(id);
+const HL = /mil|YouTube|Instagram|13|milhão|3|dimensões|códigos|aparecer|animação|personagem|cenário|dedicação|vocês|curtida|comentário|compartilhamento|comunidade|coração|Olha|só|histórias|curiosidades|simulações|desafios|10|cidade|obrigado|família|começo/i;
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const WAVE = Object.assign({}, PP.stand, { rx: -2.7, rz: -.5, re: -.5 });
+const CHEST = Object.assign({}, PP.stand, { lx: -.9, lz: -.25, le: -1.6, rx: -.9, rz: .25, re: -1.6 });
+const CLIMB = Object.assign({}, PP.stand, { lean: .3 });
+let lastTag = '';
+function codeDraw(t) { const g = codeG; g.fillStyle = '#0B1220'; g.fillRect(0, 0, 1024, 640); g.font = '700 58px monospace'; const n = Math.max(0, Math.floor((t - T.tudo) * 9)); let y = 70; const cols = ['#F472B6', '#60A5FA', '#FBBF24', '#34D399', '#C084FC']; for (let i = 0; i < 9; i++) { const line = CODE[(i + Math.floor(n / 30)) % CODE.length]; const k = clamp(n - i * 3, 0, line.length); g.fillStyle = '#64748B'; g.fillText(String(i + 1).padStart(2, ' '), 20, y); g.fillStyle = cols[i % 5]; g.fillText(line.slice(0, k), 90, y); y += 66; } codeTex.needsUpdate = true; }
+window.draw = function (t) {
+  const [set, s0] = setAt(t); const k = t - s0;
+  for (const g of Object.values(SETG)) g.visible = false; SETG[set].visible = true;
+  scene.background = BG[set];
+  MAS.root.visible = true; MAS.root.rotation.set(0, 0, 0); MAS.root.scale.setScalar(1); MAS.BE.forEach(p => p.position.y = .022);
+  let cp, ct; const num = $('num'); let numV = null, numL = '';
+  if (set === 'yt') {
+    MAS.root.position.set(1.05, 0, 1.0); MAS.root.rotation.y = -.5; const ch = t > 1.2; poseP(MAS, ch ? mixP(PP.stand, PP.cheer, ease(ramp(t, 1.2, .3))) : PP.point, 0, t); happy(MAS, t); if (ch) MAS.root.position.y = Math.abs(Math.sin(t * 8)) * .15;
+    YT.scale.setScalar(.85 * pop(t, .35)); YT.rotation.y = Math.sin(t * 2) * .15;
+    BARS.forEach((b, i) => { const h = i < 7 ? .25 + i * .05 : .25 + 3.2 * ease(ramp(t, 1.2, 1.2)); b.scale.y = h * ease(ramp(t, .1 + i * .06, .3)) + .001; b.position.y = b.scale.y / 2; });
+    numV = lerp(800, 8038, ease(ramp(t, .9, 1.8))); numL = 'INSCRITOS ▶️';
+    cp = V(lerp(.5, .2, ease(ramp(t, 0, 3.6))), lerp(2.2, 2.4, ease(ramp(t, 0, 3.6))), lerp(10, 9, ease(ramp(t, 0, 3.6)))); ct = V(.3, 1.6, -.5);
+  } else if (set === 'ig') {
+    MAS.root.position.set(30 + 1.05, 0, 1.0); MAS.root.rotation.y = -.45; poseP(MAS, mixP(PP.stand, PP.cheer, .5 + .5 * Math.sin(t * 6)), 0, t); happy(MAS, t);
+    IG.scale.setScalar(.85 * pop(k, .35)); IG.rotation.y = Math.sin(t * 2) * .2;
+    HEARTS.forEach((h, i) => { const kk = (k * .8 + i * .17) % 1.4; h.visible = k > .4; h.position.set(-.5 + Math.sin(i * 2.3) * 1.4, 1.2 + kk * 2.2, .2 + Math.cos(i) * .3); h.material.opacity = 1 - kk / 1.4; h.scale.setScalar(.35 + kk * .2); });
+    numV = lerp(0, 4903, ease(ramp(k, .5, 2.2))); numL = 'SEGUIDORES 📸';
+    cp = V(30 + lerp(-.3, .6, ease(ramp(k, 0, 3.4))), 2.3, lerp(9, 10, ease(ramp(k, 0, 3.4)))); ct = V(30 + .3, 1.6, -.5);
+  } else if (set === 'me') {
+    YT.scale.setScalar(.85); BARS.forEach(b => { b.scale.y = .001; });
+    MAS.root.position.set(0, 0, 1.6); MAS.root.rotation.y = 0; poseP(MAS, mixP(PP.stand, CHEST, ease(ramp(k, .3, .4))), 0, t); happy(MAS, t); MAS.head.rotation.z = Math.sin(t * 3) * .06;
+    cp = V(lerp(.5, .1, ease(ramp(k, 0, 2.8))), 2.0, lerp(4.6, 3.3, ease(ramp(k, 0, 2.8)))); ct = V(0, 1.8, 1.6);
+  } else if (set === 'crowd') {
+    MAS.root.position.set(60, .6, 6); MAS.root.rotation.y = Math.PI; poseP(MAS, mixP(PP.stand, PP.cheer, .6 + .4 * Math.sin(t * 5)), 0, t); happy(MAS, t);
+    const n = Math.floor(NC * ease(ramp(k, .2, 3.4))); for (let i = 0; i < NC; i++) { const p = CROWD[i]; const vis = i < n; const by = vis ? (.35 + Math.abs(Math.sin(t * 5 + p.ph)) * .1 * ramp(k, 3.5, .5)) : -10; const sc = vis ? Math.min(1, (n - i) / 30) : 0; dum.position.set(p.x, by, p.z); dum.scale.setScalar(sc); dum.updateMatrix(); bodyI.setMatrixAt(i, dum.matrix); dum.position.y = by + .5; dum.updateMatrix(); headI.setMatrixAt(i, dum.matrix); }
+    bodyI.instanceMatrix.needsUpdate = headI.instanceMatrix.needsUpdate = true;
+    numV = Math.min(13038, 13038 * ease(ramp(k, .2, 3.4))); numL = 'PESSOAS 👥';
+    const kk = ease(ramp(k, 0, 6.4)); cp = V(60 + lerp(0, 3, kk), lerp(3, 14, kk), lerp(10.5, 17, kk)); ct = V(60, lerp(1.8, 0, kk), lerp(4, -1, kk));
+  } else if (set === 'views') {
+    MAS.root.position.set(100 + 2.1, 0, 1.4); MAS.root.rotation.y = -.6; poseP(MAS, PP.point, 0, t); face(MAS, 'shock', t);
+    const op = ease(ramp(k, .1, .5)); lid.rotation.x = -op * 1.7; lid.visible = op < .98; EYE.scale.setScalar(pop(k, .3)); iris.position.x = Math.sin(t * 2) * .12; pupil.position.x = iris.position.x;
+    const g = ease(ramp(k, .9, 2.4)); arwM.geometry.setDrawRange(0, Math.floor(arwG.index.count * g / 6) * 6); const pt = arwCurve.getPointAt(Math.max(.001, g)), tg = arwCurve.getTangentAt(Math.max(.001, g)); arwHead.position.copy(pt); arwHead.quaternion.setFromUnitVectors(V(0, 1, 0), tg); arwHead.visible = g > .02;
+    numV = lerp(0, 1000000, ease(ramp(k, .6, 2.8))); numL = 'VISUALIZAÇÕES 👀';
+    cp = V(100 + lerp(-1, .6, ease(ramp(k, 0, 4.8))), 2.4, lerp(8.6, 7.6, ease(ramp(k, 0, 4.8)))); ct = V(100, 1.9, -.2);
+  } else if (set === 'code') {
+    codeDraw(t); MAS.root.visible = false;
+    PIECES.forEach((p, i) => { const kp = ease(ramp(k, .9 + i * .2, .5)); const from = V(0, 1.85, -.1); p.m.position.copy(from.lerp(p.to, kp)); p.m.position.y += Math.sin(kp * Math.PI) * .7; p.m.scale.setScalar(kp > 0 ? .3 + kp * .7 : 0); p.m.rotation.set((1 - kp) * 3, (1 - kp) * 2, 0); });
+    const ns = t > T.sem - .05; noCam.visible = ns; noCam.scale.setScalar(1.1 * pop(t - T.sem + .05, .3)); recL.material.emissiveIntensity = ns ? 0 : (Math.sin(t * 8) > 0 ? 2 : .2);
+    if (!ns) { cp = V(130 + lerp(.4, .7, ease(ramp(k, 0, 3.8))), 2.2, lerp(6.6, 6.0, ease(ramp(k, 0, 3.8)))); ct = V(130 + .45, 1.6, -.2); } else { cp = V(130 - 1.0, 2.0, 3.6); ct = V(130 - 1.6, 1.5, 0); }
+  } else if (set === 'gal') {
+    MAS.root.visible = t > T.ded - .2; MAS.root.position.set(160 + 7.0, 0, 1.7); MAS.root.rotation.y = .5; poseP(MAS, mixP(PP.stand, CHEST, .9), 0, t); happy(MAS, t);
+    PED.forEach((p, i) => p.rotation.y = t * .8 + i); DOGG.position.y = Math.abs(Math.sin(t * 5)) * .1; BIRD.rotation.z = Math.sin(t * 4) * .1;
+    GLBL.forEach((l, i) => l.scale.setScalar(pop(t - [T.cada, T.perso, T.cen][i], .3)));
+    dioBase.rotation.y = t * .5; dioBase.scale.setScalar(pop(t - T.cen, .4));
+    let x; if (t < T.perso - .1) x = lerp(-4.6, -3.8, ramp(t, s0, T.perso - s0)); else if (t < T.cen - .1) x = lerp(-.4, .4, ramp(t, T.perso, T.cen - T.perso)); else if (t < T.ded - .2) x = lerp(3.6, 4.6, ramp(t, T.cen, T.ded - T.cen)); else x = 0;
+    if (t < T.ded - .2) { cp = V(160 + x, 2.3, 4.8); ct = V(160 + x, 1.6, 0); } else { const kk = ease(ramp(t, T.ded - .2, 1)); cp = V(160 + lerp(7.5, 7.9, kk), 2.2, lerp(7.2, 6.6, kk)); ct = V(160 + 7.75, 1.3, .6); }
+  } else if (set === 'icons') {
+    MAS.root.position.set(200, 0, .4); MAS.root.rotation.y = 0;
+    const sv = t < T.curt - .1; poseP(MAS, sv ? mixP(PP.stand, PP.point, ease(ramp(k, .2, .3))) : PP.cheer, 0, t); MAS.root.rotation.y = sv ? .35 : 0; happy(MAS, t);
+    const ics = [[ICL, T.curt, -1.15], [ICC, T.com, 0], [ICS, T.comp, 1.15]]; ics.forEach(([g, a, x], i) => { const kk = t - a; g.visible = kk > 0; g.position.set(x, 3.0 + Math.sin(t * 3 + i) * .08, 0); g.scale.setScalar(.75 * pop(kk, .35)); g.rotation.y = Math.sin(t * 2 + i) * .3; ICLB[i].visible = kk > .2; });
+    PLUS.forEach((p, i) => { const a = [T.curt, T.com, T.comp][i % 3]; const kk = (t - a - Math.floor(i / 3) * .15); p.visible = kk > 0 && kk < 1.2; p.position.set([-1.15, 0, 1.15][i % 3] + Math.sin(i) * .5, 3 + kk * 1.2, .4); p.material.opacity = 1 - kk / 1.2; });
+    if (sv) { cp = V(200 + .3, 1.95, 3.0); ct = V(200, 1.7, .4); } else { const kk = ease(ramp(t, T.curt - .1, 3)); cp = V(200, lerp(2.6, 2.9, kk), lerp(8.8, 8.2, kk)); ct = V(200, 2.3, 0); }
+  } else if (set === 'comm') {
+    MAS.root.position.set(230, 0, .3); MAS.root.rotation.y = 0; poseP(MAS, mixP(PP.stand, PP.cheer, ramp(t, T.constr, .3)), 0, t); happy(MAS, t);
+    FRIENDS.forEach((f, i) => { const kk = ease(ramp(k, .1 + i * .18, 1.4)); f.p.root.position.copy(f.from).lerp(f.to, kk); const walking = kk > 0 && kk < 1; f.p.root.rotation.y = walking ? Math.atan2(f.to.x - f.from.x, f.to.z - f.from.z) : Math.atan2(-f.to.x, .3 - f.to.z) * .6; poseP(f.p, t > T.constr + .3 ? mixP(PP.stand, PP.cheer, .5 + .5 * Math.sin(t * 6 + i)) : PP.stand, walking ? 1 : 0, t + i); face(f.p, 'happy', t); });
+    BLOCKS.forEach((b, i) => { const kk = ramp(t, T.constr - .2 + i * .1, .4); b.g.visible = kk > 0; b.g.position.set(b.x, lerp(6, 2.85, easeOut(kk)) + (kk >= 1 ? Math.sin(t * 4 + i) * .03 : 0), -.2); b.g.rotation.y = (1 - kk) * 2; });
+    const kk = ease(ramp(k, 0, 4.6)); cp = V(230 + lerp(-1.5, .8, kk), lerp(3.5, 2.8, kk), lerp(9.5, 8.4, kk)); ct = V(230, 1.8, 0);
+  } else if (set === 'heart') {
+    MAS.root.position.set(260, 0, .7); MAS.root.rotation.y = 0; poseP(MAS, CHEST, 0, t); happy(MAS, t);
+    const beat = 1 + Math.pow(Math.abs(Math.sin(t * 3.2)), 8) * .12; BIGH.scale.setScalar(2.2 * beat * pop(k, .4)); hl.visible = t > T.olha - .1; hl.scale.setScalar(pop(t - T.olha + .1, .3));
+    SPARK.forEach((s, i) => { const a = t * .9 + i * .45; s.position.set(Math.cos(a) * 2.8, 2.4 + Math.sin(a * 1.3) * 1.6, -.6 + Math.sin(a) * .5); s.scale.setScalar(.3 + .1 * Math.sin(t * 5 + i)); });
+    const kk = ease(ramp(k, 0, 4.2)); cp = V(260 + lerp(1.2, -.6, kk), lerp(1.6, 2.4, kk), lerp(5.4, 7.6, kk)); ct = V(260, lerp(2.0, 2.2, kk), -.4);
+  } else if (set === 'gifts') {
+    MAS.root.position.set(290 - 3.7, 0, 1.0); MAS.root.rotation.y = .6; poseP(MAS, PP.point, 0, t); happy(MAS, t);
+    const ap = [T.hist, T.cur, T.sim, T.des]; GIFTS.forEach((g, i) => { const kk = t - ap[i] + .15; const op = easeOut(ramp(kk, 0, .35)); g.lid.position.y = 1.0 + op * .5; g.lid.position.x = op * (i % 2 ? .75 : -.75); g.lid.rotation.z = op * (i % 2 ? -1.2 : 1.2); g.em.visible = kk > 0; g.em.position.set(0, 1.0 + easeOut(ramp(kk, 0, .4)) * 1.0 + Math.sin(t * 3 + i) * .05, 0); g.em.scale.setScalar(.85 * pop(kk, .35)); g.lb.visible = kk > .1; g.lb.scale.setScalar(pop(kk - .1, .3)); g.g.position.y = kk < 0 ? Math.abs(Math.sin(t * 6 + i)) * .06 : 0; });
+    let fx = 0; if (t < T.hist - .3) fx = 0; else { const idx = t < T.cur - .2 ? 0 : t < T.sim - .2 ? 1 : t < T.des - .2 ? 2 : 3; fx = -2.4 + idx * 1.6; }
+    if (t < T.hist - .3) { cp = V(290, 3.6, 10.5); ct = V(290, 1.3, 0); } else { cp = V(290 + fx * .6, 2.6, 7.0); ct = V(290 + fx * .65, 1.7, 0); }
+  } else if (set === 'mount') {
+    const kk = ease(ramp(k, 0, 4.2)); const y = lerp(.0, 4.3, kk); const r = slopeR(y) + .05; MAS.root.position.set(330 + .3, y, -2 + r); MAS.root.rotation.y = Math.PI; MAS.root.rotation.x = 0; poseP(MAS, CLIMB, 1, t); happy(MAS, t);
+    flg.rotation.y = Math.sin(t * 3) * .2;
+    cp = V(330 + 3.2, y + 2.4, -2 + r + 5.5); ct = V(330 + .3, y + 1.6, -2 + r - 1.2);
+  } else if (set === 'globe') {
+    MAS.root.visible = false; GLOBE.rotation.y = -.4 + k * .25;
+    PINS.forEach((p, i) => { const kk = k - .2 - i * .14; p.g.visible = kk > 0; p.g.scale.setScalar(pop(kk, .3)); });
+    CITY.forEach((c, i) => { const kk = k - .6 - i * .8; c.visible = kk > 0 && kk < 2.8; const P = [[-.45, 4.4], [.45, 3.8], [-.45, 3.2], [.45, 2.6], [-.45, 2.0], [.45, 4.9]][i]; c.position.set(P[0], P[1], 2.9); c.scale.setScalar(pop(kk, .3) * (1 - ramp(kk, 2.4, .4))); });
+    const kk = ease(ramp(k, 0, 6.5)); cp = V(370 + lerp(.4, -.3, kk), lerp(3.4, 2.6, kk), lerp(10.5, 8.6, kk)); ct = V(370, 2.6, 0);
+  } else {
+    MAS.root.position.set(410, 0, .6); MAS.root.rotation.y = 0; poseP(MAS, t < T.isso - .1 ? mixP(PP.stand, WAVE, 1) : PP.cheer, 0, t); if (t < T.isso - .1) MAS.armR.el.rotation.z = Math.sin(t * 9) * .4; happy(MAS, t); MAS.root.position.y = t > T.isso ? Math.abs(Math.sin(t * 7)) * .15 : 0;
+    CONF.forEach(c => { const kk = (k * c.s + c.d) % 3; c.m.position.set(c.x + Math.sin(t * 2 + c.ph) * .2, 5.5 - kk * 2, c.z); c.m.rotation.set(t * 4 + c.ph, t * 3, c.ph); });
+    big3d.scale.setScalar(pop(k, .35));
+    const kk = ease(ramp(k, 0, 2.6)); cp = V(410 + lerp(.5, 0, kk), lerp(2.0, 2.3, kk), lerp(5.6, 8.0, kk)); ct = V(410, lerp(2.0, 2.2, kk), 0);
+    if (t > T.isso + .7) { cp = V(410, 2.3, 8.2); ct = V(410, 2.1, 0); }
+  }
+  cam.position.copy(cp); cam.lookAt(ct); sun.target.position.copy(ct); sun.position.copy(ct).add(V(4, 9, 7));
+  // HUD
+  num.style.opacity = numV !== null ? 1 : 0; if (numV !== null) { $('numb').textContent = fmt(numV) + (set === 'views' && numV >= 999999 ? '+' : ''); $('numi').textContent = numL; num.style.transform = `scale(${pop(k, .3)})`; }
+  const gl = $('goal'); const gk = t - T.nossa; gl.style.opacity = set === 'mount' ? 1 : 0; gl.style.transform = `translateY(${(1 - easeOut(clamp(gk / .4))) * -60}px)`; $('b1').style.width = (80.38 * ease(ramp(gk, .4, 1.2))) + '%'; $('b2').style.width = (49.03 * ease(ramp(gk, .6, 1.2))) + '%';
+  let tg = '', t0 = 0; for (const [a, s] of TAGS) if (t >= a) { tg = s; t0 = a; } const tagEl = $('tag'); if (tg !== lastTag) { $('tagt').textContent = tg; lastTag = tg; }
+  tagEl.style.opacity = t < T.isso + .7 && set !== 'mount' ? 1 : 0; tagEl.style.transform = `scale(${pop(t - t0, .25)})`; $('tagt').style.fontSize = tg.length > 26 ? '44px' : '54px';
+  if (set === 'mount') { tagEl.style.opacity = 0; }
+  let w = null; for (const x of ALL) if (t >= x.start - .03 && t < x.end + .12) w = x;
+  const cap = $('cap'); if (w && t < T.isso + .7) { cap.textContent = w.w.toUpperCase().replace(/[,!?.]/g, ''); cap.className = 'o' + (HL.test(w.w) ? ' hl' : ''); const kw = t - w.start; cap.style.fontSize = cap.textContent.length > 13 ? '84px' : '104px'; cap.style.opacity = 1; cap.style.transform = `scale(${kw < .06 ? lerp(.75, 1.1, clamp(kw / .06)) : kw < .12 ? lerp(1.1, 1, (kw - .06) / .06) : 1})`; } else cap.style.opacity = 0;
+  const fin = $('final'); const fk = t - T.isso - .7; fin.style.opacity = fk > 0 ? 1 : 0; fin.style.transform = `scale(${pop(fk, .35)})`;
+  let fl = 0; for (const [, a] of CUTS) { const d = t - a; if (a > 0 && d >= 0 && d < .18) fl = (1 - d / .18) * .45; } $('flash').style.opacity = fl;
+  $('wm').style.opacity = .9;
+  renderer.render(scene, cam); return 1;
+};
+const EV = []; for (const [, a] of CUTS) if (a > 0) EV.push({ t: a, type: 'whoosh' });
+EV.push({ t: .9, type: 'ding' }, { t: 2.7, type: 'win' }, { t: T.ig + .4, type: 'ding' }, { t: T.se + .3, type: 'buzz' }, { t: T.somando + 3.2, type: 'ding' });
+PIECES.forEach((p, i) => EV.push({ t: T.tudo + 1.3 + i * .2, type: 'pop' })); EV.push({ t: T.sem, type: 'buzzx' });
+[T.cada, T.perso, T.cen].forEach(a => EV.push({ t: a, type: 'pop' })); [T.curt, T.com, T.comp].forEach(a => EV.push({ t: a, type: 'pop' }));
+EV.push({ t: T.constr, type: 'clang' }); [T.hist, T.cur, T.sim, T.des].forEach(a => EV.push({ t: a - .15, type: 'boing' })); EV.push({ t: T.nossa + 4, type: 'ding' });
+for (let i = 0; i < 6; i++) EV.push({ t: T.comenta + .6 + i * .8, type: 'tick' }); EV.push({ t: T.muito, type: 'win' }, { t: T.isso + .7, type: 'pop' });
+window.EVENTS = EV.filter(e => e.t < T.end - .2).sort((a, b) => a.t - b.t); window.ready = true;
+</script></body></html>
