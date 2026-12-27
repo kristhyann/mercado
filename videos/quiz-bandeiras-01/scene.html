@@ -1,0 +1,224 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35)}
+/* área segura: x 50 a 910 */
+#top{left:50px;width:860px;top:130px;display:flex;gap:16px;justify-content:center;align-items:center}
+#top span{font-weight:900;font-size:46px;padding:8px 26px;border-radius:40px;border:6px solid #111;box-shadow:0 6px 0 #111;white-space:nowrap}
+#qn{background:#fff;color:#111}
+#lvl{color:#111}
+#dots{left:50px;width:860px;top:228px;display:flex;justify-content:center;gap:7px}
+#dots i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid #111}
+#qcard{left:50px;width:860px;top:860px;text-align:center}
+#qcard div{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:58px;padding:14px 40px;border:8px solid #111;border-radius:34px;box-shadow:0 10px 0 #111}
+#opts{left:50px;width:860px;top:1010px}
+#opts .op{display:flex;align-items:center;gap:20px;background:#1D4ED8;color:#fff;font-weight:900;font-size:52px;height:92px;padding:0 22px;margin-bottom:16px;border:6px solid #111;border-radius:26px;box-shadow:0 8px 0 #111}
+#opts .op i{font-style:normal;width:66px;height:66px;border-radius:50%;background:#22D3EE;color:#111;display:flex;align-items:center;justify-content:center;flex:none;font-size:44px;border:5px solid #111}
+#opts .op b{margin-left:auto;font-size:54px}
+#opts .op.ok{background:#16A34A}
+#opts .op.no{background:#DC2626;opacity:.7}
+#ans{text-align:center;font-weight:900;font-size:92px;color:#3DFF8A;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.4);white-space:nowrap}
+#card{left:50px;width:860px;top:1030px;text-align:center}
+#card div{background:#fff;color:#111;font-weight:900;font-size:66px;line-height:1.16;padding:30px;border:9px solid #111;border-radius:40px;box-shadow:0 12px 0 #111}
+#card em{font-style:normal;color:#1D4ED8}
+#cap{left:50px;width:860px;top:1500px;text-align:center;font-weight:900;font-size:96px}
+#cap.hl{color:#22D3EE}
+#final{left:50px;width:860px;top:900px;text-align:center}
+#final div{background:#fff;color:#111;font-weight:900;font-size:72px;line-height:1.14;padding:34px;border:10px solid #111;border-radius:44px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#1D4ED8}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+#wm{left:40px;top:60px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+</style></head><body>
+<div id="top" class="o"><span id="qn">BANDEIRA 1/30</span><span id="lvl">FÁCIL</span></div>
+<div id="dots" class="o"></div>
+<div id="ans" class="o"></div>
+<div id="qcard" class="o"><div>🌍 QUAL É ESSE PAÍS?</div></div>
+<div id="opts" class="o"></div>
+<div id="card" class="o"><div id="cardt"></div></div>
+<div id="final" class="o"><div>Quantas você<br>acertou? 🌍<br><em>Comenta aí! 👇</em><br><span style="font-size:50px">Manda pra um amigo 📲<br>Segue 👉 @mentepega</span></div></div>
+<div id="cap" class="o stroke"></div>
+<div id="flash" class="o"></div>
+<div id="wm" class="o">@mentepega</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = TP.duration;
+const ALL = SN.flatMap(s => s.words);
+// [código, nome, opções, índice certo]
+const QZ = [
+  ['ar', 'ARGENTINA', ['Uruguai', 'Argentina', 'Honduras', 'Nicarágua'], 1],
+  ['us', 'ESTADOS UNIDOS', ['Libéria', 'Malásia', 'Estados Unidos', 'Porto Rico'], 2],
+  ['it', 'ITÁLIA', ['Itália', 'México', 'Irlanda', 'Hungria'], 0],
+  ['fr', 'FRANÇA', ['Holanda', 'Rússia', 'França', 'Luxemburgo'], 2],
+  ['mx', 'MÉXICO', ['Itália', 'México', 'Irã', 'Hungria'], 1],
+  ['es', 'ESPANHA', ['Espanha', 'Portugal', 'Colômbia', 'Bolívia'], 0],
+  ['kr', 'COREIA DO SUL', ['Japão', 'Coreia do Sul', 'Taiwan', 'Mongólia'], 1],
+  ['gb', 'REINO UNIDO', ['Austrália', 'Nova Zelândia', 'Islândia', 'Reino Unido'], 3],
+  ['tr', 'TURQUIA', ['Tunísia', 'Paquistão', 'Turquia', 'Argélia'], 2],
+  ['cn', 'CHINA', ['Vietnã', 'China', 'Coreia do Norte', 'Marrocos'], 1],
+  ['se', 'SUÉCIA', ['Finlândia', 'Dinamarca', 'Suécia', 'Noruega'], 2],
+  ['gr', 'GRÉCIA', ['Grécia', 'Uruguai', 'Israel', 'Finlândia'], 0],
+  ['ie', 'IRLANDA', ['Costa do Marfim', 'Irlanda', 'Itália', 'Índia'], 1],
+  ['co', 'COLÔMBIA', ['Equador', 'Venezuela', 'Colômbia', 'Romênia'], 2],
+  ['in', 'ÍNDIA', ['Níger', 'Índia', 'Irlanda', 'Bangladesh'], 1],
+  ['za', 'ÁFRICA DO SUL', ['Jamaica', 'Guiana', 'África do Sul', 'Zimbábue'], 2],
+  ['jm', 'JAMAICA', ['Jamaica', 'Brasil', 'Gabão', 'Tanzânia'], 0],
+  ['no', 'NORUEGA', ['Islândia', 'Noruega', 'Dinamarca', 'Finlândia'], 1],
+  ['eg', 'EGITO', ['Síria', 'Iêmen', 'Iraque', 'Egito'], 3],
+  ['at', 'ÁUSTRIA', ['Letônia', 'Áustria', 'Polônia', 'Peru'], 1],
+  ['bt', 'BUTÃO', ['Butão', 'Sri Lanka', 'Nepal', 'Laos'], 0],
+  ['np', 'NEPAL', ['Bangladesh', 'Nepal', 'Butão', 'Mianmar'], 1],
+  ['kg', 'QUIRGUISTÃO', ['Vietnã', 'Cazaquistão', 'Quirguistão', 'Tajiquistão'], 2],
+  ['mz', 'MOÇAMBIQUE', ['Angola', 'Zimbábue', 'Moçambique', 'Zâmbia'], 2],
+  ['bn', 'BRUNEI', ['Malásia', 'Brunei', 'Singapura', 'Filipinas'], 1],
+  ['sc', 'SEICHELES', ['Maurício', 'Comores', 'Madagascar', 'Seicheles'], 3],
+  ['ki', 'KIRIBATI', ['Tuvalu', 'Kiribati', 'Fiji', 'Samoa'], 1],
+  ['er', 'ERITREIA', ['Eritreia', 'Etiópia', 'Djibuti', 'Sudão'], 0],
+  ['kn', 'SÃO CRISTÓVÃO E NÉVIS', ['Dominica', 'São Cristóvão e Névis', 'Granada', 'Santa Lúcia'], 1],
+  ['tm', 'TURCOMENISTÃO', ['Uzbequistão', 'Turcomenistão', 'Azerbaijão', 'Afeganistão'], 1],
+];
+// tempos medidos no vídeo original: bandeira aparece (F) e a voz revela (R)
+const F = [5.6, 9.1, 13.5, 18.0, 22.5, 26.4, 30.9, 35.2, 39.5, 43.5, 52.6, 56.8, 60.2, 65.5, 69.8, 74.0, 78.6, 82.8, 86.8, 90.9, 98.1, 102.0, 105.8, 109.9, 114.2, 118.2, 122.3, 126.3, 130.3, 135.2];
+const R = [8.1, 11.84, 16.18, 21.25, 25.20, 29.56, 33.49, 37.84, 42.19, 46.28, 55.26, 59.50, 64.02, 68.52, 72.69, 76.90, 81.40, 85.50, 89.31, 93.94, 100.52, 104.54, 108.35, 112.52, 116.75, 120.76, 124.91, 129.01, 133.00, 137.78];
+const QEND = i => i === 9 ? 47.3 : i === 19 ? 95.2 : i === 29 ? 139.6 : F[i + 1];
+const END_Q = 139.6;
+const LV = i => i < 10 ? ['FÁCIL 😎', '#22D3EE'] : i < 20 ? ['MÉDIO 🤔', '#FBBF24'] : ['IMPOSSÍVEL 💀', '#C084FC'];
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .05, 300);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .6, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const NEON = c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.6, roughness: .4 });
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par, seg = 16) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c, g }; return t; };
+// fundo: degradê azul elétrico + ciano
+scene.background = canvasTex(16, 512, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); r.addColorStop(0, '#020B3B'); r.addColorStop(.45, '#1E3AFF'); r.addColorStop(.8, '#06B6D4'); r.addColorStop(1, '#0E7490'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0x0B2A8A, 14, 40);
+// ---------- luz ----------
+scene.add(new THREE.HemisphereLight(0xE0F7FF, 0x0B1A5A, 1.0));
+const sun = new THREE.DirectionalLight(0xFFFFFF, 1.7); sun.position.set(2.5, 6, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2, near: .5, far: 30 }); sun.shadow.bias = -.0004; scene.add(sun);
+const pl1 = new THREE.PointLight(0x22D3EE, 16, 9); pl1.position.set(-2.2, 3, 1.5); scene.add(pl1);
+const pl2 = new THREE.PointLight(0x3B5BFF, 16, 9); pl2.position.set(2.2, 3, 1.5); scene.add(pl2);
+const okL = new THREE.PointLight(0x30FF80, 0, 6); okL.position.set(0, 2.6, 1.6); scene.add(okL);
+// ---------- palco ----------
+const stage = grp();
+add(new THREE.CylinderGeometry(2.6, 2.8, .25, 40), MAT(0x1D4ED8, .5), 0, .12, 0, stage);
+add(new THREE.CylinderGeometry(2.0, 2.0, .27, 40), MAT(0x1E3A8A, .4), 0, .13, 0, stage);
+const ring1 = add(new THREE.TorusGeometry(2.62, .04, 8, 64), NEON(0x22D3EE), 0, .26, 0, stage); ring1.rotation.x = Math.PI / 2;
+const ring2 = add(new THREE.TorusGeometry(2.02, .03, 8, 64), NEON(0x60A5FA), 0, .28, 0, stage); ring2.rotation.x = Math.PI / 2;
+add(new THREE.PlaneGeometry(40, 40), MAT(0x0A1E6B, .8), 0, 0, 0, stage).rotation.x = -Math.PI / 2;
+const neonBars = []; for (let i = 0; i < 9; i++) { const b = box(.08, 6, .08, NEON(i % 2 ? 0x22D3EE : 0x3B82F6), -4 + i, 3, -5.5, stage); neonBars.push(b); }
+box(12, .1, .1, NEON(0x22D3EE), 0, 6.05, -5.5, stage);
+const arch = add(new THREE.TorusGeometry(2.4, .07, 8, 48, Math.PI), NEON(0x22D3EE), 0, 1.3, -2.6, stage);
+const arch2 = add(new THREE.TorusGeometry(2.7, .05, 8, 48, Math.PI), NEON(0x818CF8), 0, 1.3, -2.75, stage);
+for (const s of [-1, 1]) { const g = grp(stage); g.position.set(s * 2.4, .25, .8); cyl(.18, .22, .3, 0x111a44, 0, .15, 0, g); cyl(.13, .13, .02, NEON(0xFFFFFF), 0, .31, 0, g); }
+// globo low-poly ao fundo
+const globe = grp(); globe.position.set(0, 3.0, -4.6);
+add(new THREE.IcosahedronGeometry(1.9, 2), MAT(0x1E40AF, .6), 0, 0, 0, globe);
+for (let i = 0; i < 22; i++) { const c = add(new THREE.IcosahedronGeometry(.45 + (i % 4) * .12, 0), MAT(0x22D3EE, .7), 0, 0, 0, globe); const th = i * 2.4, ph = Math.acos(1 - 2 * ((i + .5) / 22)); c.position.set(Math.sin(ph) * Math.cos(th) * 1.65, Math.cos(ph) * 1.65, Math.sin(ph) * Math.sin(th) * 1.65); c.scale.set(1, .45, 1); c.lookAt(0, 0, 0); }
+const gRing = add(new THREE.TorusGeometry(2.3, .03, 6, 80), NEON(0x67E8F9), 0, 0, 0, globe); gRing.rotation.x = 1.2;
+// ---------- mastro + bandeira tremulando ----------
+const FW = 1.7, FH = 1.275, FX = 0, FY = 2.55;
+const POLE_X = FX - FW / 2 - .04;
+cyl(.035, .035, 3.4, MAT(0xE5E7EB, .3, { metalness: .5 }), POLE_X, 1.7, 0); add(new THREE.SphereGeometry(.07, 12, 8), MAT(0xFFD21F, .3, { metalness: .6 }), POLE_X, 3.43, 0);
+const flagGeo = new THREE.PlaneGeometry(FW, FH, 48, 32); const base = flagGeo.attributes.position.array.slice();
+const flagMat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .75, color: 0xffffff });
+const flag = new THREE.Mesh(flagGeo, flagMat); flag.castShadow = true; flag.position.set(FX, FY, 0); scene.add(flag);
+const frame = add(new THREE.PlaneGeometry(FW + .08, FH + .08), new THREE.MeshBasicMaterial({ color: 0x111111 }), 0, 0, -.02, flag); frame.visible = false;
+const qTex = canvasTex(1024, 768, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#1D4ED8'); gr.addColorStop(1, '#06B6D4'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 520px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', w / 2, h / 2 + 30); });
+const TEX = [];
+for (const q of QZ) { const svg = await (await fetch('bandeiras/' + q[0] + '.svg')).text(); const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode(); TEX.push(canvasTex(1024, 768, (g, w, h) => g.drawImage(img, 0, 0, w, h))); }
+function wave(t, amp) { const p = flagGeo.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const x = base[i], y = base[i + 1]; const u = (x + FW / 2) / FW; p[i + 2] = Math.sin(x * 4.2 - t * 5.5 + y * 1.3) * amp * u + Math.sin(x * 9 - t * 8) * amp * .25 * u; p[i + 1] = y - u * u * amp * .25; } flagGeo.attributes.position.needsUpdate = true; flagGeo.computeVertexNormals(); }
+// ---------- cronômetro 3D ----------
+const swT = canvasTex(256, 256, () => {});
+const sw = grp(); sw.visible = false;
+{ const body = cyl(.3, .3, .12, 0x22D3EE, 0, 0, 0, sw, 28); body.rotation.x = Math.PI / 2; cyl(.05, .05, .12, 0x0891B2, 0, .37, 0, sw, 10); box(.13, .05, .08, 0x0891B2, 0, .45, 0, sw);
+  const face = add(new THREE.CircleGeometry(.26, 32), new THREE.MeshBasicMaterial({ map: swT, toneMapped: false }), 0, 0, .065, sw); face.castShadow = false; }
+function paintSW(v, frac) { const g = swT.userData.g; g.clearRect(0, 0, 256, 256); g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+  g.fillStyle = v <= 1 ? '#F43F5E' : '#1D4ED8'; g.beginPath(); g.moveTo(128, 128); g.arc(128, 128, 120, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); g.closePath(); g.globalAlpha = .28; g.fill(); g.globalAlpha = 1;
+  g.fillStyle = '#111'; g.font = '900 150px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), 128, 140); swT.needsUpdate = true; }
+// ---------- título 3D ----------
+const titleG = grp();
+function text3D(lines, w, h, size, depth = 10) { const g = grp(titleG); const mk = (stroke, back) => canvasTex(1024, Math.round(1024 * h / w), c => { c.textAlign = 'center'; c.textBaseline = 'middle'; const lh = c.canvas.height / lines.length; lines.forEach((l, i) => { c.font = `900 ${size}px P,'Noto Color Emoji'`; if (stroke) { c.lineWidth = 26; c.strokeStyle = stroke; c.lineJoin = 'round'; c.strokeText(l[0], 512, lh * (i + .55)); } c.fillStyle = back || l[1]; c.fillText(l[0], 512, lh * (i + .55)); }); });
+  const front = mk('#111'), backT = mk('#0B1E6B', '#0B1E6B');
+  for (let i = depth; i >= 0; i--) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: i ? backT : front, transparent: true, depthWrite: false, toneMapped: false })); m.position.z = -i * .012; m.renderOrder = 10 + depth - i; g.add(m); } return g; }
+const tA = text3D([['QUIZ DE', '#fff']], 2.2, .45, 140, 10); tA.position.set(0, 3.35, .9);
+const tB = text3D([['BANDEIRAS', '#22D3EE']], 2.6, .55, 160, 12); tB.position.set(0, 2.85, .9);
+const tC = text3D([['30 BANDEIRAS · DO FÁCIL', '#FFD21F'], ['AO IMPOSSÍVEL 💀', '#FFD21F']], 2.3, .6, 72, 8); tC.position.set(0, 2.22, .9);
+// ---------- confete ----------
+const NC = 140; const conf = new THREE.InstancedMesh(new THREE.BoxGeometry(.05, .015, .08), new THREE.MeshBasicMaterial({ toneMapped: false }), NC); conf.frustumCulled = false; scene.add(conf);
+{ const cc = [0x22D3EE, 0xFFD21F, 0xFFFFFF, 0x60A5FA, 0x3DFF8A].map(c => new THREE.Color(c)); for (let i = 0; i < NC; i++) conf.setColorAt(i, cc[i % 5]); }
+const CV = []; for (let i = 0; i < NC; i++) CV.push([rr(-1.6, 1.6), rr(1.2, 3.2), rr(-.6, 1.4), rr(0, 6)]);
+const dmy = new THREE.Object3D(); const Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
+// ---------- HTML ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const win = (t, a, b) => t >= a && t < b;
+const optsEl = $('opts'); for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'op'; d.innerHTML = `<i>${'ABCD'[i]}</i><span></span><b></b>`; optsEl.appendChild(d); }
+const dotsEl = $('dots'); for (let i = 0; i < 30; i++) dotsEl.appendChild(document.createElement('i'));
+let lastQ = -1;
+function setQ(i) { if (i === lastQ) return; lastQ = i; const o = QZ[i][2]; [...optsEl.children].forEach((d, j) => { d.querySelector('span').textContent = o[j]; d.style.fontSize = o[j].length > 16 ? '42px' : '52px'; });
+  $('qn').textContent = `BANDEIRA ${i + 1}/30`; const [lt, lc] = LV(i); $('lvl').textContent = lt; $('lvl').style.background = lc; flagMat.map = TEX[i]; flagMat.needsUpdate = true; }
+const CARDS = [[47.3, 52.6, 'Manda pra um amigo 📲<br><em>quem acerta mais?</em><br>Agora: <span style="color:#D97706">NÍVEL MÉDIO 🤔</span>'], [95.2, 98.1, '<span style="color:#9333EA">NÍVEL IMPOSSÍVEL 💀</span><br><em>Tá preparado?</em>']];
+const EV = [];
+window.draw = function (t) {
+  let qi = -1; for (let i = 0; i < 30; i++) if (t >= F[i] && t < QEND(i)) qi = i;
+  const inTitle = t < F[0]; const card = CARDS.find(c => win(t, c[0], c[1])); const inFinal = t >= END_Q;
+  globe.rotation.y = t * .25; globe.rotation.x = .25;
+  neonBars.forEach((b, i) => b.material.emissiveIntensity = 1.0 + .8 * Math.max(0, Math.sin(t * 4 + i)));
+  ring1.material.emissiveIntensity = 1.2 + Math.sin(t * 3) * .4;
+  titleG.visible = inTitle; sw.visible = false; okL.intensity = 0;
+  // bandeira
+  let rev = false, k0 = 0;
+  if (qi >= 0) { setQ(qi); rev = t >= R[qi]; k0 = t - F[qi];
+    const inK = easeOut(clamp(k0 / .45)); flag.scale.set(Math.max(.001, inK), 1, 1); flag.rotation.y = (1 - inK) * 1.2;
+    flag.position.y = FY; wave(t, .06 + (rev ? .03 : 0));
+    // cronômetro
+    if (!rev) { sw.visible = true; const left = R[qi] - t, tot = R[qi] - F[qi]; paintSW(Math.max(1, Math.ceil(left)), 1 - left / tot); sw.position.set(FX + FW / 2 - .1, FY + FH / 2 - .05, .3); sw.scale.setScalar(pop(k0, .3)); sw.rotation.z = Math.sin(t * 10) * .06; }
+    if (rev) { okL.intensity = 10 * Math.max(0, 1 - (t - R[qi]) / 1.2) + 3; }
+  } else if (inTitle || inFinal || card) { flagMat.map = qTex; flagMat.needsUpdate = true; lastQ = -1; flag.scale.set(1, 1, 1); flag.rotation.y = 0; wave(t, .07); }
+  flag.visible = !inTitle;
+  // confete na revelação
+  const rv = qi >= 0 && rev ? t - R[qi] : -1; conf.visible = rv >= 0 && rv < 1.6;
+  if (conf.visible) { for (let i = 0; i < NC; i++) { const c = CV[i]; const k = rv / 1.6; dmy.position.set(FX + c[0] * easeOut(clamp(rv / .6)), FY + (c[1] - 2.2) * easeOut(clamp(rv / .5)) - k * k * 1.8, c[2] * easeOut(clamp(rv / .6)) + .3); dmy.rotation.set(t * 6 + c[3], t * 4 + c[3], 0); dmy.scale.setScalar(1 - k * .6); dmy.updateMatrix(); conf.setMatrixAt(i, dmy.matrix); } conf.instanceMatrix.needsUpdate = true; }
+  // câmera
+  let cp, tg;
+  if (inTitle) { const a = .25 - t * .08; cp = V(Math.sin(a) * 8.2, 2.6, Math.cos(a) * 8.2); tg = V(0, 1.75, 0); [tA, tB, tC].forEach((g, j) => { g.rotation.y = Math.sin(t * 1.3 + j) * .08; g.scale.setScalar(pop(t - j * .25, .4)); }); }
+  else if (qi >= 0) { const side = qi % 2 ? -1 : 1; const a = side * lerp(.28, .12, ease(clamp(k0 / 2.4))); let d = lerp(7.6, 7.2, ease(clamp(k0 / 2.6))); if (rev) d -= .2 * ease(clamp((t - R[qi]) / .35)); cp = V(Math.sin(a) * d, 2.3 + Math.sin(t * .7) * .05, Math.cos(a) * d); tg = V(0, 1.6, 0); }
+  else { const a = Math.sin(t * .3) * .25; cp = V(Math.sin(a) * 7.6, 2.3, Math.cos(a) * 7.6); tg = V(0, 1.6, 0); }
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateMatrixWorld(true);
+  // HTML
+  const qOn = qi >= 0; fixed($('top'), qOn || card ? 1 : 0); fixed($('dots'), qOn ? 1 : 0);
+  if (card) { const ci = CARDS.indexOf(card); $('qn').textContent = ci ? 'BANDEIRA 21/30' : 'BANDEIRA 11/30'; const [lt, lc] = LV(ci ? 20 : 10); $('lvl').textContent = lt; $('lvl').style.background = lc; }
+  [...dotsEl.children].forEach((d, j) => { const done = j < qi || (j === qi && rev); d.style.background = done ? LV(j)[1] : j === qi ? '#fff' : 'rgba(255,255,255,.25)'; d.style.transform = j === qi ? 'scale(1.35)' : 'scale(1)'; });
+  fixed($('qcard'), qOn && !rev ? pop(k0 - .15, .3) : 0);
+  const ops = [...optsEl.children];
+  if (qOn) { ops.forEach((d, j) => { const s = pop(k0 - .25 - j * .08, .28); d.style.transform = `scale(${s})`; d.style.opacity = s > 0 ? 1 : 0; const ok = j === QZ[qi][3]; d.className = 'op' + (rev ? (ok ? ' ok' : ' no') : ''); d.querySelector('b').textContent = rev ? (ok ? '✅' : '❌') : ''; if (rev && ok) d.style.transform = `scale(${1 + .06 * Math.max(0, 1 - (t - R[qi]) / .4)})`; }); optsEl.style.opacity = 1; } else optsEl.style.opacity = 0;
+  const ans = $('ans'); if (qOn && rev) { ans.textContent = '✅ ' + QZ[qi][1]; ans.style.fontSize = QZ[qi][1].length > 14 ? '62px' : '88px'; place(ans, true, 480, 915, pop(t - R[qi], .3), -2); } else ans.style.opacity = 0;
+  if (card) { $('cardt').innerHTML = card[2]; fixed($('card'), pop(t - card[0], .35)); } else fixed($('card'), 0);
+  fixed($('final'), inFinal ? pop(t - END_Q, .35) : 0);
+  const fl = $('flash'); const fk = qOn && rev ? 1 - (t - R[qi]) / .18 : -1; fl.style.opacity = fk > 0 ? fk * .35 : 0;
+  $('wm').style.opacity = 1;
+  // legenda (só fora das perguntas)
+  let wTxt = null, wSt = 0; for (const w of ALL) if (t >= w.start - .03 && t < w.end + .2) { wTxt = w.w; wSt = w.start; }
+  const cap = $('cap'); if (wTxt && !qOn && !inFinal) { cap.textContent = wTxt.toUpperCase().replace(/[,!?:.]/g, ''); cap.className = 'o stroke' + (/bandeiras|acertar|fácil|amigo|médio|impossível|preparado/i.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>

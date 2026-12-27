@@ -1,0 +1,590 @@
+{
+"duration": 146.4,
+"sentences": [
+{
+"text": "Quantas dessas bandeiras você consegue acertar? Vamos começar pelo fácil.",
+"words": [
+{
+"w": "Quantas",
+"start": 0.0,
+"end": 0.48
+},
+{
+"w": "dessas",
+"start": 0.48,
+"end": 0.74
+},
+{
+"w": "bandeiras",
+"start": 0.74,
+"end": 1.36
+},
+{
+"w": "você",
+"start": 1.36,
+"end": 1.66
+},
+{
+"w": "consegue",
+"start": 1.66,
+"end": 2.2
+},
+{
+"w": "acertar?",
+"start": 2.2,
+"end": 3.1
+},
+{
+"w": "Vamos",
+"start": 3.4,
+"end": 3.66
+},
+{
+"w": "começar",
+"start": 3.66,
+"end": 4.08
+},
+{
+"w": "pelo",
+"start": 4.08,
+"end": 4.3
+},
+{
+"w": "fácil.",
+"start": 4.3,
+"end": 5.0
+}
+]
+},
+{
+"text": "Argentina!",
+"words": [
+{
+"w": "Argentina!",
+"start": 8.1,
+"end": 8.8
+}
+]
+},
+{
+"text": "Estados Unidos!",
+"words": [
+{
+"w": "Estados",
+"start": 11.84,
+"end": 12.14
+},
+{
+"w": "Unidos!",
+"start": 12.14,
+"end": 12.84
+}
+]
+},
+{
+"text": "Itália!",
+"words": [
+{
+"w": "Itália!",
+"start": 16.18,
+"end": 16.88
+}
+]
+},
+{
+"text": "França!",
+"words": [
+{
+"w": "França!",
+"start": 21.25,
+"end": 21.95
+}
+]
+},
+{
+"text": "México!",
+"words": [
+{
+"w": "México!",
+"start": 25.2,
+"end": 25.9
+}
+]
+},
+{
+"text": "Espanha!",
+"words": [
+{
+"w": "Espanha!",
+"start": 29.56,
+"end": 30.26
+}
+]
+},
+{
+"text": "Coreia do Sul!",
+"words": [
+{
+"w": "Coreia",
+"start": 33.49,
+"end": 33.97
+},
+{
+"w": "do",
+"start": 33.97,
+"end": 34.11
+},
+{
+"w": "Sul!",
+"start": 34.11,
+"end": 34.81
+}
+]
+},
+{
+"text": "Reino Unido!",
+"words": [
+{
+"w": "Reino",
+"start": 37.84,
+"end": 38.24
+},
+{
+"w": "Unido!",
+"start": 38.24,
+"end": 38.94
+}
+]
+},
+{
+"text": "Turquia!",
+"words": [
+{
+"w": "Turquia!",
+"start": 42.19,
+"end": 42.89
+}
+]
+},
+{
+"text": "China!",
+"words": [
+{
+"w": "China!",
+"start": 46.28,
+"end": 46.98
+}
+]
+},
+{
+"text": "Manda para um amigo para ver quem acerta mais. Agora o nível médio.",
+"words": [
+{
+"w": "Manda",
+"start": 47.38,
+"end": 47.88
+},
+{
+"w": "para",
+"start": 47.88,
+"end": 48.04
+},
+{
+"w": "um",
+"start": 48.04,
+"end": 48.12
+},
+{
+"w": "amigo",
+"start": 48.12,
+"end": 48.44
+},
+{
+"w": "para",
+"start": 48.44,
+"end": 48.62
+},
+{
+"w": "ver",
+"start": 48.62,
+"end": 48.76
+},
+{
+"w": "quem",
+"start": 48.76,
+"end": 48.9
+},
+{
+"w": "acerta",
+"start": 48.9,
+"end": 49.26
+},
+{
+"w": "mais.",
+"start": 49.26,
+"end": 50.16
+},
+{
+"w": "Agora",
+"start": 50.54,
+"end": 50.86
+},
+{
+"w": "o",
+"start": 50.86,
+"end": 51.06
+},
+{
+"w": "nível",
+"start": 51.06,
+"end": 51.26
+},
+{
+"w": "médio.",
+"start": 51.26,
+"end": 51.96
+}
+]
+},
+{
+"text": "Suécia!",
+"words": [
+{
+"w": "Suécia!",
+"start": 55.26,
+"end": 55.96
+}
+]
+},
+{
+"text": "Grécia!",
+"words": [
+{
+"w": "Grécia!",
+"start": 59.5,
+"end": 60.2
+}
+]
+},
+{
+"text": "Irlanda!",
+"words": [
+{
+"w": "Irlanda!",
+"start": 64.02,
+"end": 64.72
+}
+]
+},
+{
+"text": "Colômbia!",
+"words": [
+{
+"w": "Colômbia!",
+"start": 68.52,
+"end": 69.22
+}
+]
+},
+{
+"text": "Índia!",
+"words": [
+{
+"w": "Índia!",
+"start": 72.69,
+"end": 73.39
+}
+]
+},
+{
+"text": "África do Sul!",
+"words": [
+{
+"w": "África",
+"start": 76.9,
+"end": 77.24
+},
+{
+"w": "do",
+"start": 77.24,
+"end": 77.46
+},
+{
+"w": "Sul!",
+"start": 77.46,
+"end": 78.16
+}
+]
+},
+{
+"text": "Jamaica!",
+"words": [
+{
+"w": "Jamaica!",
+"start": 81.4,
+"end": 82.1
+}
+]
+},
+{
+"text": "Noruega!",
+"words": [
+{
+"w": "Noruega!",
+"start": 85.5,
+"end": 86.2
+}
+]
+},
+{
+"text": "Egito!",
+"words": [
+{
+"w": "Egito!",
+"start": 89.31,
+"end": 90.01
+}
+]
+},
+{
+"text": "Áustria!",
+"words": [
+{
+"w": "Áustria!",
+"start": 93.94,
+"end": 94.64
+}
+]
+},
+{
+"text": "Tá preparado para o nível impossível?",
+"words": [
+{
+"w": "Tá",
+"start": 95.3,
+"end": 95.4
+},
+{
+"w": "preparado",
+"start": 95.4,
+"end": 95.94
+},
+{
+"w": "para",
+"start": 95.94,
+"end": 96.12
+},
+{
+"w": "o",
+"start": 96.12,
+"end": 96.16
+},
+{
+"w": "nível",
+"start": 96.16,
+"end": 96.36
+},
+{
+"w": "impossível?",
+"start": 96.36,
+"end": 97.06
+}
+]
+},
+{
+"text": "Butão!",
+"words": [
+{
+"w": "Butão!",
+"start": 100.52,
+"end": 101.22
+}
+]
+},
+{
+"text": "Nepal!",
+"words": [
+{
+"w": "Nepal!",
+"start": 104.54,
+"end": 105.24
+}
+]
+},
+{
+"text": "Quirguistão!",
+"words": [
+{
+"w": "Quirguistão!",
+"start": 108.35,
+"end": 109.05
+}
+]
+},
+{
+"text": "Moçambique!",
+"words": [
+{
+"w": "Moçambique!",
+"start": 112.52,
+"end": 113.22
+}
+]
+},
+{
+"text": "Brunei!",
+"words": [
+{
+"w": "Brunei!",
+"start": 116.75,
+"end": 117.45
+}
+]
+},
+{
+"text": "Seicheles!",
+"words": [
+{
+"w": "Seicheles!",
+"start": 120.76,
+"end": 121.46
+}
+]
+},
+{
+"text": "Kiribati!",
+"words": [
+{
+"w": "Kiribati!",
+"start": 124.91,
+"end": 125.61
+}
+]
+},
+{
+"text": "Eritreia!",
+"words": [
+{
+"w": "Eritreia!",
+"start": 129.01,
+"end": 129.71
+}
+]
+},
+{
+"text": "São Cristóvão e Névis!",
+"words": [
+{
+"w": "São",
+"start": 133.0,
+"end": 133.1
+},
+{
+"w": "Cristóvão",
+"start": 133.1,
+"end": 133.84
+},
+{
+"w": "e",
+"start": 133.84,
+"end": 133.98
+},
+{
+"w": "Névis!",
+"start": 133.98,
+"end": 134.68
+}
+]
+},
+{
+"text": "Turcomenistão!",
+"words": [
+{
+"w": "Turcomenistão!",
+"start": 137.78,
+"end": 138.48
+}
+]
+},
+{
+"text": "Comenta aí quantas você acertou e já segue a página para mais desafios de bandeira.",
+"words": [
+{
+"w": "Comenta",
+"start": 139.72,
+"end": 140.3
+},
+{
+"w": "aí",
+"start": 140.3,
+"end": 140.46
+},
+{
+"w": "quantas",
+"start": 140.46,
+"end": 140.8
+},
+{
+"w": "você",
+"start": 140.8,
+"end": 141.04
+},
+{
+"w": "acertou",
+"start": 141.04,
+"end": 141.62
+},
+{
+"w": "e",
+"start": 141.62,
+"end": 142.26
+},
+{
+"w": "já",
+"start": 142.26,
+"end": 142.4
+},
+{
+"w": "segue",
+"start": 142.4,
+"end": 142.66
+},
+{
+"w": "a",
+"start": 142.66,
+"end": 142.78
+},
+{
+"w": "página",
+"start": 142.78,
+"end": 143.16
+},
+{
+"w": "para",
+"start": 143.16,
+"end": 143.4
+},
+{
+"w": "mais",
+"start": 143.4,
+"end": 143.72
+},
+{
+"w": "desafios",
+"start": 143.72,
+"end": 144.28
+},
+{
+"w": "de",
+"start": 144.28,
+"end": 144.42
+},
+{
+"w": "bandeira.",
+"start": 144.42,
+"end": 145.12
+}
+]
+}
+]
+}
