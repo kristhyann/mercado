@@ -1,0 +1,978 @@
+{
+"duration": 118.21,
+"sentences": [
+{
+"text": "Você tem apenas 4 segundos para responder cada pergunta.",
+"words": [
+{
+"w": "Você",
+"start": 0.0,
+"end": 0.26
+},
+{
+"w": "tem",
+"start": 0.26,
+"end": 0.46
+},
+{
+"w": "apenas",
+"start": 0.46,
+"end": 0.78
+},
+{
+"w": "4",
+"start": 0.78,
+"end": 1.28
+},
+{
+"w": "segundos",
+"start": 1.28,
+"end": 1.76
+},
+{
+"w": "para",
+"start": 1.76,
+"end": 2.06
+},
+{
+"w": "responder",
+"start": 2.06,
+"end": 2.52
+},
+{
+"w": "cada",
+"start": 2.52,
+"end": 2.94
+},
+{
+"w": "pergunta.",
+"start": 2.94,
+"end": 3.46
+}
+]
+},
+{
+"text": "Será que consegue acertar as 10?",
+"words": [
+{
+"w": "Será",
+"start": 3.92,
+"end": 4.14
+},
+{
+"w": "que",
+"start": 4.14,
+"end": 4.3
+},
+{
+"w": "consegue",
+"start": 4.3,
+"end": 4.7
+},
+{
+"w": "acertar",
+"start": 4.7,
+"end": 5.1
+},
+{
+"w": "as",
+"start": 5.1,
+"end": 5.24
+},
+{
+"w": "10?",
+"start": 5.24,
+"end": 5.44
+}
+]
+},
+{
+"text": "Conte seus acertos, e não vale pesquisar.",
+"words": [
+{
+"w": "Conte",
+"start": 6.0,
+"end": 6.26
+},
+{
+"w": "seus",
+"start": 6.26,
+"end": 6.44
+},
+{
+"w": "acertos,",
+"start": 6.44,
+"end": 6.9
+},
+{
+"w": "e",
+"start": 7.16,
+"end": 7.34
+},
+{
+"w": "não",
+"start": 7.34,
+"end": 7.6
+},
+{
+"w": "vale",
+"start": 7.6,
+"end": 7.98
+},
+{
+"w": "pesquisar.",
+"start": 7.98,
+"end": 8.52
+}
+]
+},
+{
+"text": "Qual é o maior planeta do sistema solar?",
+"words": [
+{
+"w": "Qual",
+"start": 9.22,
+"end": 9.26
+},
+{
+"w": "é",
+"start": 9.26,
+"end": 9.46
+},
+{
+"w": "o",
+"start": 9.46,
+"end": 9.58
+},
+{
+"w": "maior",
+"start": 9.58,
+"end": 9.84
+},
+{
+"w": "planeta",
+"start": 9.84,
+"end": 10.4
+},
+{
+"w": "do",
+"start": 10.4,
+"end": 10.6
+},
+{
+"w": "sistema",
+"start": 10.6,
+"end": 10.94
+},
+{
+"w": "solar?",
+"start": 10.94,
+"end": 11.32
+}
+]
+},
+{
+"text": "Júpiter.",
+"words": [
+{
+"w": "Júpiter.",
+"start": 16.33,
+"end": 16.85
+}
+]
+},
+{
+"text": "Quantos corações tem um polvo?",
+"words": [
+{
+"w": "Quantos",
+"start": 18.29,
+"end": 18.63
+},
+{
+"w": "corações",
+"start": 18.63,
+"end": 19.11
+},
+{
+"w": "tem",
+"start": 19.11,
+"end": 19.37
+},
+{
+"w": "um",
+"start": 19.37,
+"end": 19.55
+},
+{
+"w": "polvo?",
+"start": 19.55,
+"end": 19.93
+}
+]
+},
+{
+"text": "Três.",
+"words": [
+{
+"w": "Três.",
+"start": 24.94,
+"end": 25.28
+}
+]
+},
+{
+"text": "Qual é o animal terrestre mais rápido do mundo?",
+"words": [
+{
+"w": "Qual",
+"start": 26.64,
+"end": 26.86
+},
+{
+"w": "é",
+"start": 26.86,
+"end": 27.02
+},
+{
+"w": "o",
+"start": 27.02,
+"end": 27.14
+},
+{
+"w": "animal",
+"start": 27.14,
+"end": 27.32
+},
+{
+"w": "terrestre",
+"start": 27.32,
+"end": 27.98
+},
+{
+"w": "mais",
+"start": 27.98,
+"end": 28.26
+},
+{
+"w": "rápido",
+"start": 28.26,
+"end": 28.74
+},
+{
+"w": "do",
+"start": 28.74,
+"end": 28.96
+},
+{
+"w": "mundo?",
+"start": 28.96,
+"end": 29.22
+}
+]
+},
+{
+"text": "Guepardo.",
+"words": [
+{
+"w": "Guepardo.",
+"start": 34.21,
+"end": 34.73
+}
+]
+},
+{
+"text": "Quantos ossos tem normalmente um adulto?",
+"words": [
+{
+"w": "Quantos",
+"start": 36.11,
+"end": 36.51
+},
+{
+"w": "ossos",
+"start": 36.51,
+"end": 36.85
+},
+{
+"w": "tem",
+"start": 36.85,
+"end": 37.05
+},
+{
+"w": "normalmente",
+"start": 37.05,
+"end": 37.63
+},
+{
+"w": "um",
+"start": 37.63,
+"end": 37.85
+},
+{
+"w": "adulto?",
+"start": 37.85,
+"end": 38.33
+}
+]
+},
+{
+"text": "206.",
+"words": [
+{
+"w": "206.",
+"start": 43.4,
+"end": 44.08
+}
+]
+},
+{
+"text": "Qual é o maior oceano do planeta?",
+"words": [
+{
+"w": "Qual",
+"start": 45.565000000000005,
+"end": 45.76500000000001
+},
+{
+"w": "é",
+"start": 45.74,
+"end": 45.94
+},
+{
+"w": "o",
+"start": 45.94,
+"end": 46.04
+},
+{
+"w": "maior",
+"start": 46.04,
+"end": 46.34
+},
+{
+"w": "oceano",
+"start": 46.34,
+"end": 46.9
+},
+{
+"w": "do",
+"start": 46.9,
+"end": 47.04
+},
+{
+"w": "planeta?",
+"start": 47.04,
+"end": 47.4
+}
+]
+},
+{
+"text": "Pacífico.",
+"words": [
+{
+"w": "Pacífico.",
+"start": 52.43,
+"end": 53.11
+}
+]
+},
+{
+"text": "Se você acertou todas até aqui, segue o perfil, porque agora vai ficar mais difícil.",
+"words": [
+{
+"w": "Se",
+"start": 54.35,
+"end": 54.49
+},
+{
+"w": "você",
+"start": 54.49,
+"end": 54.67
+},
+{
+"w": "acertou",
+"start": 54.67,
+"end": 55.13
+},
+{
+"w": "todas",
+"start": 55.13,
+"end": 55.49
+},
+{
+"w": "até",
+"start": 55.49,
+"end": 55.83
+},
+{
+"w": "aqui,",
+"start": 55.83,
+"end": 56.09
+},
+{
+"w": "segue",
+"start": 56.41,
+"end": 56.69
+},
+{
+"w": "o",
+"start": 56.69,
+"end": 56.81
+},
+{
+"w": "perfil,",
+"start": 56.81,
+"end": 57.17
+},
+{
+"w": "porque",
+"start": 57.35,
+"end": 57.57
+},
+{
+"w": "agora",
+"start": 57.57,
+"end": 57.95
+},
+{
+"w": "vai",
+"start": 57.95,
+"end": 58.13
+},
+{
+"w": "ficar",
+"start": 58.13,
+"end": 58.39
+},
+{
+"w": "mais",
+"start": 58.39,
+"end": 58.83
+},
+{
+"w": "difícil.",
+"start": 58.83,
+"end": 59.21
+}
+]
+},
+{
+"text": "Qual planeta gira quase deitado?",
+"words": [
+{
+"w": "Qual",
+"start": 59.93,
+"end": 59.93
+},
+{
+"w": "planeta",
+"start": 59.93,
+"end": 60.39
+},
+{
+"w": "gira",
+"start": 60.39,
+"end": 60.81
+},
+{
+"w": "quase",
+"start": 60.81,
+"end": 61.27
+},
+{
+"w": "deitado?",
+"start": 61.27,
+"end": 61.79
+}
+]
+},
+{
+"text": "Urano.",
+"words": [
+{
+"w": "Urano.",
+"start": 66.7,
+"end": 67.08
+}
+]
+},
+{
+"text": "Qual animal possui três pálpebras em cada olho?",
+"words": [
+{
+"w": "Qual",
+"start": 68.46,
+"end": 68.58
+},
+{
+"w": "animal",
+"start": 68.58,
+"end": 68.94
+},
+{
+"w": "possui",
+"start": 68.94,
+"end": 69.42
+},
+{
+"w": "três",
+"start": 69.42,
+"end": 69.76
+},
+{
+"w": "pálpebras",
+"start": 69.76,
+"end": 70.38
+},
+{
+"w": "em",
+"start": 70.38,
+"end": 70.58
+},
+{
+"w": "cada",
+"start": 70.58,
+"end": 70.82
+},
+{
+"w": "olho?",
+"start": 70.82,
+"end": 71.16
+}
+]
+},
+{
+"text": "Camelo.",
+"words": [
+{
+"w": "Camelo.",
+"start": 76.05,
+"end": 76.53
+}
+]
+},
+{
+"text": "Qual é o menor osso do corpo humano?",
+"words": [
+{
+"w": "Qual",
+"start": 77.91,
+"end": 78.01
+},
+{
+"w": "é",
+"start": 78.01,
+"end": 78.17
+},
+{
+"w": "o",
+"start": 78.17,
+"end": 78.23
+},
+{
+"w": "menor",
+"start": 78.23,
+"end": 78.57
+},
+{
+"w": "osso",
+"start": 78.57,
+"end": 78.99
+},
+{
+"w": "do",
+"start": 78.99,
+"end": 79.11
+},
+{
+"w": "corpo",
+"start": 79.11,
+"end": 79.35
+},
+{
+"w": "humano?",
+"start": 79.35,
+"end": 79.71
+}
+]
+},
+{
+"text": "Estribo.",
+"words": [
+{
+"w": "Estribo.",
+"start": 84.7,
+"end": 85.24
+}
+]
+},
+{
+"text": "Qual planeta tem o dia mais curto?",
+"words": [
+{
+"w": "Qual",
+"start": 86.49499999999999,
+"end": 86.695
+},
+{
+"w": "planeta",
+"start": 86.66,
+"end": 87.08
+},
+{
+"w": "tem",
+"start": 87.08,
+"end": 87.42
+},
+{
+"w": "o",
+"start": 87.42,
+"end": 87.5
+},
+{
+"w": "dia",
+"start": 87.5,
+"end": 87.68
+},
+{
+"w": "mais",
+"start": 87.68,
+"end": 87.96
+},
+{
+"w": "curto?",
+"start": 87.96,
+"end": 88.42
+}
+]
+},
+{
+"text": "Júpiter.",
+"words": [
+{
+"w": "Júpiter.",
+"start": 93.35,
+"end": 93.79
+}
+]
+},
+{
+"text": "E agora, a última pergunta.",
+"words": [
+{
+"w": "E",
+"start": 95.115,
+"end": 95.255
+},
+{
+"w": "agora,",
+"start": 95.23,
+"end": 95.59
+},
+{
+"w": "a",
+"start": 95.85,
+"end": 95.95
+},
+{
+"w": "última",
+"start": 95.95,
+"end": 96.27
+},
+{
+"w": "pergunta.",
+"start": 96.27,
+"end": 96.69
+}
+]
+},
+{
+"text": "Qual metal é líquido a 25 graus?",
+"words": [
+{
+"w": "Qual",
+"start": 97.25,
+"end": 97.43
+},
+{
+"w": "metal",
+"start": 97.43,
+"end": 97.81
+},
+{
+"w": "é",
+"start": 97.81,
+"end": 98.05
+},
+{
+"w": "líquido",
+"start": 98.05,
+"end": 98.47
+},
+{
+"w": "a",
+"start": 98.47,
+"end": 98.59
+},
+{
+"w": "25",
+"start": 98.59,
+"end": 99.19
+},
+{
+"w": "graus?",
+"start": 99.19,
+"end": 99.61
+}
+]
+},
+{
+"text": "Mercúrio!",
+"words": [
+{
+"w": "Mercúrio!",
+"start": 104.92,
+"end": 105.6
+}
+]
+},
+{
+"text": "Quantas você acertou?",
+"words": [
+{
+"w": "Quantas",
+"start": 106.46,
+"end": 106.82
+},
+{
+"w": "você",
+"start": 106.82,
+"end": 107.02
+},
+{
+"w": "acertou?",
+"start": 107.02,
+"end": 107.5
+}
+]
+},
+{
+"text": "Comenta a sua pontuação de 0 a 10.",
+"words": [
+{
+"w": "Comenta",
+"start": 107.78,
+"end": 108.16
+},
+{
+"w": "a",
+"start": 108.16,
+"end": 108.26
+},
+{
+"w": "sua",
+"start": 108.26,
+"end": 108.34
+},
+{
+"w": "pontuação",
+"start": 108.34,
+"end": 108.94
+},
+{
+"w": "de",
+"start": 108.94,
+"end": 109.08
+},
+{
+"w": "0",
+"start": 109.08,
+"end": 109.42
+},
+{
+"w": "a",
+"start": 109.42,
+"end": 109.52
+},
+{
+"w": "10.",
+"start": 109.52,
+"end": 109.76
+}
+]
+},
+{
+"text": "Nossa missão é chegar aos 800 seguidores.",
+"words": [
+{
+"w": "Nossa",
+"start": 110.1,
+"end": 110.32
+},
+{
+"w": "missão",
+"start": 110.32,
+"end": 110.84
+},
+{
+"w": "é",
+"start": 110.84,
+"end": 110.94
+},
+{
+"w": "chegar",
+"start": 110.94,
+"end": 111.18
+},
+{
+"w": "aos",
+"start": 111.18,
+"end": 111.38
+},
+{
+"w": "800",
+"start": 111.38,
+"end": 111.86
+},
+{
+"w": "seguidores.",
+"start": 111.86,
+"end": 112.6
+}
+]
+},
+{
+"text": "Segue o perfil para participar do próximo desafio, que será ainda mais difícil.",
+"words": [
+{
+"w": "Segue",
+"start": 112.94,
+"end": 113.28
+},
+{
+"w": "o",
+"start": 113.28,
+"end": 113.36
+},
+{
+"w": "perfil",
+"start": 113.36,
+"end": 113.74
+},
+{
+"w": "para",
+"start": 113.74,
+"end": 113.9
+},
+{
+"w": "participar",
+"start": 113.9,
+"end": 114.34
+},
+{
+"w": "do",
+"start": 114.34,
+"end": 114.62
+},
+{
+"w": "próximo",
+"start": 114.62,
+"end": 114.98
+},
+{
+"w": "desafio,",
+"start": 114.98,
+"end": 115.66
+},
+{
+"w": "que",
+"start": 115.76,
+"end": 115.92
+},
+{
+"w": "será",
+"start": 115.92,
+"end": 116.2
+},
+{
+"w": "ainda",
+"start": 116.2,
+"end": 116.5
+},
+{
+"w": "mais",
+"start": 116.5,
+"end": 117.0
+},
+{
+"w": "difícil.",
+"start": 117.0,
+"end": 117.34
+}
+]
+}
+],
+"quiz": [
+{
+"q0": 9.125,
+"timer": 11.725,
+"rev": 15.725,
+"ans": 16.275
+},
+{
+"q0": 18.255,
+"timer": 20.295,
+"rev": 24.295,
+"ans": 24.845
+},
+{
+"q0": 26.625,
+"timer": 29.545,
+"rev": 33.545,
+"ans": 34.095
+},
+{
+"q0": 36.075,
+"timer": 38.555,
+"rev": 42.555,
+"ans": 43.105
+},
+{
+"q0": 45.545,
+"timer": 47.845,
+"rev": 51.845,
+"ans": 52.395
+},
+{
+"q0": 59.775,
+"timer": 62.095,
+"rev": 66.095,
+"ans": 66.645
+},
+{
+"q0": 68.425,
+"timer": 71.505,
+"rev": 75.505,
+"ans": 76.055
+},
+{
+"q0": 77.835,
+"timer": 80.075,
+"rev": 84.075,
+"ans": 84.625
+},
+{
+"q0": 86.475,
+"timer": 88.645,
+"rev": 92.645,
+"ans": 93.195
+},
+{
+"q0": 95.095,
+"timer": 100.375,
+"rev": 104.375,
+"ans": 104.925
+}
+],
+"outro": 105.96
+}
