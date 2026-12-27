@@ -1,0 +1,485 @@
+{
+"duration": 65.0,
+"sentences": [
+{
+"text": "Qual alimento nunca vence?",
+"words": [
+{
+"w": "Qual",
+"start": 0.0,
+"end": 0.24
+},
+{
+"w": "alimento",
+"start": 0.24,
+"end": 0.52
+},
+{
+"w": "nunca",
+"start": 0.52,
+"end": 0.8
+},
+{
+"w": "vence?",
+"start": 0.8,
+"end": 1.5
+}
+]
+},
+{
+"text": "O mel!",
+"words": [
+{
+"w": "O",
+"start": 6.54,
+"end": 6.86
+},
+{
+"w": "mel!",
+"start": 6.86,
+"end": 7.56
+}
+]
+},
+{
+"text": "Joana tem 19 anos. Se ela nascesse 9 anos atrás, quantos anos ela teria?",
+"words": [
+{
+"w": "Joana",
+"start": 8.98,
+"end": 9.3
+},
+{
+"w": "tem",
+"start": 9.3,
+"end": 9.5
+},
+{
+"w": "19",
+"start": 9.5,
+"end": 9.9
+},
+{
+"w": "anos.",
+"start": 9.9,
+"end": 10.62
+},
+{
+"w": "Se",
+"start": 10.62,
+"end": 10.8
+},
+{
+"w": "ela",
+"start": 10.8,
+"end": 10.96
+},
+{
+"w": "nascesse",
+"start": 10.96,
+"end": 11.4
+},
+{
+"w": "9",
+"start": 11.4,
+"end": 11.64
+},
+{
+"w": "anos",
+"start": 11.64,
+"end": 11.92
+},
+{
+"w": "atrás,",
+"start": 11.92,
+"end": 12.46
+},
+{
+"w": "quantos",
+"start": 12.46,
+"end": 12.72
+},
+{
+"w": "anos",
+"start": 12.72,
+"end": 12.94
+},
+{
+"w": "ela",
+"start": 12.94,
+"end": 13.16
+},
+{
+"w": "teria?",
+"start": 13.16,
+"end": 13.86
+}
+]
+},
+{
+"text": "9 anos!",
+"words": [
+{
+"w": "9",
+"start": 19.18,
+"end": 19.54
+},
+{
+"w": "anos!",
+"start": 19.54,
+"end": 20.24
+}
+]
+},
+{
+"text": "Escolha um dos lados. Lado A pra ganhar 15 reais agora. Ou Lado B pra ganhar 350 mil.",
+"words": [
+{
+"w": "Escolha",
+"start": 21.34,
+"end": 21.78
+},
+{
+"w": "um",
+"start": 21.78,
+"end": 21.94
+},
+{
+"w": "dos",
+"start": 21.94,
+"end": 22.04
+},
+{
+"w": "lados.",
+"start": 22.04,
+"end": 22.84
+},
+{
+"w": "Lado",
+"start": 22.84,
+"end": 23.06
+},
+{
+"w": "A",
+"start": 23.06,
+"end": 23.28
+},
+{
+"w": "pra",
+"start": 23.28,
+"end": 23.42
+},
+{
+"w": "ganhar",
+"start": 23.42,
+"end": 23.68
+},
+{
+"w": "15",
+"start": 23.68,
+"end": 24.04
+},
+{
+"w": "reais",
+"start": 24.04,
+"end": 24.36
+},
+{
+"w": "agora.",
+"start": 24.36,
+"end": 25.08
+},
+{
+"w": "Ou",
+"start": 25.08,
+"end": 25.36
+},
+{
+"w": "Lado",
+"start": 25.36,
+"end": 25.6
+},
+{
+"w": "B",
+"start": 25.6,
+"end": 25.84
+},
+{
+"w": "pra",
+"start": 25.84,
+"end": 26.02
+},
+{
+"w": "ganhar",
+"start": 26.02,
+"end": 26.28
+},
+{
+"w": "350",
+"start": 26.28,
+"end": 26.7
+},
+{
+"w": "mil.",
+"start": 26.7,
+"end": 27.4
+}
+]
+},
+{
+"text": "Mas é preciso namorar com a segunda pessoa quando você compartilha no WhatsApp.",
+"words": [
+{
+"w": "Mas",
+"start": 27.96,
+"end": 28.16
+},
+{
+"w": "é",
+"start": 28.16,
+"end": 28.28
+},
+{
+"w": "preciso",
+"start": 28.28,
+"end": 28.52
+},
+{
+"w": "namorar",
+"start": 28.52,
+"end": 28.92
+},
+{
+"w": "com",
+"start": 28.92,
+"end": 29.12
+},
+{
+"w": "a",
+"start": 29.12,
+"end": 29.22
+},
+{
+"w": "segunda",
+"start": 29.22,
+"end": 29.48
+},
+{
+"w": "pessoa",
+"start": 29.48,
+"end": 30.16
+},
+{
+"w": "quando",
+"start": 30.16,
+"end": 30.46
+},
+{
+"w": "você",
+"start": 30.46,
+"end": 30.7
+},
+{
+"w": "compartilha",
+"start": 30.7,
+"end": 31.26
+},
+{
+"w": "no",
+"start": 31.26,
+"end": 31.42
+},
+{
+"w": "WhatsApp.",
+"start": 31.42,
+"end": 32.12
+}
+]
+},
+{
+"text": "Lado A curte o vídeo. E Lado B comenta.",
+"words": [
+{
+"w": "Lado",
+"start": 37.59,
+"end": 37.93
+},
+{
+"w": "A",
+"start": 37.93,
+"end": 38.13
+},
+{
+"w": "curte",
+"start": 38.13,
+"end": 38.45
+},
+{
+"w": "o",
+"start": 38.45,
+"end": 38.53
+},
+{
+"w": "vídeo.",
+"start": 38.53,
+"end": 39.19
+},
+{
+"w": "E",
+"start": 39.19,
+"end": 39.37
+},
+{
+"w": "Lado",
+"start": 39.37,
+"end": 39.53
+},
+{
+"w": "B",
+"start": 39.53,
+"end": 39.71
+},
+{
+"w": "comenta.",
+"start": 39.71,
+"end": 40.41
+}
+]
+},
+{
+"text": "O que é o que é, nasce a socos e morre a facadas?",
+"words": [
+{
+"w": "O",
+"start": 42.65,
+"end": 42.97
+},
+{
+"w": "que",
+"start": 42.97,
+"end": 43.11
+},
+{
+"w": "é",
+"start": 43.11,
+"end": 43.19
+},
+{
+"w": "o",
+"start": 43.19,
+"end": 43.27
+},
+{
+"w": "que",
+"start": 43.27,
+"end": 43.41
+},
+{
+"w": "é,",
+"start": 43.41,
+"end": 43.73
+},
+{
+"w": "nasce",
+"start": 43.73,
+"end": 43.91
+},
+{
+"w": "a",
+"start": 43.91,
+"end": 44.01
+},
+{
+"w": "socos",
+"start": 44.01,
+"end": 44.29
+},
+{
+"w": "e",
+"start": 44.29,
+"end": 44.47
+},
+{
+"w": "morre",
+"start": 44.47,
+"end": 44.67
+},
+{
+"w": "a",
+"start": 44.67,
+"end": 44.8
+},
+{
+"w": "facadas?",
+"start": 44.8,
+"end": 45.5
+}
+]
+},
+{
+"text": "Qual é a metade de 5 mais 5?",
+"words": [
+{
+"w": "Qual",
+"start": 53.1,
+"end": 53.19
+},
+{
+"w": "é",
+"start": 53.19,
+"end": 53.31
+},
+{
+"w": "a",
+"start": 53.31,
+"end": 53.37
+},
+{
+"w": "metade",
+"start": 53.37,
+"end": 53.75
+},
+{
+"w": "de",
+"start": 53.75,
+"end": 53.89
+},
+{
+"w": "5",
+"start": 53.89,
+"end": 54.17
+},
+{
+"w": "mais",
+"start": 54.17,
+"end": 54.33
+},
+{
+"w": "5?",
+"start": 54.33,
+"end": 55.03
+}
+]
+},
+{
+"text": "7 e meio!",
+"words": [
+{
+"w": "7",
+"start": 60.56,
+"end": 60.94
+},
+{
+"w": "e",
+"start": 60.94,
+"end": 61.1
+},
+{
+"w": "meio!",
+"start": 61.1,
+"end": 61.8
+}
+]
+}
+]
+}
