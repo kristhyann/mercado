@@ -266,6 +266,7 @@ function Diagnostics() {
 export function Settings() {
   const { store, state } = useApp();
   const updateReady = useObservable(updates);
+  const running = state.run?.status === 'running';
   return (
     <div className="mx-auto max-w-2xl">
       <PageTitle title="Configurações" />
@@ -310,7 +311,7 @@ export function Settings() {
         <div className="flex flex-wrap gap-2">
           <InstallButton />
           {updateReady && (
-            <Button tone="primary" icon={RefreshCw} onClick={() => updates.apply()}>
+            <Button tone="primary" icon={RefreshCw} disabled={running} onClick={() => updates.apply()}>
               Atualizar agora
             </Button>
           )}

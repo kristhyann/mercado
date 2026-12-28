@@ -340,3 +340,59 @@ describe('falhas', () => {
     expect(await t.run()).toMatchObject({ status: 'completed', attempted: 3, succeeded: 2, failed: 1 });
   });
 });
+
+describe('robustez', () => {
+  it('com a aba líder parada em segundo plano, a aba visível mantém os disparos', async () => {
+    const shared = { name: freshName(), locks: new FakeLocks(), notifier: new FakeNotifier() };
+    // O relógio da líder não anda: é o navegador congelando uma aba esquecida.
+    await tab(shared);
+    const visible = await tab({ ...shared, clock: new FakeClock(), isVisible: () => true });
+    await visible.launch({ quantity: 3, interval: every30s });
+    await visible.clock.advance(60_000);
+    expect(shared.notifier.shown).toHaveLength(3);
+    expect(new Set(shared.notifier.shown.map((item) => item.tag)).size).toBe(3);
+    expect(await visible.run()).toMatchObject({ status: 'completed', attempted: 3, succeeded: 3 });
+  });
+
+  it('abrir uma segunda aba visível não interrompe nem adianta a execução', async () => {
+    const shared = { name: freshName(), locks: new FakeLocks(), notifier: new FakeNotifier(), clock: new FakeClock() };
+    const first = await tab({ ...shared, isVisible: () => true });
+    await first.launch({ quantity: 5, interval: every30s });
+    await tab({ ...shared, isVisible: () => true });
+    await shared.clock.advance(29_000);
+    expect(shared.notifier.shown).toHaveLength(1);
+    await shared.clock.advance(1_000);
+    expect(shared.notifier.shown).toHaveLength(2);
+    expect((await first.run()).status).toBe('running');
+  });
+
+  it('com o relógio atrasado, uma nova execução não fica escondida atrás da antiga', async () => {
+    const t = await tab();
+    await t.engine.cancel(await t.launch({ quantity: 2, interval: every30s }));
+    t.clock.time -= 3_600_000;
+    const created = await t.engine.create(makeConfig({ quantity: 2 }));
+    expect(created.ok).toBe(true);
+    expect((await t.run()).status).toBe('waiting');
+  });
+
+  it('com o relógio atrasado, o teste avulso não fica bloqueado', async () => {
+    const t = await tab();
+    await t.engine.sendTest(makeConfig());
+    t.clock.time -= 3_600_000;
+    expect(await t.engine.sendTest(makeConfig())).toEqual({ ok: true });
+  });
+
+  it('aba que fecha no meio do último disparo não deixa a execução presa', async () => {
+    const shared = { name: freshName(), locks: new FakeLocks(), clock: new FakeClock() };
+    const leader = await tab(shared);
+    const stuck = new FakeNotifier();
+    stuck.gate = new Promise(() => {});
+    const other = await tab({ ...shared, notifier: stuck });
+    const id = await leader.launch({ quantity: 1, interval: { mode: 'manual' } });
+    void other.engine.fireManual(id);
+    await settle();
+    other.close();
+    await shared.clock.advance(120_000);
+    expect(await leader.run()).toMatchObject({ status: 'completed', attempted: 1, succeeded: 0, failed: 1 });
+  });
+});

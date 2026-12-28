@@ -46,9 +46,9 @@ function PermissionNotice() {
     unsupported: 'Este navegador não oferece notificações. No iPhone, instale o app na Tela de Início.',
   }[state.permission];
   return (
-    <div className="mb-4 flex items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-2.5 pl-4 text-sm font-medium">
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-2.5 pl-4 text-sm font-medium">
       <BellRing size={20} className="shrink-0" aria-hidden />
-      <p className="flex-1">{text}</p>
+      <p className="min-w-32 flex-1">{text}</p>
       {state.permission === 'default' && <ActionButton action={store.requestPermission}>Autorizar</ActionButton>}
     </div>
   );
@@ -58,8 +58,8 @@ function PermissionNotice() {
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-14 items-center justify-between gap-3">
-      <span className="shrink-0 font-medium">{label}</span>
+    <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-3">
+      <span className="font-medium">{label}</span>
       {children}
     </div>
   );
@@ -71,7 +71,7 @@ function AdvancedValue({ label, children }: { label: string; children: ReactNode
     <button
       type="button"
       onClick={() => go('notificacoes')}
-      className="-mr-1 flex min-h-11 min-w-0 items-center gap-1 rounded-lg pl-2 font-semibold"
+      className="-mr-1 flex min-h-11 max-w-[65%] min-w-0 items-center gap-1 rounded-lg pl-2 font-semibold"
     >
       <span className="sr-only">{label}: </span>
       <span className="truncate">{children}</span>
@@ -88,7 +88,7 @@ function IntervalSelect({ program }: { program: Program }) {
   return (
     <select
       aria-label="Intervalo"
-      className="inline-field -mr-1 max-w-56"
+      className="inline-field -mr-1 max-w-44 min-[25rem]:max-w-56"
       value={current}
       onChange={({ target }) => {
         if (target.value === 'custom') go('notificacoes');
@@ -144,7 +144,7 @@ function Composer() {
               <MoneyInput
                 aria-label="Valor de cada notificação"
                 aria-invalid={Boolean(errors.value)}
-                className="inline-field -mr-2 w-40"
+                className="inline-field -mr-2 w-40 max-w-full"
                 cents={program.value.cents}
                 onChange={(cents) => update({ value: { mode: 'fixed', cents } })}
               />
@@ -186,8 +186,10 @@ function Composer() {
           <Row label="Mais opções">
             <AdvancedValue label="Mais opções">
               {program.startAt === null
-                ? program.events.map((event) => EVENTS[event].label).join(', ')
-                : `Início ${formatDateTime(program.startAt)}`}
+                ? program.events.map((event) => EVENTS[event].label).join(', ') || 'Escolher eventos'
+                : Number.isFinite(program.startAt)
+                  ? `Início ${formatDateTime(program.startAt)}`
+                  : 'Definir início'}
             </AdvancedValue>
           </Row>
         </div>
@@ -202,7 +204,7 @@ function Composer() {
             </p>
           )}
         </div>
-        <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-1 flex gap-2 bg-bg py-2 lg:static">
+        <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-1 flex flex-wrap gap-2 bg-bg py-2 lg:static">
           <ActionButton tone="primary" icon={Play} className="flex-1" disabled={Boolean(error)} action={store.launch}>
             {program.startAt === null ? 'Iniciar' : 'Programar início'}
           </ActionButton>
@@ -225,7 +227,7 @@ function Stats({ run }: { run: Run }) {
     ['Falhas', run.failed],
   ];
   return (
-    <dl className="flex justify-between gap-2">
+    <dl className="flex flex-wrap justify-between gap-2">
       {stats.map(([label, value]) => (
         <div key={label} className="flex flex-col-reverse">
           <dt className="text-[0.6875rem] text-muted min-[25rem]:text-xs">{label}</dt>
@@ -304,13 +306,13 @@ function StatusLine({ run }: { run: Run }) {
 }
 
 const Progress = ({ run }: { run: Run }) => (
-  <span className="text-sm text-muted tabular-nums" data-testid="run-progress">
+  <span className="text-sm whitespace-nowrap text-muted tabular-nums" data-testid="run-progress">
     {run.attempted} de {run.config.quantity} disparos
   </span>
 );
 
 const SimulatedValue = ({ run }: { run: Run }) => (
-  <span className="font-bold tabular-nums" data-testid="run-value">
+  <span className="font-bold whitespace-nowrap tabular-nums" data-testid="run-value">
     {formatCents(run.valueCents)}
   </span>
 );
@@ -322,7 +324,7 @@ function ActiveRun({ run }: { run: Run }) {
   const end = projectedEnd(run);
   return (
     <section aria-label="Execução" className="mx-auto max-w-xl rounded-2xl border border-line bg-surface p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3">
         <StatusLine run={run} />
         <Progress run={run} />
       </div>
@@ -333,7 +335,7 @@ function ActiveRun({ run }: { run: Run }) {
       </div>
       {run.reason && <p className="mt-4 rounded-xl bg-sunken p-3 text-sm">{run.reason}</p>}
 
-      <div className="mt-5 flex gap-2 *:flex-1 *:px-3!">
+      <div className="mt-5 flex flex-wrap gap-2 *:flex-1 *:px-3!">
         {can(status, 'start') && (
           <ActionButton tone="primary" icon={Play} action={() => store.start(run.id)}>
             {run.nextAt ? 'Iniciar agora' : 'Iniciar'}
@@ -360,7 +362,7 @@ function ActiveRun({ run }: { run: Run }) {
       </div>
 
       <div className="mt-5 border-t border-line pt-4">
-        <p className="mb-3 flex items-baseline justify-between gap-3">
+        <p className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
           <span className="text-sm text-muted">Total simulado</span>
           <span className="text-xl">
             <SimulatedValue run={run} />

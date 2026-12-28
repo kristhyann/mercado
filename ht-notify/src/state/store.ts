@@ -4,7 +4,10 @@ import { describeStorageError } from '../data/db';
 import type { AppConfig, Repository } from '../data/repository';
 import { newProgram } from '../domain/defaults';
 import { withKindMode } from '../domain/events';
+import { LIMITS } from '../domain/limits';
+import { parseProgram } from '../domain/parse';
 import { newId } from '../domain/random';
+import { cleanText } from '../domain/text';
 import type { Platform, Program, Run, RunConfig, Settings } from '../domain/types';
 import { validateProgram } from '../domain/validation';
 import type { Engine, Outcome } from '../engine/engine';
@@ -148,7 +151,7 @@ export class AppStore extends Observable<AppState> {
 
   duplicatePlatform = (platform: Platform): Promise<boolean> => {
     const now = Date.now();
-    const name = `${platform.name.slice(0, 32)} (cópia)`;
+    const name = `${cleanText(platform.name, LIMITS.platformName - 8)} (cópia)`;
     const copy = { ...platform, id: newId(), name, createdAt: now, updatedAt: now };
     return this.attempt(() => this.repository.savePlatform(copy), 'Plataforma duplicada');
   };
@@ -202,7 +205,7 @@ export class AppStore extends Observable<AppState> {
   cancel = async (id: string): Promise<boolean> => this.report(await this.engine.cancel(id), 'Execução cancelada');
   fireManual = (id: string): Promise<boolean> => this.permitted(() => this.engine.fireManual(id));
   sendTest = (): Promise<boolean> =>
-    this.permitted(() => this.engine.sendTest(this.runConfig()), 'Teste aceito pela API de notificações');
+    this.permitted(() => this.engine.sendTest(this.runConfig()), 'Teste aceito pelo navegador');
 
   // ---- Interno ------------------------------------------------------------
 
@@ -258,7 +261,10 @@ export class AppStore extends Observable<AppState> {
     } while (seen !== this.edits);
     // Não sobrescreve o que o usuário está digitando, a menos que a plataforma tenha sumido.
     const current = this.get().program;
-    const keep = config.platforms.some((item) => item.id === current.platformId) && this.dirty;
+    // Se o banco só tem a versão limpa do que já está na tela, trocar apagaria, por exemplo, o
+    // espaço que acabou de ser digitado ou uma data ainda incompleta.
+    const same = JSON.stringify(parseProgram(current)) === JSON.stringify(config.program);
+    const keep = config.platforms.some((item) => item.id === current.platformId) && (this.dirty || same);
     this.patch(keep ? { ...config, program: current } : config);
   }
 

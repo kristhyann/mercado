@@ -27,6 +27,11 @@ class UpdateController extends Observable<boolean> {
   /** Só troca de versão quando o usuário pede; antes disso a versão atual segue inteira. */
   apply(): void {
     if (!this.waiting) return;
+    if (this.waiting.state !== 'installed') {
+      // Outra aba já ativou a versão nova; aqui só falta recarregar.
+      window.location.reload();
+      return;
+    }
     navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true });
     this.waiting.postMessage('SKIP_WAITING');
   }

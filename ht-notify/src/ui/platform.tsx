@@ -37,7 +37,7 @@ export function PlatformAvatar({ platform, size = 44 }: { platform: AvatarSource
 export function PlatformSwitcher({ disabled = false }: { disabled?: boolean }) {
   const { store, state } = useApp();
   const [open, setOpen] = useState(false);
-  const active = disabled && state.run ? state.run.config.platform : store.platform(state.settings.activePlatformId);
+  const active = disabled && state.run ? state.run.config.platform : store.platform(state.program.platformId);
   return (
     <>
       <button
@@ -90,10 +90,10 @@ export function NotificationPreview({ content, platform }: { content: Notificati
             <img src="/icons/icon.svg" alt="" className="size-4 rounded" />
             HT Notify · prévia
           </p>
-          <p className="font-semibold break-words" data-testid="preview-title">
+          <p className="font-semibold wrap-anywhere" data-testid="preview-title">
             {content.title}
           </p>
-          <p className="text-sm break-words whitespace-pre-line text-muted" data-testid="preview-body">
+          <p className="text-sm wrap-anywhere whitespace-pre-line text-muted" data-testid="preview-body">
             {content.body}
           </p>
         </div>

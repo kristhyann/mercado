@@ -36,7 +36,7 @@ export const formatRange = (range: Range, format: (value: number) => string): st
 export const formatEnd = (range: Range): string => {
   const min = formatDateTime(range.min);
   const max = formatDateTime(range.max);
-  return min === max ? min : `${min} e ${max}`;
+  return min === max ? min : `${min} a ${max}`;
 };
 
 export const formatMoneyRange = (range: Range): string => formatRange(range, formatCents);

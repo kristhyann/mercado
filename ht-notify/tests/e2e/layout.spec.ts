@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, openApp, test } from './helpers';
+import { expect, goTo, openApp, test } from './helpers';
 
 const ROUTES = ['inicio', 'plataformas', 'notificacoes', 'historico', 'configuracoes'];
 
@@ -41,3 +41,35 @@ test('em um celular pequeno, Iniciar aparece sem rolar', async ({ page }) => {
   await openApp(page);
   await expect(page.getByRole('button', { name: 'Iniciar' })).toBeInViewport({ ratio: 1 });
 });
+
+for (const font of ['16px', '24px']) {
+  test(`nome longo, valor máximo e letra de ${font} não vazam em 320 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.addInitScript((size) => {
+      addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = size));
+    }, font);
+    await openApp(page, 'plataformas');
+    await page.getByRole('button', { name: 'Editar Minha Plataforma' }).click();
+    await page.getByLabel('Nome').fill('Supercalifragilisticexpialidocious Lojas');
+    await page.getByLabel('Valor padrão').fill('100000000');
+    const outside = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('nav a, main *, dialog button')]
+          .filter((item) => !item.closest('.sr-only') && item.getBoundingClientRect().right > innerWidth + 1)
+          .map((item) => `${item.tagName} ${(item as HTMLElement).innerText.slice(0, 40)}`),
+      );
+    expect(await outside()).toEqual([]);
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    for (const name of ['Plataformas', 'Notificações', 'Histórico', 'Configurações', 'Início']) {
+      await goTo(page, name);
+      await expect(page.getByRole('heading', { level: 1, name })).toBeAttached();
+      expect(await outside(), name).toEqual([]);
+      if (font === '16px' && name === 'Início') {
+        // Em tamanho normal cada opção ocupa uma única linha.
+        const label = await page.getByText('Intervalo', { exact: true }).boundingBox();
+        const field = await page.getByLabel('Intervalo').boundingBox();
+        expect(label!.y).toBeGreaterThan(field!.y);
+      }
+    }
+  });
+}

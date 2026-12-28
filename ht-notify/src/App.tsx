@@ -78,16 +78,16 @@ function Navigation({ current }: { current: Route }) {
         {ROUTES.map((route) => {
           const { label, icon: Icon } = SCREENS[route];
           return (
-            <li key={route} className="flex-auto">
+            <li key={route} className="min-w-0 flex-auto">
               <a
                 href={`#/${route}`}
                 aria-current={route === current ? 'page' : undefined}
                 className="group flex h-14 flex-col items-center justify-center gap-0.5 px-0.5 text-[0.625rem] font-semibold text-muted min-[25rem]:text-[0.6875rem] transition aria-[current]:text-ink lg:h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:text-base lg:hover:bg-sunken lg:aria-[current]:bg-sunken"
               >
-                <span className="grid h-6.5 w-12 place-items-center rounded-full transition group-aria-[current]:bg-signal group-aria-[current]:text-on-signal lg:w-9">
+                <span className="grid h-6.5 w-12 max-w-full place-items-center rounded-full transition group-aria-[current]:bg-signal group-aria-[current]:text-on-signal lg:w-9">
                   <Icon size={20} aria-hidden />
                 </span>
-                {label}
+                <span className="max-w-full truncate">{label}</span>
               </a>
             </li>
           );

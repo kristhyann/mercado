@@ -274,7 +274,11 @@ export function History() {
 
       {confirming && (
         <Confirm
-          title={confirming === 'all' ? 'Limpar todo o histórico?' : `Excluir ${shown.length} registros?`}
+          title={
+            confirming === 'all'
+              ? 'Limpar todo o histórico?'
+              : `Excluir ${shown.length} ${shown.length === 1 ? 'registro' : 'registros'}?`
+          }
           text="Esta ação não pode ser desfeita. Exporte antes se quiser guardar uma cópia."
           confirm="Excluir"
           onClose={() => setConfirming(null)}

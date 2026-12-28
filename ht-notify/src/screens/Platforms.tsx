@@ -186,18 +186,19 @@ export function Platforms() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{platform.name}</p>
                 <p className="text-sm text-muted">
-                  {KIND_LABEL[platform.defaultKind]}, {formatCents(platform.defaultValueCents)}
+                  {KIND_LABEL[platform.defaultKind]},{' '}
+                  <span className="whitespace-nowrap">{formatCents(platform.defaultValueCents)}</span>
                 </p>
               </div>
               {platform.id === activeId && (
-                <span className="rounded-full bg-sunken px-3 py-1 text-sm font-semibold">Padrão</span>
+                <span className="shrink-0 rounded-full bg-sunken px-3 py-1 text-sm font-semibold">Padrão</span>
               )}
             </div>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <p className="text-xs text-muted">
                 Criada em {formatDateTime(platform.createdAt)}, editada em {formatDateTime(platform.updatedAt)}
               </p>
-              <div className="-mr-2 ml-auto flex">
+              <div className="-mr-2 ml-auto flex flex-wrap justify-end">
                 <IconButton
                   icon={Star}
                   label={`Usar ${platform.name} como padrão`}

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import type { AppState, AppStore } from '../state/store';
 
 export const AppContext = createContext<AppStore | null>(null);
@@ -21,28 +21,32 @@ export function useNow(intervalMs: number): number {
 }
 
 /**
- * Segundos até `target`, ou null. O valor só muda uma vez por segundo, então o React
- * só redesenha quando o número na tela muda; sem alvo ou com a tela oculta, não há relógio.
+ * Segundos até `target`, ou null. O React só redesenha quando o número na tela muda; sem alvo
+ * ou com a tela oculta, não há relógio.
  */
 export function useSecondsUntil(target: number | null): number | null {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (target === null) return;
-    let timer = 0;
-    const tick = () => {
-      window.clearTimeout(timer);
-      if (document.visibilityState === 'hidden') return;
-      const current = Date.now();
-      setNow(current);
-      if (current >= target) return;
-      timer = window.setTimeout(tick, ((target - current) % 1000) + 5 || 1000);
-    };
-    timer = window.setTimeout(tick, 0);
-    document.addEventListener('visibilitychange', tick);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener('visibilitychange', tick);
-    };
-  }, [target]);
-  return target === null ? null : Math.max(0, Math.ceil((target - now) / 1000));
+  const subscribe = useCallback(
+    (update: () => void) => {
+      if (target === null) return () => {};
+      let timer = 0;
+      const tick = () => {
+        window.clearTimeout(timer);
+        if (document.visibilityState === 'hidden') return;
+        update();
+        const left = target - Date.now();
+        if (left > 0) timer = window.setTimeout(tick, (left % 1000) + 5);
+      };
+      tick();
+      document.addEventListener('visibilitychange', tick);
+      return () => {
+        window.clearTimeout(timer);
+        document.removeEventListener('visibilitychange', tick);
+      };
+    },
+    [target],
+  );
+  // Lido na hora de desenhar: nunca aparece por um instante a contagem do alvo anterior.
+  return useSyncExternalStore(subscribe, () =>
+    target === null ? null : Math.max(0, Math.ceil((target - Date.now()) / 1000)),
+  );
 }

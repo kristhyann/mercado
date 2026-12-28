@@ -181,7 +181,7 @@ export function Notifications() {
           </Button>
         }
       />
-      <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
         <aside className="space-y-4 lg:sticky lg:top-8 lg:order-2">
           <NotificationPreview platform={platform} content={previewOf(program, platform)} />
           <ActionButton icon={Send} className="w-full" disabled={!valid && !errors.startAt} action={store.sendTest}>

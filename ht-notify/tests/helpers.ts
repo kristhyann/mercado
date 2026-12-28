@@ -67,10 +67,11 @@ export class FakeLocks {
   private queue: { grant: (fresh: boolean) => void }[] = [];
   coordinator(): Coordinator {
     return {
-      acquire: (onLeader) => {
+      acquire: (onLeader, onFollower) => {
         const entry = { grant: onLeader };
         this.queue.push(entry);
         if (this.queue[0] === entry) onLeader(true);
+        else onFollower();
         return () => {
           const wasLeader = this.queue[0] === entry;
           this.queue = this.queue.filter((item) => item !== entry);
@@ -89,6 +90,7 @@ export async function makeTab(options: {
   clock?: FakeClock;
   notifier?: FakeNotifier;
   locks?: FakeLocks;
+  isVisible?: () => boolean;
 }) {
   const clock = options.clock ?? new FakeClock();
   const notifier = options.notifier ?? new FakeNotifier();
@@ -104,6 +106,7 @@ export async function makeTab(options: {
     notifier,
     clock,
     coordinator: locks.coordinator(),
+    isVisible: options.isVisible ?? (() => false),
     onError: (message) => errors.push(message),
   });
   await settle();

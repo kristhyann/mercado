@@ -34,6 +34,7 @@ export interface EngineDeps {
   clock?: Clock;
   random?: RandomInt;
   onError?: (message: string) => void;
+  isVisible?: () => boolean;
 }
 
 export type Outcome = { ok: true } | { ok: false; reason: string };
@@ -80,7 +81,11 @@ export class Engine {
   private readonly onError: (message: string) => void;
   private timer: number | null = null;
   private orphanTimer: number | null = null;
+  private readonly isVisible: () => boolean;
   private leader = false;
+  /** Outra aba lidera. Enquanto esta estiver visível, ela também dispara. */
+  private follower = false;
+  private disposed = false;
   private ticking: Promise<void> | null = null;
   private tickAgain = false;
   private lastManualAt = -Infinity;
@@ -94,16 +99,25 @@ export class Engine {
     this.clock = deps.clock ?? systemClock;
     this.random = deps.random ?? secureRandomInt;
     this.onError = deps.onError ?? (() => {});
+    this.isVisible = deps.isVisible ?? (() => document.visibilityState === 'visible');
     this.cleanup.push(
       this.bus.subscribe((topic) => {
         if (topic === 'run') void this.tick();
       }),
-      deps.coordinator.acquire((fresh) => void this.lead(fresh)),
+      deps.coordinator.acquire(
+        (fresh) => void this.lead(fresh),
+        () => {
+          this.follower = true;
+          void this.tick();
+        },
+      ),
     );
   }
 
   dispose(): void {
+    this.disposed = true;
     this.leader = false;
+    this.follower = false;
     for (const clean of this.cleanup) clean();
     this.stopTimer();
     if (this.orphanTimer !== null) this.clock.clearTimeout(this.orphanTimer);
@@ -111,6 +125,14 @@ export class Engine {
 
   get isLeader(): boolean {
     return this.leader;
+  }
+
+  /**
+   * O navegador atrasa ou congela abas ocultas, e a líder pode ser uma aba esquecida. Por isso a
+   * aba visível também dispara; a reserva transacional garante que cada posição saia uma única vez.
+   */
+  private get active(): boolean {
+    return this.leader || (this.follower && this.isVisible());
   }
 
   /** Grava uma nova execução com uma cópia da configuração. Ela fica "Aguardando". */
@@ -132,7 +154,9 @@ export class Engine {
         cursor = await cursor.continue();
       }
       const open = latest !== null && isOpen(latest.status);
-      if (!open) await tx.store.put(createRun(newId(), structuredClone(config), now));
+      // A mais recente é sempre a maior data, mesmo que o relógio do aparelho tenha voltado.
+      const createdAt = Math.max(now, (latest?.createdAt ?? 0) + 1);
+      if (!open) await tx.store.put(createRun(newId(), structuredClone(config), createdAt));
       await tx.done;
       if (open) return refuse('Já existe uma execução em aberto. Conclua ou cancele antes de criar outra.');
       this.bus.emit('run');
@@ -178,7 +202,7 @@ export class Engine {
 
   /** Reavalia o estado. Chamado por temporizador, mudanças no banco e volta ao primeiro plano. */
   tick(): Promise<void> {
-    if (!this.leader) return Promise.resolve();
+    if (!this.active) return Promise.resolve();
     if (this.ticking) {
       this.tickAgain = true;
       return this.ticking;
@@ -196,7 +220,7 @@ export class Engine {
     } catch (error) {
       // Uma falha passageira de gravação não pode parar o motor para sempre.
       this.stopTimer();
-      if (this.isLeader) this.timer = this.clock.setTimeout(() => void this.tick(), MAX_TIMER);
+      if (this.active) this.timer = this.clock.setTimeout(() => void this.tick(), MAX_TIMER);
       this.onError(describeStorageError(error));
     }
     // Sem `await` entre a última checagem e aqui, nenhum pedido de tick se perde.
@@ -205,18 +229,20 @@ export class Engine {
 
   /** Um pedido de tick pode ter chegado durante o passo anterior. */
   private shouldRepeat(): boolean {
-    return this.tickAgain && this.leader;
+    return this.tickAgain && this.active;
   }
 
   private async step(): Promise<void> {
     this.stopTimer();
     const run = await this.repository.latestRun();
-    if (!this.isLeader || !run || run.nextAt === null) return;
+    if (!this.active || !run) return;
+    if (run.succeeded + run.failed < run.attempted) this.watchOrphans();
+    if (run.nextAt === null) return;
     if (run.status !== 'running' && run.status !== 'waiting') return;
 
     const wait = run.nextAt - this.clock.now();
     if (run.status === 'running' && wait > maxInterval(run.config.interval) + CLOCK_TOLERANCE) {
-      await this.rebase(run.id);
+      await this.rebase(run.id, run.nextAt);
       return;
     }
     if (wait > 0) {
@@ -224,24 +250,25 @@ export class Engine {
       return;
     }
     if (-wait > SUSPENSION_THRESHOLD) {
-      await this.apply(run.id, 'interrupt', run.status === 'waiting' ? REASON.missedStart : REASON.suspended);
+      const reason = run.status === 'waiting' ? REASON.missedStart : REASON.suspended;
+      await this.apply(run.id, 'interrupt', reason, run.nextAt);
       return;
     }
     const blocked = this.permissionProblem();
     if (blocked) {
-      await this.apply(run.id, 'fail', blocked);
+      await this.apply(run.id, 'fail', blocked, run.nextAt);
       return;
     }
-    if (run.status === 'waiting') await this.apply(run.id, 'start');
+    if (run.status === 'waiting') await this.apply(run.id, 'start', null, run.nextAt);
     else await this.dispatch(run.id, false);
     this.tickAgain = true;
   }
 
   /** O relógio do aparelho voltou no tempo: refaz o próximo horário a partir de agora. */
-  private async rebase(runId: string): Promise<void> {
+  private async rebase(runId: string, expected: number): Promise<void> {
     const tx = this.db.transaction('runs', 'readwrite');
     const run = parseRun(await tx.store.get(runId));
-    if (run?.status === 'running' && run.nextAt !== null) {
+    if (run?.status === 'running' && run.nextAt === expected) {
       await tx.store.put({ ...run, nextAt: this.clock.now() + maxInterval(run.config.interval) });
     }
     await tx.done;
@@ -250,16 +277,19 @@ export class Engine {
   }
 
   private async lead(fresh: boolean): Promise<void> {
-    this.leader = true;
     try {
       const run = await this.repository.latestRun();
       if (fresh && run?.status === 'running' && run.config.interval.mode !== 'manual') {
         await this.apply(run.id, 'interrupt', REASON.closed);
       }
-      await this.settleOrphans();
     } catch (error) {
       this.onError(describeStorageError(error));
     }
+    if (this.disposed) return;
+    this.follower = false;
+    // Só agora: antes disto, um tick poderia continuar a execução que acabou de ser interrompida.
+    this.leader = true;
+    await this.settleOrphans().catch((error: unknown) => this.onError(describeStorageError(error)));
     await this.tick();
   }
 
@@ -278,11 +308,16 @@ export class Engine {
       const shown = await this.notifier.isShown(record.id).catch(() => false);
       await this.settle(record, shown ? null : REASON.unconfirmed);
     }
-    if (recent && this.isLeader) {
-      this.orphanTimer = this.clock.setTimeout(() => {
-        this.settleOrphans().catch((error: unknown) => this.onError(describeStorageError(error)));
-      }, ORPHAN_AGE);
-    }
+    if (recent) this.watchOrphans();
+  }
+
+  /** Uma aba pode fechar entre a reserva e a resposta: alguém precisa concluir o registro dela. */
+  private watchOrphans(): void {
+    if (this.orphanTimer !== null || this.disposed) return;
+    this.orphanTimer = this.clock.setTimeout(() => {
+      this.orphanTimer = null;
+      this.settleOrphans().catch((error: unknown) => this.onError(describeStorageError(error)));
+    }, ORPHAN_AGE);
   }
 
   private act(runId: string, action: RunAction): Promise<Outcome> {
@@ -291,9 +326,16 @@ export class Engine {
     );
   }
 
-  private async apply(runId: string, action: RunAction, reason: string | null = null): Promise<boolean> {
+  /** `expected` descarta a decisão se outra aba já mudou o próximo horário depois da leitura. */
+  private async apply(
+    runId: string,
+    action: RunAction,
+    reason: string | null = null,
+    expected?: number,
+  ): Promise<boolean> {
     const tx = this.db.transaction('runs', 'readwrite');
-    const run = parseRun(await tx.store.get(runId));
+    const stored = parseRun(await tx.store.get(runId));
+    const run = expected === undefined || stored?.nextAt === expected ? stored : null;
     const delay = run && action === 'start' ? firstDelay(run.config.interval, run.config.firstShot, this.random) : 0;
     const next = run && transition(run, action, this.clock.now(), reason, delay);
     if (next) await tx.store.put(next);
@@ -437,7 +479,8 @@ export class Engine {
 
   private cooldown(): string | null {
     const now = this.clock.now();
-    if (now - this.lastManualAt < LIMITS.manualCooldown) return 'Aguarde um instante entre os disparos.';
+    // Em módulo: se o relógio voltar, o botão não fica bloqueado até ele alcançar a hora antiga.
+    if (Math.abs(now - this.lastManualAt) < LIMITS.manualCooldown) return 'Aguarde um instante entre os disparos.';
     this.lastManualAt = now;
     return null;
   }

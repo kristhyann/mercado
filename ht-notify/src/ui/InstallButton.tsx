@@ -15,7 +15,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
       <Button
         icon={Download}
         aria-label="Instalar aplicativo"
-        className={compact ? 'max-sm:w-12 max-sm:px-0' : ''}
+        className={compact ? 'shrink-0 max-sm:w-12 max-sm:px-0' : ''}
         onClick={() => {
           void install.prompt().then((outcome) => {
             if (outcome === 'unavailable') setGuide(true);

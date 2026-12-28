@@ -195,7 +195,7 @@ export function Switch({ label, hint, checked, disabled, onChange }: SwitchProps
 
 export function PageTitle({ title, note, aside }: { title: string; note?: string; aside?: ReactNode }) {
   return (
-    <header className="mb-5 flex min-h-12 items-center justify-between gap-3">
+    <header className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         {note && <p className="text-sm text-muted">{note}</p>}

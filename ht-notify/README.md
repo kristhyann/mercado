@@ -66,6 +66,8 @@ Decisões principais:
 
 - **Sem duplicidade.** Cada disparo é reservado em uma transação do IndexedDB antes de ser emitido. A trava entre
   abas evita trabalho repetido; a reserva garante o resultado mesmo se a trava falhar.
+- **Aba esquecida não segura os disparos.** O navegador congela abas ocultas; se a que lidera estiver parada, a aba
+  visível assume os horários, com a mesma reserva contra duplicidade.
 - **Sem sucesso inventado.** O registro nasce "em andamento" e só vira "aceito pela API" depois da resposta do
   navegador. Se o app fechar no meio, ele confere a bandeja ao reabrir; sem prova, registra falha.
 - **Sem rajadas.** O próximo horário é calculado a partir do disparo real. Atrasos de até 2 minutos geram um único

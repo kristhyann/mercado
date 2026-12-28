@@ -31,6 +31,10 @@ export function Sheet({ title, onClose, children, footer, dismissable = true }: 
         event.preventDefault();
         onClose();
       }}
+      onClose={(event) => {
+        // Num segundo "Voltar" o Android fecha o painel sem passar por onCancel.
+        if (event.target === event.currentTarget && !event.currentTarget.open) onClose();
+      }}
       onClick={(event) => {
         if (dismissable && event.target === event.currentTarget) onClose();
       }}
@@ -44,7 +48,7 @@ export function Sheet({ title, onClose, children, footer, dismissable = true }: 
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-5">{children}</div>
         {footer && (
-          <footer className="flex gap-3 border-t border-line px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] *:flex-1">
+          <footer className="flex flex-wrap gap-3 border-t border-line px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] *:flex-1">
             {footer}
           </footer>
         )}

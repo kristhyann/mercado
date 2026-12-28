@@ -46,6 +46,29 @@ describe('estado da interface', () => {
     expect(store.get().program.quantity).toBeNaN();
   });
 
+  it('salvar sozinho não apaga o espaço de quem ainda está digitando', async () => {
+    const { store } = await makeStore();
+    store.updateProgram({ customMessage: 'Nova ' });
+    await store.flushProgram();
+    await settle();
+    expect(store.get().program.customMessage).toBe('Nova ');
+  });
+
+  it('uma data apagada não vira início imediato em silêncio', async () => {
+    const { store } = await makeStore();
+    store.updateProgram({ startAt: Number.NaN });
+    await store.flushProgram();
+    await settle();
+    expect(store.get().program.startAt).toBeNaN();
+  });
+
+  it('duplicar não parte um emoji no fim do nome', async () => {
+    const { store } = await makeStore();
+    await store.duplicatePlatform({ ...store.activePlatform, name: `${'a'.repeat(31)}😀` });
+    await settle();
+    expect(store.get().platforms.at(-1)?.name).not.toMatch(/\p{Surrogate}/u);
+  });
+
   it('trocar de plataforma mantém os eventos compatíveis', async () => {
     const { store } = await makeStore();
     await store.savePlatform({ ...newPlatform('p2', 2), name: 'B', defaultKind: 'commission' });
