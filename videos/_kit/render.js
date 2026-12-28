@@ -21,7 +21,7 @@ srv.listen(0, async () => {
     await Promise.all(pages.map(async (pg, w) => {
       for (let f = w; f < N; f += nw) {
         const fp = path.join(out, `f_${String(f).padStart(5, '0')}.jpg`); if (fs.existsSync(fp)) { done++; continue; }
-        await pg.evaluate(t => draw(t), f / FPS); await pg.screenshot({ path: fp + '.tmp', type: 'jpeg', quality: 93 }); fs.renameSync(fp + '.tmp', fp);
+        await pg.evaluate(t => draw(t), f / FPS); await pg.screenshot({ path: fp + '.tmp', type: 'jpeg', quality: 97 }); fs.renameSync(fp + '.tmp', fp);
         if (++done % 150 === 0) console.log(`${done}/${N} quadros  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
       }
     }));

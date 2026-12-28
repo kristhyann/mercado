@@ -30,6 +30,13 @@ Quiz prende porque o espectador participa: pensa na resposta, quer saber se acer
 - Estratégia de conteúdo e séries: ver `estrategia/README.md` (pilares, séries de 3 partes, formato de entrega).
 - Antes de renderizar o vídeo completo, SEMPRE gerar quadros de teste de todas as cenas e conferir falhas de imagem (objetos cortados, câmera dentro de objetos, textos sobrepostos, peças sumindo, telas escuras). Só renderizar depois de corrigir.
 
+## Qualidade gráfica (padrão a partir de 28/12/2026 — todos os vídeos)
+- **Pós-processamento obrigatório:** `import { hq } from '/_kit/hq.js'` (importmap com `"three/addons/": "/_kit/node_modules/three/examples/jsm/"`) e trocar `renderer.render(scene, cam)` por `HQ.render()`. Dá oclusão de ambiente (GTAO), bloom leve, SMAA, gradação de cor e vinheta; sprites/etiquetas vão para a camada 1 e ficam nítidos por cima.
+- **Materiais:** chão e gramados com textura de ruído (nada de cor chapada); sombras 4096 com o sol seguindo o alvo da câmera.
+- **Animação:** squash & stretch quando cada construção "pousa", poeira ao pousar, árvores balançando, pássaros/nuvens/carros em movimento, câmera com respiração leve e blur rápido (~0,15 s) nos cortes.
+- **Neblina** longe o bastante para a vista aérea não ficar lavada.
+- **Exportação:** quadros JPG 97 e vídeo x264 `-preset slow -crf 16 -tune animation` (já no render.js e no finalizar.sh).
+
 ## Títulos (todo vídeo)
 - Entregar `titulos.txt` com **um título por plataforma** (TikTok, Instagram Reels, YouTube Shorts), cada um já com suas hashtags.
 - Tamanho médio: título curto e chamativo (até ~60 caracteres no YouTube), legenda de 1–2 linhas, **4–6 hashtags** relevantes (no YouTube incluir #shorts). Nada longo demais.
