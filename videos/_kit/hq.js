@@ -26,7 +26,9 @@ export function hq(renderer, scene, cam, o = {}) {
   const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
   comp.setPixelRatio(1); comp.setSize(W, H);
   comp.addPass(new RenderPass(scene, cam));
-  let ao = null; if (o.ao !== 0) { ao = new GTAOPass(scene, cam, W, H); ao.blendIntensity = o.ao ?? .9; ao.updateGtaoMaterial({ radius: o.aoRadius ?? .6, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); comp.addPass(ao); }
+  let ao = null; if (o.ao !== 0) { ao = new GTAOPass(scene, cam, W, H); ao.blendIntensity = o.ao ?? .9; ao.updateGtaoMaterial({ radius: o.aoRadius ?? .6, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); comp.addPass(ao);
+    // objetos sem profundidade real (brilhos aditivos, sprites, transparentes sem depthWrite) não entram no AO: senão viram quadrados escuros
+    const aoR = ao.render.bind(ao); ao.render = (...a) => { const hid = []; scene.traverse(m => { if (m.visible && (m.isSprite || m.isPoints || (m.material && !Array.isArray(m.material) && m.material.transparent && m.material.depthWrite === false))) { m.visible = false; hid.push(m); } }); aoR(...a); hid.forEach(m => m.visible = true); }; }
   if (o.overlay !== false) { scene.traverse(m => { if (m.isSprite) m.layers.set(1); }); comp.addPass(new LayerPass(scene, cam, 1)); }
   let bloom = null; if (o.bloom !== 0) { bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), o.bloom ?? .35, .55, o.bloomTh ?? .82); comp.addPass(bloom); }
   comp.addPass(new OutputPass());
