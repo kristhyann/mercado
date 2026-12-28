@@ -333,7 +333,7 @@ window.draw = function (t) {
   // preço
   const pr = $('price'); if (IN(t, T.tudo + .55, T.entre)) { const k = pop(t - T.tudo - .55, .4); pr.querySelector('div').style.opacity = t > T.rs - .05 ? 1 : 0; const pul = t > T.rs ? 1 + .03 * Math.sin((t - T.rs) * 6) : 1; pr.style.opacity = 1; pr.style.transform = `perspective(1000px) rotateY(${(1 - k) * 40}deg) scale(${k * pul})`; } else pr.style.opacity = 0;
   const ct = $('cta'); if (t >= T.entre + .1) { const k = pop(t - T.entre - .1, .4); ct.style.opacity = 1; ct.style.transform = `scale(${k * (1 + .035 * Math.sin(t * 6))})`; } else ct.style.opacity = 0;
-  $('wm').style.opacity = .6;
+  $('wm').style.opacity = 0;
   // legenda
   let wTxt = null, wSt = 0; for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .18) { wTxt = w2.w; wSt = w2.start; }
   const cap2 = $('cap'); if (wTxt) { cap2.textContent = wTxt.toUpperCase().replace(/[,!?:…"“”]/g, '').replace(/\.$/, '').replace(/^47,00$/, '47,00'); cap2.style.fontSize = cap2.textContent.length > 11 ? '74px' : ''; cap2.className = 'o' + (HLW.test(wTxt) ? ' hl' : ''); const k = t - wSt; const s = k < .06 ? lerp(.75, 1.08, clamp(k / .06)) : k < .12 ? lerp(1.08, 1, (k - .06) / .06) : 1; cap2.style.opacity = 1; cap2.style.transform = `scale(${s})`; } else cap2.style.opacity = 0;
