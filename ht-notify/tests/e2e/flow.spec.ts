@@ -23,7 +23,7 @@ test('execução completa emite notificações reais, distintas e identificadas'
   expect(new Set(shown.map((item) => item.tag)).size).toBe(3);
   for (const item of shown) {
     expect(item.title).toBe('Minha Plataforma');
-    expect(item.body).toMatch(/^Pix aprovado! Venda: R\$ 19,90 \| Pedido: DEMO\d{4}\w{7}\nNotificação de demonstração\.$/);
+    expect(item.body).toMatch(/^Pix aprovado! Venda: R\$ 19,90 \| Pedido: DEMO\d{4}\w{7} · Demo$/);
   }
 
   await goTo(page, 'Histórico');
@@ -104,7 +104,7 @@ test('comissão, lista de valores e mensagem personalizada chegam à notificaç�
   await expect(page.getByTestId('preview-body')).toContainText('Boa! Comissão de R$ 27,90');
   await page.getByRole('button', { name: 'Enviar teste pelo sistema' }).click();
   await expect(page.getByTestId('toast')).toContainText('Teste aceito');
-  expect((await systemNotifications(page))[0]?.body).toBe('Boa! Comissão de R$ 27,90\nNotificação de demonstração.');
+  expect((await systemNotifications(page))[0]?.body).toBe('Boa! Comissão de R$ 27,90 · Demo');
 });
 
 test('valores inválidos bloqueiam o início', async ({ page }) => {

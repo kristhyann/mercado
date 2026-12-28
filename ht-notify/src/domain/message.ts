@@ -2,7 +2,8 @@ import { EVENTS, KIND_LABEL } from './events';
 import { formatCents } from './money';
 import type { EventId, Kind, Platform } from './types';
 
-export const DEMO_LINE = 'Notificação de demonstração.';
+/** Marca curta: uma venda simulada não pode ser confundida com uma real. */
+export const DEMO_LINE = ' · Demo';
 export const DEFAULT_MESSAGE = '{evento}! {tipo}: {valor} | Pedido: {pedido}';
 export const DEFAULT_CUSTOM_MESSAGE = 'Nova {tipo} registrada: {valor} | Pedido: {pedido}';
 
@@ -39,6 +40,6 @@ export function renderMessage(input: MessageInput): NotificationContent {
   return {
     title: fill(platform.defaultTitle || platform.name),
     // A identificação de demonstração não é editável.
-    body: `${fill(template || DEFAULT_MESSAGE)}\n${DEMO_LINE}`,
+    body: `${fill(template || DEFAULT_MESSAGE)}${DEMO_LINE}`,
   };
 }

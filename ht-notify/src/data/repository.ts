@@ -22,9 +22,19 @@ export class Repository {
     private readonly bus: Bus,
   ) {}
 
-  /** Lê a configuração e repara, na mesma transação, o que estiver ausente ou corrompido. */
+  /**
+   * Lê a configuração e repara o que estiver ausente ou corrompido. Só abre transação de escrita se
+   * houver reparo: ela esperaria qualquer outra aba, e uma aba congelada travaria a abertura do app.
+   */
   async loadConfig(): Promise<AppConfig> {
-    const tx = this.db.transaction(['platforms', 'kv'], 'readwrite');
+    const config = (await this.readConfig(false)) ?? (await this.readConfig(true));
+    if (!config) throw new Error('Não foi possível ler os dados locais.');
+    return config;
+  }
+
+  /** Devolve null se for preciso reparar e `repair` for falso. */
+  private async readConfig(repair: boolean): Promise<AppConfig | null> {
+    const tx = this.db.transaction(['platforms', 'kv'], repair ? 'readwrite' : 'readonly');
     const kv = tx.objectStore('kv');
     const store = tx.objectStore('platforms');
     const platforms = (await store.getAll())
@@ -33,14 +43,16 @@ export class Repository {
       .sort((a, b) => a.createdAt - b.createdAt);
     let first = platforms[0];
     if (!first) {
+      if (!repair) return null;
       first = newPlatform(newId(), Date.now());
       platforms.push(first);
-      await store.put(first);
+      await store.put?.(first);
     }
     let settings = parseSettings(await kv.get('settings'));
     if (!settings || !platforms.some((item) => item.id === settings?.activePlatformId)) {
+      if (!repair) return null;
       settings = { ...(settings ?? defaultSettings(first.id)), activePlatformId: first.id };
-      await kv.put(settings, 'settings');
+      await kv.put?.(settings, 'settings');
     }
     const activeId = settings.activePlatformId;
     const active = platforms.find((item) => item.id === activeId) ?? first;

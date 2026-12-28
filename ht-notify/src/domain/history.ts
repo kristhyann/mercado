@@ -1,7 +1,6 @@
 import { DEMO_NOTICE } from './backup';
 import { EVENTS, KIND_LABEL } from './events';
 import { newProgram } from './defaults';
-import { DEMO_LINE } from './message';
 import { formatCents } from './money';
 import type { DispatchStatus, HistoryRecord, Kind, Platform, Program, Run, Settings } from './types';
 
@@ -68,7 +67,7 @@ export function historyToCsv(records: readonly HistoryRecord[]): string {
       EVENTS[record.event].label,
       formatCents(record.valueCents),
       record.orderCode,
-      record.message.replace(`\n${DEMO_LINE}`, ` (${DEMO_LINE})`),
+      record.message,
       record.runId ?? 'Teste',
       DISPATCH_LABEL[record.status],
       record.reason ?? '',

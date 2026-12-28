@@ -149,6 +149,26 @@
   }
 }
 
+/* Tela de abertura, escrita no index.html e trocada pelo React. */
+.boot {
+  display: grid;
+  min-height: 100dvh;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.boot p {
+  max-width: 22rem;
+}
+.boot button {
+  @apply min-h-12 rounded-xl bg-signal px-5 font-semibold text-on-signal;
+}
+.boot button[hidden] {
+  display: none;
+}
+
 /* Camada de avisos: desfaz o visual padrão de [popover]. */
 .toasts {
   top: auto;

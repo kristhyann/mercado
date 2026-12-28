@@ -20,6 +20,9 @@ export async function validateImage(file: Blob): Promise<void> {
   if (!sniffImage(bytes)) throw new ImageError('Formato não aceito. Use PNG, JPG ou WEBP.');
 }
 
+/** Menor lado mantido em memória: sobra nitidez para o zoom máximo em 256 px. */
+const WORK_SIDE = 1024;
+
 export async function decodeImage(file: Blob): Promise<ImageBitmap> {
   await validateImage(file);
   let bitmap: ImageBitmap;
@@ -32,7 +35,20 @@ export async function decodeImage(file: Blob): Promise<ImageBitmap> {
     bitmap.close();
     throw new ImageError('A imagem tem dimensões grandes demais. Use até 40 megapixels.');
   }
-  return bitmap;
+  const scale = WORK_SIDE / Math.min(bitmap.width, bitmap.height);
+  if (scale >= 1) return bitmap;
+  // Uma foto de celular ocupa dezenas de MB aberta; o recorte não precisa de tanto.
+  try {
+    return await createImageBitmap(bitmap, {
+      resizeWidth: Math.round(bitmap.width * scale),
+      resizeHeight: Math.round(bitmap.height * scale),
+      resizeQuality: 'high',
+    });
+  } catch {
+    throw new ImageError('Não foi possível abrir a imagem. Tente uma foto menor.');
+  } finally {
+    bitmap.close();
+  }
 }
 
 export interface Crop {

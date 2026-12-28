@@ -56,3 +56,39 @@ test('não oferece atualizar o app no meio de uma execução', async ({ page }) 
   await goTo(page, 'Configurações');
   await expect(page.getByRole('button', { name: 'Atualizar agora' })).toBeDisabled();
 });
+
+test('abre mesmo com o banco ocupado por outra aba', async ({ page, context }) => {
+  await openApp(page);
+  // Uma leitura que nunca termina, como a de uma aba congelada pelo Android.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const request = indexedDB.open('ht-notify');
+        request.onsuccess = () => {
+          const store = request.result.transaction(['platforms', 'kv', 'runs']).objectStore('kv');
+          const loop = () => {
+            store.get('x').onsuccess = loop;
+          };
+          loop();
+          resolve();
+        };
+      }),
+  );
+  const second = await context.newPage();
+  await second.goto('/');
+  await expect(second.getByRole('navigation')).toBeVisible({ timeout: 6_000 });
+});
+
+test('se o app não carregar, explica e permite tentar de novo', async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await context.newPage();
+  await page.route('**/assets/main-*.js', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.getByText('Abrindo o HT Notify')).toBeVisible();
+  const retry = page.getByRole('button', { name: 'Tentar de novo' });
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  await page.unroute('**/assets/main-*.js');
+  await retry.click();
+  await expect(page.getByRole('navigation')).toBeVisible();
+  await context.close();
+});

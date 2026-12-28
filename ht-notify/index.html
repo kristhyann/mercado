@@ -15,7 +15,13 @@
     <script src="/theme.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot">
+        <img src="/icons/icon.svg" alt="" width="56" height="56" />
+        <p id="boot-text" role="status">Abrindo o HT Notify</p>
+        <button id="boot-retry" type="button" hidden>Tentar de novo</button>
+      </main>
+    </div>
     <noscript>O HT Notify precisa de JavaScript para funcionar.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
