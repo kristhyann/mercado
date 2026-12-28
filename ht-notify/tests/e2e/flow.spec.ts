@@ -23,7 +23,7 @@ test('execução completa emite notificações reais, distintas e identificadas'
   expect(new Set(shown.map((item) => item.tag)).size).toBe(3);
   for (const item of shown) {
     expect(item.title).toBe('Minha Plataforma');
-    expect(item.body).toMatch(/^Pix aprovado! Venda: R\$ 19,90 \| Pedido: DEMO\d{4}\w{7} · Demo$/);
+    expect(item.body).toMatch(/^Pix aprovado! Venda: R\$ 19,90 \| Pedido: DEMO\d{4}\w{7}$/);
   }
 
   await goTo(page, 'Histórico');

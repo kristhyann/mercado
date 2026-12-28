@@ -3,7 +3,7 @@
 PWA que simula notificações de vendas, comissões e pagamentos. Funciona sem servidor: plataformas, ícones,
 configurações e histórico ficam no IndexedDB do aparelho.
 
-Todos os registros são **demonstrações**. Toda notificação termina com "· Demo", todo pedido
+Todos os registros são **demonstrações**. Toda notificação mostra o código DEMO ou termina com "· Demo", todo pedido
 começa com `DEMO`, e nenhuma dessas marcas pode ser editada.
 
 ## Rodar

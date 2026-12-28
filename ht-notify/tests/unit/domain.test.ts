@@ -121,7 +121,7 @@ describe('mensagem', () => {
   it('segue os exemplos da especificação', () => {
     expect(renderMessage({ ...base, event: 'pix_approved', kind: 'sale' })).toEqual({
       title: 'Minha Plataforma',
-      body: `Pix aprovado! Venda: R$ 19,90 | Pedido: DEMO2812AB34${DEMO_LINE}`,
+      body: `Pix aprovado! Venda: R$ 19,90 | Pedido: DEMO2812AB34`,
     });
     expect(renderMessage({ ...base, event: 'pix_approved', kind: 'commission' }).body).toContain(
       'Pix aprovado! Comissão: R$ 19,90',
@@ -132,7 +132,7 @@ describe('mensagem', () => {
     const custom = renderMessage({ ...base, event: 'custom', kind: 'sale' });
     expect(custom.body).toBe(`Oba, Venda de R$ 19,90${DEMO_LINE}`);
     const blank = renderMessage({ ...base, platform: { ...platform, defaultMessage: '' }, event: 'pix_issued', kind: 'sale' });
-    expect(blank.body.endsWith(DEMO_LINE)).toBe(true);
+    expect(blank.body).toContain('Pedido: DEMO');
   });
 
   it('não expande campos vindos de outros campos nem propriedades internas', () => {

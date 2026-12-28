@@ -37,9 +37,10 @@ export function renderMessage(input: MessageInput): NotificationContent {
     template.replace(/\{(\w+)\}/g, (match, key: string) => values.get(key) ?? match);
 
   const template = event === 'custom' ? input.customMessage : platform.defaultMessage;
+  const text = fill(template || DEFAULT_MESSAGE);
   return {
     title: fill(platform.defaultTitle || platform.name),
-    // A identificação de demonstração não é editável.
-    body: `${fill(template || DEFAULT_MESSAGE)}${DEMO_LINE}`,
+    // O código do pedido começa com DEMO e já identifica a simulação; sem ele, entra a marca curta.
+    body: text.includes(input.orderCode) ? text : text + DEMO_LINE,
   };
 }
