@@ -100,7 +100,17 @@ describe('valores, tipos e eventos', () => {
       expect(ms).toBeGreaterThanOrEqual(5000);
       expect(ms).toBeLessThanOrEqual(5010);
     }
-    expect(projectedDuration({ mode: 'fixed', ms: 30_000 }, 50)).toEqual({ min: 1_470_000, max: 1_470_000 });
+  });
+
+  it('duração prevista considera o primeiro disparo', () => {
+    const minute = { mode: 'fixed', ms: 60_000 } as const;
+    expect(projectedDuration(minute, 50, 'immediate')).toEqual({ min: 49 * 60_000, max: 49 * 60_000 });
+    expect(projectedDuration(minute, 50, 'delayed')).toEqual({ min: 50 * 60_000, max: 50 * 60_000 });
+    expect(projectedDuration({ mode: 'random', minMs: 5_000, maxMs: 9_000 }, 3, 'immediate')).toEqual({
+      min: 10_000,
+      max: 18_000,
+    });
+    expect(projectedDuration({ mode: 'manual' }, 3, 'delayed')).toBeNull();
   });
 });
 

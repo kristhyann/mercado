@@ -49,6 +49,12 @@ describe('backup', () => {
     }
   });
 
+  it('aceita programações salvas antes da opção de primeiro disparo', () => {
+    // JSON.stringify omite campos undefined, como em um arquivo antigo.
+    const result = parseBackup(JSON.stringify({ ...backup(), program: { ...program, firstShot: undefined } }));
+    expect(result.ok && result.data.program?.firstShot).toBe('immediate');
+  });
+
   it('não aceita SVG como ícone', () =>
     expect(parsePlatform({ ...platform, icon: 'data:image/svg+xml;base64,AAAA' })?.icon).toBeNull());
 });

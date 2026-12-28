@@ -1,6 +1,6 @@
 import { eventsFor } from './events';
 import { randomBetween, type RandomInt } from './random';
-import type { EventId, IntervalConfig, Kind, Program, ValueConfig } from './types';
+import type { EventId, FirstShot, IntervalConfig, Kind, Program, Run, ValueConfig } from './types';
 
 export function pickKind(program: Program, seq: number, random: RandomInt): Kind {
   switch (program.kindMode) {
@@ -68,11 +68,30 @@ export function projectedTotal(value: ValueConfig, quantity: number): Range {
   return { min: total, max: total };
 }
 
-/** Do primeiro ao último disparo; null quando é manual. */
-export function projectedDuration(interval: IntervalConfig, quantity: number): Range | null {
+/** Espera entre o início e o primeiro disparo. */
+export const firstDelay = (interval: IntervalConfig, firstShot: FirstShot, random: RandomInt): number =>
+  firstShot === 'delayed' ? (pickInterval(interval, random) ?? 0) : 0;
+
+/** Do início ao último disparo; null quando é manual. */
+export function projectedDuration(
+  interval: IntervalConfig,
+  quantity: number,
+  firstShot: FirstShot,
+): Range | null {
   if (interval.mode === 'manual') return null;
-  const gaps = quantity - 1;
+  return gapsDuration(interval, firstShot === 'delayed' ? quantity : quantity - 1);
+}
+
+function gapsDuration(interval: Exclude<IntervalConfig, { mode: 'manual' }>, gaps: number): Range {
   return interval.mode === 'fixed'
     ? { min: interval.ms * gaps, max: interval.ms * gaps }
     : { min: interval.minMs * gaps, max: interval.maxMs * gaps };
+}
+
+/** Horário do último disparo de uma execução em andamento, se nada a suspender. */
+export function projectedEnd(run: Run): Range | null {
+  const { interval, quantity } = run.config;
+  if (run.status !== 'running' || run.nextAt === null || interval.mode === 'manual') return null;
+  const left = gapsDuration(interval, quantity - run.attempted - 1);
+  return { min: run.nextAt + left.min, max: run.nextAt + left.max };
 }

@@ -7,11 +7,11 @@ import { formatCents, isValidCents } from '../domain/money';
 import { cleanPrefix, generateOrderCode } from '../domain/orderCode';
 import { pickEvent, pickKind, pickValue, projectedDuration, projectedTotal } from '../domain/planner';
 import { isOpen } from '../domain/runMachine';
-import type { EventId, IntervalConfig, KindMode, Pick, Program, ValueConfig } from '../domain/types';
+import type { EventId, FirstShot, IntervalConfig, KindMode, Pick, Program, ValueConfig } from '../domain/types';
 import { validateInterval, validateProgram } from '../domain/validation';
 import { useApp, useNow } from '../ui/context';
-import { ActionButton, Button, ErrorNote, Field, IconButton, Section, Segmented, Switch } from '../ui/controls';
-import { fileStamp, formatDuration, formatMoneyRange, formatRange } from '../ui/format';
+import { ActionButton, Button, Chip, ErrorNote, Field, IconButton, Section, Segmented, Switch } from '../ui/controls';
+import { fileStamp, formatDuration, formatEnd, formatMoneyRange, formatRange } from '../ui/format';
 import { DurationInput, MoneyInput, NumberInput } from '../ui/inputs';
 import { NotificationPreview } from '../ui/platform';
 import { go } from '../ui/router';
@@ -34,6 +34,20 @@ const INTERVAL_OPTIONS = [
   { value: 'fixed', label: 'Fixo' },
   { value: 'random', label: 'Aleatório' },
 ] as const;
+const FIRST_OPTIONS: { value: FirstShot; label: string }[] = [
+  { value: 'immediate', label: 'Imediato' },
+  { value: 'delayed', label: 'Após o intervalo' },
+];
+const QUICK_INTERVALS = [
+  { ms: 10_000, name: '10 segundos' },
+  { ms: 30_000, name: '30 segundos' },
+  { ms: 60_000, name: '1 minuto' },
+  { ms: 120_000, name: '2 minutos' },
+  { ms: 300_000, name: '5 minutos' },
+  { ms: 600_000, name: '10 minutos' },
+  { ms: 1_800_000, name: '30 minutos' },
+  { ms: 3_600_000, name: '1 hora' },
+];
 const QUANTITIES = [1, 10, 25, 50, 100];
 
 /** Ao trocar de modo, aproveita o que já foi preenchido. */
@@ -63,6 +77,15 @@ export function IntervalFields({
       <Segmented label="Intervalo" hideLabel value={interval.mode} options={INTERVAL_OPTIONS} onChange={setMode} />
       {interval.mode === 'manual' && (
         <p className="text-sm text-muted">Cada notificação sai quando você toca em Disparar, na tela Início.</p>
+      )}
+      {interval.mode === 'fixed' && (
+        <div role="group" aria-label="Opções rápidas de intervalo" className="grid grid-cols-4 gap-2">
+          {QUICK_INTERVALS.map(({ ms, name }) => (
+            <Chip key={ms} aria-label={name} pressed={interval.ms === ms} onClick={() => onChange({ ...interval, ms })}>
+              {formatDuration(ms)}
+            </Chip>
+          ))}
+        </div>
       )}
       {interval.mode === 'fixed' && (
         <Field label="Tempo entre notificações">
@@ -238,7 +261,8 @@ export function Notifications() {
     const { only } = EVENTS[id];
     return !only || kindsOf(program.kindMode).includes(only);
   });
-  const duration = projectedDuration(program.interval, program.quantity);
+  const startsAt = program.startAt ?? now;
+  const duration = projectedDuration(program.interval, program.quantity, program.firstShot);
 
   const toggleEvent = (id: EventId, on: boolean) =>
     update({ events: on ? [...program.events, id] : program.events.filter((item) => item !== id) });
@@ -358,22 +382,29 @@ export function Notifications() {
             </Field>
             <div className="flex flex-wrap gap-2">
               {QUANTITIES.map((quantity) => (
-                <button
+                <Chip
                   key={quantity}
-                  type="button"
-                  aria-pressed={program.quantity === quantity}
+                  pressed={program.quantity === quantity}
                   aria-label={`${quantity} ${quantity === 1 ? 'notificação' : 'notificações'}`}
                   onClick={() => update({ quantity })}
-                  className="min-h-11 min-w-14 rounded-full border border-control px-4 text-sm font-semibold tabular-nums aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+                  className="min-w-14"
                 >
                   {quantity}
-                </button>
+                </Chip>
               ))}
             </div>
           </Section>
 
           <Section title="Intervalo e início">
             <IntervalFields interval={program.interval} onChange={(interval) => update({ interval })} />
+            {program.interval.mode !== 'manual' && (
+              <Segmented
+                label="Primeiro disparo"
+                value={program.firstShot}
+                options={FIRST_OPTIONS}
+                onChange={(firstShot) => update({ firstShot })}
+              />
+            )}
             <Switch
               label="Programar horário de início"
               hint="O app precisa continuar aberto até lá."
@@ -396,6 +427,17 @@ export function Notifications() {
               </Field>
             )}
           </Section>
+
+          {duration && !errors.interval && !errors.quantity && !errors.startAt && (
+            <div className="mb-6 rounded-2xl bg-console p-5 text-white" data-testid="forecast">
+              <p className="text-sm text-white/75">Duração prevista</p>
+              <p className="text-2xl font-bold tracking-tight tabular-nums">{formatRange(duration, formatDuration)}</p>
+              <p className="mt-1 text-sm text-white/75">
+                Último disparo {duration.min === duration.max ? 'em' : 'entre'}{' '}
+                {formatEnd({ min: startsAt + duration.min, max: startsAt + duration.max })}, com o app aberto.
+              </p>
+            </div>
+          )}
 
           <Section title="Código do pedido">
             <div className="grid grid-cols-2 gap-4">
@@ -433,7 +475,7 @@ export function Notifications() {
                 Total simulado previsto: <strong className="text-ink">
                   {formatMoneyRange(projectedTotal(program.value, program.quantity))}
                 </strong>
-                {duration && duration.max > 0 && `, em ${formatRange(duration, formatDuration)}`}.
+                .
               </p>
             )}
             {submitted && !valid && <ErrorNote>Corrija os campos destacados para continuar.</ErrorNote>}

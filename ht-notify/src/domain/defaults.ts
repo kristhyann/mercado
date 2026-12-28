@@ -33,6 +33,7 @@ export const newProgram = (platform: Platform, settings: Settings): Program => (
   value: { mode: 'fixed', cents: platform.defaultValueCents },
   quantity: 10,
   interval: settings.defaultInterval,
+  firstShot: 'immediate',
   startAt: null,
   order: { prefix: '', length: 7 },
 });

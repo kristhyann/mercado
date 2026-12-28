@@ -96,8 +96,8 @@ export function programFromRecord(
       value: { mode: 'fixed', cents: record.valueCents },
     };
   }
-  const { kindMode, events, eventPick, customMessage, value, quantity, interval, order } = run.config;
+  const { kindMode, events, eventPick, customMessage, value, quantity, interval, firstShot, order } = run.config;
   return {
-    ...base, kindMode, events, eventPick, customMessage, value, quantity, interval, order,
+    ...base, kindMode, events, eventPick, customMessage, value, quantity, interval, firstShot, order,
   };
 }

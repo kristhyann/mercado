@@ -53,8 +53,17 @@ export function createRun(id: string, config: RunConfig, now: number): Run {
   };
 }
 
-/** Aplica uma transição. Devolve null quando ela não é permitida no estado atual. */
-export function transition(run: Run, action: RunAction, now: number, reason: string | null = null): Run | null {
+/**
+ * Aplica uma transição. Devolve null quando ela não é permitida no estado atual.
+ * `startDelay` adia o primeiro disparo e só vale para a ação "start".
+ */
+export function transition(
+  run: Run,
+  action: RunAction,
+  now: number,
+  reason: string | null = null,
+  startDelay = 0,
+): Run | null {
   const status = TRANSITIONS[run.status][action];
   if (!status) return null;
   const next: Run = { ...run, status, reason };
@@ -62,7 +71,7 @@ export function transition(run: Run, action: RunAction, now: number, reason: str
   switch (action) {
     case 'start':
       next.startedAt = now;
-      next.nextAt = manual ? null : now;
+      next.nextAt = manual ? null : now + startDelay;
       break;
     case 'pause':
       next.remainingMs = run.nextAt === null ? null : Math.max(0, run.nextAt - now);

@@ -137,6 +137,22 @@ export function Segmented<T extends string>({ label, value, options, onChange, h
   );
 }
 
+interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  pressed: boolean;
+}
+
+/** Atalho que preenche um campo; fica marcado quando o valor atual é o dele. */
+export function Chip({ pressed, className = '', ...rest }: ChipProps) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      aria-pressed={pressed}
+      className={`min-h-11 rounded-full border border-control px-3 text-sm font-semibold whitespace-nowrap tabular-nums transition active:scale-95 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg ${className}`}
+    />
+  );
+}
+
 interface SwitchProps {
   label: string;
   hint?: string;

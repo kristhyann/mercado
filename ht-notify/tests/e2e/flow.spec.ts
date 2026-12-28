@@ -117,3 +117,52 @@ test('valores inválidos bloqueiam o início', async ({ page }) => {
   await expect(page).toHaveURL(/notificacoes/);
   expect(await systemNotifications(page)).toHaveLength(0);
 });
+
+test('intervalo em horas, opções rápidas, previsão e persistência', async ({ page }) => {
+  await openApp(page, 'notificacoes');
+  const amount = page.getByLabel('Tempo entre notificações', { exact: true }).last();
+  const unit = page.getByLabel('Unidade: Tempo entre notificações');
+  const forecast = page.getByTestId('forecast');
+  await page.getByLabel('Notificações individuais').fill('50');
+
+  for (const [name, value, label] of [
+    ['10 segundos', '10', 'segundos'], ['30 segundos', '30', 'segundos'], ['1 minuto', '1', 'minutos'],
+    ['2 minutos', '2', 'minutos'], ['5 minutos', '5', 'minutos'], ['10 minutos', '10', 'minutos'],
+    ['30 minutos', '30', 'minutos'], ['1 hora', '1', 'horas'],
+  ] as const) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(amount).toHaveValue(value);
+    await expect(unit.locator('option:checked')).toHaveText(label);
+  }
+  await page.getByRole('button', { name: '1 minuto', exact: true }).click();
+  await expect(forecast).toContainText('49 min');
+  await page.getByText('Após o intervalo', { exact: true }).click();
+  await expect(forecast).toContainText('50 min');
+
+  await unit.selectOption('horas');
+  await amount.fill('1.5');
+  await expect(amount).toHaveValue('1.5');
+  await expect(forecast).toContainText('75 h');
+  await amount.fill('25');
+  await expect(page.getByText('Use intervalos entre 5 segundos e 24 horas.')).toBeVisible();
+  await expect(forecast).toHaveCount(0);
+  await amount.fill('2');
+  await page.waitForTimeout(600);
+  await page.reload();
+  await expect(amount).toHaveValue('2');
+  await expect(unit.locator('option:checked')).toHaveText('horas');
+  await expect(page.getByLabel('Após o intervalo')).toBeChecked();
+});
+
+test('primeiro disparo após o intervalo: espera com contagem e depois emite', async ({ page }) => {
+  await openApp(page);
+  await program(page, 1, 5);
+  await page.getByText('Após o intervalo', { exact: true }).click();
+  await page.getByRole('button', { name: 'Iniciar agora' }).click();
+  await expect(status(page)).toHaveText('Em execução');
+  await expect(page.getByRole('timer')).toContainText('00:0');
+  await expect(page.getByText('Término previsto')).toBeVisible();
+  expect(await systemNotifications(page)).toHaveLength(0);
+  await expect(status(page)).toHaveText('Concluído', { timeout: 10_000 });
+  expect(await systemNotifications(page)).toHaveLength(1);
+});

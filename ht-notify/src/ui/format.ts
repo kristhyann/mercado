@@ -33,6 +33,12 @@ export function formatCountdown(ms: number): string {
 export const formatRange = (range: Range, format: (value: number) => string): string =>
   range.min === range.max ? format(range.min) : `${format(range.min)} a ${format(range.max)}`;
 
+export const formatEnd = (range: Range): string => {
+  const min = formatDateTime(range.min);
+  const max = formatDateTime(range.max);
+  return min === max ? min : `${min} e ${max}`;
+};
+
 export const formatMoneyRange = (range: Range): string => formatRange(range, formatCents);
 
 export function describeInterval(interval: IntervalConfig): string {

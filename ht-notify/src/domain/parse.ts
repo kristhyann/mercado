@@ -10,6 +10,7 @@ import { cleanText } from './text';
 import type {
   AlertPrefs,
   EventId,
+  FirstShot,
   HistoryRecord,
   IntervalConfig,
   Kind,
@@ -131,6 +132,8 @@ export function parseProgram(raw: unknown): Program | null {
     value,
     quantity,
     interval,
+    // Ausente em dados salvos por versões anteriores.
+    firstShot: oneOf<FirstShot>(raw['firstShot'], ['immediate', 'delayed']) ?? 'immediate',
     startAt: timeOrNull(raw['startAt']),
     order: {
       prefix: typeof order['prefix'] === 'string' ? cleanPrefix(order['prefix']) : '',

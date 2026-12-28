@@ -37,6 +37,9 @@ export type IntervalConfig =
   | { mode: 'fixed'; ms: number }
   | { mode: 'random'; minMs: number; maxMs: number };
 
+/** Quando sai o primeiro disparo automático: no início ou depois de um intervalo. */
+export type FirstShot = 'immediate' | 'delayed';
+
 export interface OrderCodeConfig {
   prefix: string;
   length: number;
@@ -58,6 +61,7 @@ export interface Program {
   value: ValueConfig;
   quantity: number;
   interval: IntervalConfig;
+  firstShot: FirstShot;
   startAt: number | null;
   order: OrderCodeConfig;
 }

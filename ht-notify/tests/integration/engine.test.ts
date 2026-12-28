@@ -35,6 +35,50 @@ describe('execução', () => {
     expect(t.clock.timers.size).toBe(0);
   });
 
+  it('50 notificações de minuto em minuto: uma por minuto, até completar', async () => {
+    const t = await tab();
+    await t.launch({ quantity: 50, interval: { mode: 'fixed', ms: 60_000 }, firstShot: 'delayed' });
+    expect(t.notifier.shown).toHaveLength(0);
+    for (let minute = 1; minute <= 50; minute++) {
+      await t.clock.advance(60_000);
+      expect(t.notifier.shown).toHaveLength(minute);
+    }
+    expect((await t.run()).status).toBe('completed');
+    await t.clock.advance(3_600_000);
+    expect(t.notifier.shown).toHaveLength(50);
+  });
+
+  it('pausar antes do primeiro disparo adiado preserva a espera', async () => {
+    const t = await tab();
+    const id = await t.launch({ quantity: 2, interval: { mode: 'fixed', ms: 3_600_000 }, firstShot: 'delayed' });
+    await t.clock.advance(3_000_000);
+    await t.engine.pause(id);
+    await settle();
+    await t.clock.advance(7_200_000);
+    await t.engine.resume(id);
+    await t.clock.advance(599_000);
+    expect(t.notifier.shown).toHaveLength(0);
+    await t.clock.advance(1_000);
+    expect(t.notifier.shown).toHaveLength(1);
+  });
+
+  it('intervalo aleatório fica entre o mínimo e o máximo, inclusive antes do primeiro', async () => {
+    const t = await tab();
+    const began = t.clock.now();
+    await t.launch({
+      quantity: 20,
+      interval: { mode: 'random', minMs: 10_000, maxMs: 20_000 },
+      firstShot: 'delayed',
+    });
+    await t.clock.advance(600_000);
+    const stamps = [began, ...t.notifier.shown.map((item) => item.at)];
+    expect(stamps).toHaveLength(21);
+    const gaps = stamps.slice(1).map((at, i) => at - stamps[i]!);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(10_000);
+    expect(Math.max(...gaps)).toBeLessThanOrEqual(20_000);
+    expect(new Set(gaps).size).toBeGreaterThan(1);
+  });
+
   it('pausar interrompe e continuar respeita o tempo que faltava', async () => {
     const t = await tab();
     const id = await t.launch({ quantity: 3, interval: every30s });

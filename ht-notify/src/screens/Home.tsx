@@ -2,12 +2,12 @@ import { BellRing, CalendarPlus, Pause, Play, Send, SlidersHorizontal, X } from 
 import { useState } from 'react';
 import { EVENTS, KIND_MODE_LABEL } from '../domain/events';
 import { formatCents } from '../domain/money';
-import { projectedTotal } from '../domain/planner';
+import { projectedEnd, projectedTotal } from '../domain/planner';
 import { can, isOpen, STATUS_LABEL } from '../domain/runMachine';
 import type { Run, RunStatus } from '../domain/types';
 import { useApp, useNow } from '../ui/context';
 import { ActionButton, Button } from '../ui/controls';
-import { describeInterval, formatCountdown, formatDateTime, formatMoneyRange, formatTime } from '../ui/format';
+import { describeInterval, formatCountdown, formatDateTime, formatEnd, formatMoneyRange, formatTime } from '../ui/format';
 import { InstallButton } from '../ui/InstallButton';
 import { PlatformSwitcher } from '../ui/platform';
 import { go } from '../ui/router';
@@ -109,6 +109,8 @@ export function Home() {
   const total = run?.config.quantity ?? program.quantity;
   const attempted = run?.attempted ?? 0;
 
+  const end = run && projectedEnd(run);
+
   const stats: [string, string | number][] = [
     ['Programadas', total],
     ['Aceitas pela API', run?.succeeded ?? 0],
@@ -136,6 +138,11 @@ export function Home() {
             <p className="mt-2 text-sm text-white/75 tabular-nums" data-testid="run-progress">
               {attempted} de {total} disparos
             </p>
+            {end && (
+              <p className="mt-1 text-sm text-white/75 tabular-nums">
+                Término previsto {end.min === end.max ? 'em' : 'entre'} {formatEnd(end)}
+              </p>
+            )}
           </div>
           {run?.reason && <p className="mt-4 rounded-xl bg-white/10 p-3 text-sm">{run.reason}</p>}
 

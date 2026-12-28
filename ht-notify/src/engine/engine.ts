@@ -5,7 +5,7 @@ import { LIMITS, MAX_CONSECUTIVE_FAILURES, SUSPENSION_THRESHOLD } from '../domai
 import { renderMessage } from '../domain/message';
 import { generateOrderCode } from '../domain/orderCode';
 import { parseHistory, parseRun, parseSettings } from '../domain/parse';
-import { pickEvent, pickInterval, pickKind, pickValue } from '../domain/planner';
+import { firstDelay, pickEvent, pickInterval, pickKind, pickValue } from '../domain/planner';
 import { newId, type RandomInt, secureRandomInt } from '../domain/random';
 import { can, createRun, isOpen, transition, type RunAction } from '../domain/runMachine';
 import type { HistoryRecord, OrderCodeConfig, Run, RunConfig } from '../domain/types';
@@ -267,7 +267,8 @@ export class Engine {
   private async apply(runId: string, action: RunAction, reason: string | null = null): Promise<boolean> {
     const tx = this.db.transaction('runs', 'readwrite');
     const run = parseRun(await tx.store.get(runId));
-    const next = run && transition(run, action, this.clock.now(), reason);
+    const delay = run && action === 'start' ? firstDelay(run.config.interval, run.config.firstShot, this.random) : 0;
+    const next = run && transition(run, action, this.clock.now(), reason, delay);
     if (next) await tx.store.put(next);
     await tx.done;
     if (next) this.bus.emit('run');

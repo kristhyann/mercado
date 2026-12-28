@@ -70,6 +70,8 @@ Decisões principais:
   navegador. Se o app fechar no meio, ele confere a bandeja ao reabrir; sem prova, registra falha.
 - **Sem rajadas.** O próximo horário é calculado a partir do disparo real. Atrasos de até 2 minutos geram um único
   disparo; acima disso a execução vira "Interrompido pelo sistema" e espera você tocar em Continuar.
+- **Primeiro disparo** imediato ou após um intervalo. A previsão de duração e término supõe o app aberto; pausas e
+  suspensões empurram o fim, porque nada é enviado em atraso acumulado.
 - **Falhas.** Uma recusa da API conta na quantidade. Três seguidas, ou a perda da permissão, param a execução em
   "Erro", de onde é possível continuar.
 - **Service Worker próprio**, com a lista de cache gerada no build, sem dependência extra.

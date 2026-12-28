@@ -49,10 +49,11 @@ interface NumberInputProps extends InputA11y {
   onChange: (value: number) => void;
   min: number;
   max: number;
+  step?: number | 'any';
 }
 
 /** Permite apagar o campo enquanto digita; vazio vira NaN e a validação acusa. */
-export function NumberInput({ value, onChange, min, max, ...a11y }: NumberInputProps) {
+export function NumberInput({ value, onChange, min, max, step = 1, ...a11y }: NumberInputProps) {
   return (
     <input
       {...a11y}
@@ -61,14 +62,21 @@ export function NumberInput({ value, onChange, min, max, ...a11y }: NumberInputP
       className="field tabular-nums"
       min={min}
       max={max}
-      step={1}
+      step={step}
       value={Number.isNaN(value) ? '' : value}
       onChange={(event) => onChange(event.target.value === '' ? Number.NaN : Number(event.target.value))}
     />
   );
 }
 
-const MINUTE = 60_000;
+const UNITS = [
+  { ms: 1_000, label: 'segundos' },
+  { ms: 60_000, label: 'minutos' },
+  { ms: 3_600_000, label: 'horas' },
+] as const;
+
+/** A maior unidade que representa o tempo sem fração. */
+const bestUnit = (ms: number): number => UNITS.findLast((unit) => ms >= unit.ms && ms % unit.ms === 0)?.ms ?? 1_000;
 
 interface DurationInputProps extends InputA11y {
   ms: number;
@@ -76,16 +84,27 @@ interface DurationInputProps extends InputA11y {
 }
 
 export function DurationInput({ ms, onChange, 'aria-label': label = 'Intervalo', ...a11y }: DurationInputProps) {
-  const [unit, setUnit] = useState(ms >= MINUTE && ms % MINUTE === 0 ? MINUTE : 1000);
+  const [unit, setUnit] = useState(() => bestUnit(ms));
+  const [known, setKnown] = useState(ms);
+  if (!Object.is(known, ms)) {
+    // Mudou por fora (opção rápida, backup): escolhe a unidade que lê melhor.
+    setKnown(ms);
+    setUnit(bestUnit(ms));
+  }
+  const emit = (next: number) => {
+    setKnown(next);
+    onChange(next);
+  };
   return (
     <div className="flex gap-2">
       <NumberInput
         {...a11y}
         aria-label={label}
-        min={1}
+        min={0}
         max={86_400}
+        step="any"
         value={Number.isNaN(ms) ? ms : Number((ms / unit).toFixed(2))}
-        onChange={(amount) => onChange(Math.round(amount * unit))}
+        onChange={(amount) => emit(Math.round(amount * unit))}
       />
       <select
         aria-label={`Unidade: ${label}`}
@@ -93,12 +112,15 @@ export function DurationInput({ ms, onChange, 'aria-label': label = 'Intervalo',
         value={unit}
         onChange={(event) => {
           const next = Number(event.target.value);
-          onChange(Math.round((ms / unit) * next));
           setUnit(next);
+          emit(Math.round((ms / unit) * next));
         }}
       >
-        <option value={1000}>segundos</option>
-        <option value={MINUTE}>minutos</option>
+        {UNITS.map((option) => (
+          <option key={option.ms} value={option.ms}>
+            {option.label}
+          </option>
+        ))}
       </select>
     </div>
   );
