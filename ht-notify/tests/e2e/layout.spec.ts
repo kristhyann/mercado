@@ -1,0 +1,37 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, openApp, test } from './helpers';
+
+const ROUTES = ['inicio', 'plataformas', 'notificacoes', 'historico', 'configuracoes'];
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`acessibilidade e largura em todas as telas (${theme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await openApp(page);
+    const sizes = [320, 390, 768, 1280].map((width) => ({ width, height: 800 }));
+    const original = page.viewportSize()!;
+    for (const route of ROUTES) {
+      await page.goto(`/#/${route}`);
+      await expect(page.getByRole('main')).toBeVisible();
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        // Compara com a largura pedida: a emulação móvel alarga o viewport e esconderia o transbordo.
+        const overflowing = () =>
+          page.evaluate(
+            (width) =>
+              [...document.querySelectorAll('nav *, main *')]
+                .filter((node) => !node.closest('.sr-only') && node.getBoundingClientRect().right > width + 1)
+                .map((node) => node.outerHTML.slice(0, 120)),
+            size.width,
+          );
+        await expect.poll(overflowing, { message: `${route} em ${size.width}px`, timeout: 2_000 }).toEqual([]);
+        const labels = await page.getByRole('navigation').getByRole('link').evaluateAll((links) =>
+          links.filter((link) => link.scrollWidth > link.clientWidth).map((link) => link.textContent));
+        expect(labels, `menu em ${size.width}px`).toEqual([]);
+      }
+      await page.setViewportSize(original);
+      await page.waitForTimeout(50);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(violations.map((item) => `${route}: ${item.id} ${item.nodes[0]?.html}`)).toEqual([]);
+    }
+  });
+}

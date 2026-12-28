@@ -1,0 +1,44 @@
+name: HT Notify
+
+on:
+  push:
+    paths: ['ht-notify/**', '.github/workflows/ht-notify.yml']
+  pull_request:
+    paths: ['ht-notify/**', '.github/workflows/ht-notify.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ht-notify
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ht-notify/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ht-notify/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

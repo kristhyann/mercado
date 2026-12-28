@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Onest';
+  src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Onest', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-signal: #ffc233;
+  --color-on-signal: #1a1400;
+  --color-console: var(--console);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-focus: var(--focus);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #edf0f2;
+  --surface: #ffffff;
+  --sunken: #e3e7ea;
+  --line: #d6dce1;
+  --control: #7b8792;
+  --ink: #12181f;
+  --muted: #535f6b;
+  --console: #12181f;
+  --ok: #11694a;
+  --bad: #b3261e;
+  --focus: #0b57d0;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c1115;
+  --surface: #151c22;
+  --sunken: #1f2830;
+  --line: #29333c;
+  --control: #73808c;
+  --ink: #eaf0f3;
+  --muted: #9fadb8;
+  --console: #1a232b;
+  --ok: #58d3a0;
+  --bad: #ff9187;
+  --focus: #8ab8ff;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    overscroll-behavior-y: none;
+  }
+  button,
+  select,
+  [role='radio'] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+  }
+}
+
+@utility field {
+  @apply h-12 w-full rounded-xl border border-control bg-surface px-3.5 text-base text-ink placeholder:text-muted disabled:opacity-50 aria-invalid:border-bad;
+}
+
+/* Painel: sobe da base no celular e fica centralizado no computador. */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 92dvh;
+  border-radius: 1.25rem 1.25rem 0 0;
+  transition:
+    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s,
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+  transform: translateY(100%);
+}
+.sheet[open] {
+  transform: none;
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateY(100%);
+  }
+}
+.sheet::backdrop {
+  background: rgb(5 9 12 / 0.6);
+}
+@media (min-width: 640px) {
+  .sheet {
+    inset: 0;
+    margin: auto;
+    width: min(34rem, calc(100vw - 3rem));
+    height: fit-content;
+    max-height: min(88dvh, 50rem);
+    border-radius: 1.25rem;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .sheet[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* Camada de avisos: desfaz o visual padrão de [popover]. */
+.toasts {
+  top: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+}
+.toasts:popover-open {
+  display: flex;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise {
+  animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pulse-shot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.next-shot {
+  animation: pulse-shot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
