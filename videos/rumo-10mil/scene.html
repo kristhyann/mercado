@@ -1,0 +1,243 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#big{width:1080px;top:230px;text-align:center;font-weight:900;font-size:120px;line-height:1.02}
+#big b{display:block;color:#FDE047}
+#big i{display:block;font-style:normal;font-size:70px}
+#cap{width:1080px;top:1440px;text-align:center;font-weight:900;font-size:104px}
+#cap.hl{color:#FFD21F}
+#t1{white-space:nowrap;background:#FFD21F;color:#111;font-weight:900;font-size:56px;padding:8px 30px;border-radius:24px;border:7px solid #111;box-shadow:0 8px 0 #111}
+#t1.pink{background:#EC4899;color:#fff}#t1.blue{background:#3B82F6;color:#fff}#t1.green{background:#22C55E;color:#fff}#t1.white{background:#fff}#t1.dark{background:#1E1B4B;color:#fff}#t1.red{background:#EF4444;color:#fff}
+#final{left:60px;width:960px;top:640px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:62px;line-height:1.16;padding:34px;border:9px solid #111;border-radius:44px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#DB2777}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+</style></head><body>
+<div id="big" class="o stroke"></div>
+<div id="t1" class="o"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Me ajuda a chegar nos 10K! 🚀<br><em>Comenta "10K" 👇</em><br>Segue 👉 @olhaso_3D</span></div>
+<div id="wm" class="o">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js","three/addons/":"/_kit/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr, bounce } from '/_kit/kit.js';
+import { buildPerson, PP, mixP, poseP, face } from '/_kit/pessoas.js';
+import { hq } from '/_kit/hq.js';
+await document.fonts.load('900 60px P'); await document.fonts.load('800 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const ALL = TP.sentences.flatMap(s => s.words); window.DURATION = TP.duration;
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.localClippingEnabled = true;
+document.body.prepend(renderer.domElement); const CV = renderer.domElement;
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .1, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const MAT = (c, r = .75, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, flatShading: true }, ex));
+const EMI = (c, i = 2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: .4 });
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par, seg = 12) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const ctex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c, g }; return t; };
+const sprite = (t, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); sp.scale.setScalar(s); scene.add(sp); return sp; };
+const emo = (e, px = 120) => ctex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 90); });
+const noiseT = (c, n, rep, w = 512) => { const t = ctex(w, w, g => { g.fillStyle = c; g.fillRect(0, 0, w, w); for (let i = 0; i < n; i++) { const v = Math.random() < .5; g.fillStyle = `rgba(${v ? 255 : 0},${v ? 255 : 0},${v ? 255 : 0},${Math.random() * .08})`; g.fillRect(Math.random() * w, Math.random() * w, 2 + Math.random() * 5, 2 + Math.random() * 5); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t; };
+// ---------- fundo / luz ----------
+const BG = ctex(16, 1024, g => { const r = g.createLinearGradient(0, 0, 0, 1024); r.addColorStop(0, '#1E1B4B'); r.addColorStop(.55, '#6D28D9'); r.addColorStop(1, '#DB2777'); g.fillStyle = r; g.fillRect(0, 0, 16, 1024); });
+scene.background = BG;
+scene.add(new THREE.HemisphereLight(0xE9D5FF, 0x3B2160, 1.5));
+const sun = new THREE.DirectionalLight(0xFFF1E0, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 80 }); sun.shadow.bias = -.0005; scene.add(sun); scene.add(sun.target);
+const rim = new THREE.DirectionalLight(0xF0ABFC, 1.2); rim.position.set(-20, 15, -20); scene.add(rim);
+// ---------- quarto (x=0) ----------
+const ROOM = grp();
+const wood = new THREE.MeshStandardMaterial({ map: noiseT('#8B5E3C', 9000, 3), roughness: .8 });
+add(new THREE.BoxGeometry(12, .2, 12), wood, 0, -.1, 0, ROOM);
+const wallM = new THREE.MeshStandardMaterial({ map: noiseT('#5B3F9E', 7000, 2), roughness: .9 });
+add(new THREE.BoxGeometry(12, 7, .2), wallM, 0, 3.5, -5, ROOM); add(new THREE.BoxGeometry(.2, 7, 10), wallM, -6, 3.5, 0, ROOM);
+const neonT = ctex(1024, 256, g => { g.font = '900 150px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#F0ABFC'; g.shadowBlur = 30; g.fillStyle = '#FDF4FF'; g.fillText('@olhaso_3D', 512, 130); });
+const neon = add(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: neonT, transparent: true, toneMapped: false, color: 0xffd6ff }), -1.4, 3.3, -4.88, ROOM); neon.castShadow = false;
+box(3.2, .12, 1.3, 0xF5F5F4, 1.6, .9, -3.8, ROOM); [[.2, -3.3], [3.0, -3.3], [.2, -4.3], [3.0, -4.3]].forEach(([x, z]) => box(.08, .9, .08, 0x44403C, x, .45, z, ROOM));
+const monT = ctex(512, 300, g => { const r = g.createLinearGradient(0, 0, 512, 300); r.addColorStop(0, '#0EA5E9'); r.addColorStop(1, '#A855F7'); g.fillStyle = r; g.fillRect(0, 0, 512, 300); g.fillStyle = '#fff'; g.font = '900 60px P'; g.textAlign = 'center'; g.fillText('RENDER 3D', 256, 170); });
+box(1.7, 1.0, .08, 0x111111, 1.6, 1.62, -4.2, ROOM); add(new THREE.PlaneGeometry(1.6, .92), new THREE.MeshBasicMaterial({ map: monT, toneMapped: false }), 1.6, 1.62, -4.15, ROOM); box(.1, .4, .1, 0x111111, 1.6, 1.08, -4.25, ROOM);
+const lampL = new THREE.PointLight(0xFFB86B, 6, 8, 1.6); lampL.position.set(3.6, 2.4, -3.5); scene.add(lampL); cyl(.05, .05, 1.6, 0x222222, 3.6, 1.7, -3.9, ROOM); cyl(.18, .3, .3, EMI(0xFFD08A, 1.4), 3.6, 2.5, -3.9, ROOM);
+const plant = grp(ROOM); plant.position.set(-4.6, 0, -4); cyl(.35, .28, .6, 0xEA580C, 0, .3, 0, plant); for (let i = 0; i < 6; i++) { const l = add(new THREE.IcosahedronGeometry(.4, 0), 0x16A34A, Math.cos(i) * .25, .9 + i * .12, Math.sin(i * 2) * .25, plant); }
+const rug = add(new THREE.CylinderGeometry(2.6, 2.6, .03, 32), MAT(0xF472B6, .95), 0, .015, .3, ROOM);
+// cadeira giratória
+const CHAIR = grp(ROOM); CHAIR.position.set(0, 0, .2); cyl(.05, .05, .45, 0x333333, 0, .25, 0, CHAIR); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const l = box(.5, .05, .06, 0x333333, Math.cos(a) * .25, .04, Math.sin(a) * .25, CHAIR); l.rotation.y = -a; }
+const seat = grp(CHAIR); seat.position.y = .5; box(.62, .1, .6, 0xDB2777, 0, 0, 0, seat); box(.62, .7, .1, 0xDB2777, 0, .4, -.28, seat);
+// personagem
+const ME = buildPerson({ shirt: 0x7C3AED, pants: 0x1E3A8A, hair: 0x1C1208, skin: 0xC68A5E }); scene.add(ME.root); ME.root.traverse(m => { if (m.isMesh) { m.castShadow = true; } });
+const phoneS = grp(ME.armR.hand); box(.09, .17, .015, 0x111111, 0, -.04, .04, phoneS);
+// celular gigante
+const PHONE = grp(); const phT = ctex(540, 1080, () => { }); 
+box(1.9, 3.8, .16, MAT(0x111827, .3, { metalness: .4, flatShading: false }), 0, 0, 0, PHONE); add(new THREE.PlaneGeometry(1.76, 3.6), new THREE.MeshBasicMaterial({ map: phT, toneMapped: false }), 0, 0, .085, PHONE); box(.5, .07, .02, 0x000000, 0, 1.72, .09, PHONE);
+PHONE.position.set(0, -10, 0);
+function drawPhone(n, refresh, pix, follow) {
+  const g = phT.userData.g; g.fillStyle = '#fff'; g.fillRect(0, 0, 540, 1080);
+  g.fillStyle = '#111'; g.font = '800 30px P'; g.textAlign = 'left'; g.fillText('9:41', 30, 50); g.textAlign = 'right'; g.fillText('📶 🔋', 510, 50);
+  let y0 = 90 + (refresh > 0 ? 80 * Math.min(1, refresh) : 0);
+  if (refresh > 0) { g.save(); g.translate(270, 120); g.rotate(refresh * 12); g.strokeStyle = '#9CA3AF'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 1.5); g.stroke(); g.restore(); }
+  g.textAlign = 'center'; g.fillStyle = '#111'; g.font = '900 38px P'; g.fillText('olhaso_3D', 270, y0 + 20);
+  const ag = g.createLinearGradient(170, y0 + 50, 370, y0 + 250); ag.addColorStop(0, '#F59E0B'); ag.addColorStop(.5, '#EC4899'); ag.addColorStop(1, '#8B5CF6'); g.fillStyle = ag; g.beginPath(); g.arc(270, y0 + 150, 100, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(270, y0 + 150, 88, 0, 7); g.fill(); g.fillStyle = '#4C1D95'; g.beginPath(); g.arc(270, y0 + 150, 80, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 70px P'; g.fillText('3D', 270, y0 + 175);
+  g.fillStyle = '#111'; g.font = '900 92px P'; g.fillText(Math.round(n).toLocaleString('pt-BR'), 270, y0 + 380); g.font = '800 36px P'; g.fillStyle = '#6B7280'; g.fillText('seguidores', 270, y0 + 430);
+  g.fillStyle = follow ? '#E5E7EB' : '#3B82F6'; g.beginPath(); g.roundRect(70, y0 + 480, 400, 90, 24); g.fill(); g.fillStyle = follow ? '#111' : '#fff'; g.font = '900 44px P'; g.fillText(follow ? 'Seguindo ✓' : 'Seguir', 270, y0 + 540);
+  const cols = ['#A78BFA', '#F472B6', '#60A5FA', '#FBBF24', '#34D399', '#F87171']; for (let i = 0; i < 6; i++) { g.fillStyle = cols[i]; g.fillRect(20 + (i % 3) * 170, y0 + 610 + Math.floor(i / 3) * 175, 160, 165); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '60px "Noto Color Emoji"'; g.fillText(['🏙️', '✈️', '🐶', '🚛', '🧠', '🌍'][i], 100 + (i % 3) * 170, y0 + 715 + Math.floor(i / 3) * 175); }
+  if (pix > 0) { const py = lerp(-140, 70, easeOut(pix)); g.fillStyle = 'rgba(30,27,75,.96)'; g.beginPath(); g.roundRect(24, py, 492, 120, 28); g.fill(); g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '900 36px P'; g.fillText('💸 Pix', 54, py + 50); g.font = '800 30px P'; g.fillStyle = '#C4B5FD'; g.fillText('aguardando… ⏳', 54, py + 96); g.textAlign = 'center'; }
+  phT.needsUpdate = true;
+}
+// ---------- fases do jogo (x=40) ----------
+const GX = 40; const GAME = grp(); const PLAT = [];
+const lblT = (s, bg, fg = '#fff') => ctex(256, 128, g => { g.fillStyle = bg; g.beginPath(); g.roundRect(4, 4, 248, 120, 30); g.fill(); g.fillStyle = fg; g.font = '900 80px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 128, 70); });
+for (let i = 0; i < 10; i++) { const x = GX - 9 + i * 2.1, hg2 = .6 + i * .45; const top = i === 9; const c = top ? MAT(0xFDE047, .4, { transparent: true, opacity: .35 }) : MAT([0x22D3EE, 0xA78BFA, 0xF472B6, 0xFB923C][i % 4], .6); box(1.7, hg2, 1.7, c, x, hg2 / 2, 0, GAME); add(new THREE.PlaneGeometry(1.1, .55), new THREE.MeshBasicMaterial({ map: lblT((i + 1) + 'K', top ? '#CA8A04' : '#1E1B4B'), transparent: true, toneMapped: false }), x, hg2 - .38, .87, GAME); PLAT.push({ x, top: hg2 }); }
+const lock = sprite(emo('🔒'), .9); lock.position.set(PLAT[9].x, PLAT[9].top + .7, 0);
+const groundG = add(new THREE.BoxGeometry(40, .2, 14), new THREE.MeshStandardMaterial({ map: noiseT('#4C1D95', 8000, 6), roughness: .9 }), GX, -.35, 0);
+const P2 = buildPerson({ shirt: 0x7C3AED, pants: 0x1E3A8A, hair: 0x1C1208, skin: 0xC68A5E }); scene.add(P2.root);
+const Q = [0, 1, 2].map(() => { const s = sprite(emo('❓'), .45); s.visible = false; return s; });
+const coins = Array.from({ length: 14 }, (_, i) => { const c = add(new THREE.CylinderGeometry(.22, .22, .06, 16), MAT(0xFACC15, .3, { metalness: .6 }), 0, -50, 0); c.rotation.x = Math.PI / 2; return c; });
+// ---------- torre de progresso (x=80) ----------
+const TX = 80; const TOWER = grp(); TOWER.position.set(TX, 0, 0);
+add(new THREE.BoxGeometry(20, .2, 14), new THREE.MeshStandardMaterial({ map: noiseT('#312E81', 8000, 6), roughness: .9 }), 0, -.1, 0, TOWER);
+const FL = []; for (let i = 0; i < 10; i++) { const fl = box(2.2, .9, 2.2, i < 9 ? MAT([0x8B5CF6, 0xA855F7, 0xC026D3, 0xDB2777, 0xEC4899][i % 5], .5) : MAT(0xFDE047, .3, { transparent: true, opacity: .25 }), 0, .45 + i * .95, 0, TOWER); fl.userData.y = .45 + i * .95; FL.push(fl); const l = add(new THREE.PlaneGeometry(1.0, .5), new THREE.MeshBasicMaterial({ map: lblT((i + 1) + 'K', 'rgba(0,0,0,0)'), transparent: true, toneMapped: false }), 0, 0, 1.11, fl); }
+FL[9].scale.y = 1; const glass = FL[9];
+const crown = sprite(emo('👑'), 1.3); crown.position.set(TX, 10.6, 0);
+const gapT = ctex(512, 200, g => { g.fillStyle = '#EF4444'; g.beginPath(); g.roundRect(6, 6, 500, 188, 50); g.fill(); g.fillStyle = '#fff'; g.font = '900 110px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('-711', 256, 108); });
+const gapS = sprite(gapT, 1); gapS.scale.set(2.4, .94, 1);
+// ---------- coração (x=120) ----------
+const HX = 120; const hs = new THREE.Shape(); hs.moveTo(0, -1.2); hs.bezierCurveTo(-.2, -.9, -1.5, -.2, -1.5, .5); hs.bezierCurveTo(-1.5, 1.2, -.9, 1.5, -.5, 1.5); hs.bezierCurveTo(-.2, 1.5, 0, 1.25, 0, 1.0); hs.bezierCurveTo(0, 1.25, .2, 1.5, .5, 1.5); hs.bezierCurveTo(.9, 1.5, 1.5, 1.2, 1.5, .5); hs.bezierCurveTo(1.5, -.2, .2, -.9, 0, -1.2);
+const hg = new THREE.ExtrudeGeometry(hs, { depth: .6, bevelEnabled: true, bevelSize: .18, bevelThickness: .2, bevelSegments: 2, curveSegments: 10 }); hg.center();
+const clip = new THREE.Plane(V(0, -1, 0), 0);
+const HEART = grp(); HEART.position.set(HX, 3, 0);
+const heartM = new THREE.MeshStandardMaterial({ color: 0xF43F5E, emissive: 0xBE123C, emissiveIntensity: .35, roughness: .35, flatShading: true, clippingPlanes: [clip] }); const heart = add(hg, heartM, 0, 0, 0, HEART);
+const wire = new THREE.LineSegments(new THREE.WireframeGeometry(hg), new THREE.LineBasicMaterial({ color: 0x67E8F9, transparent: true, opacity: .9, toneMapped: false })); HEART.add(wire);
+add(new THREE.BoxGeometry(20, .2, 14), new THREE.MeshStandardMaterial({ map: noiseT('#1E1B4B', 8000, 6), roughness: .9 }), HX, -.1, 0);
+const gridH = new THREE.GridHelper(14, 28, 0x22D3EE, 0x6D28D9); gridH.position.set(HX, .02, 0); scene.add(gridH);
+const scanL = add(new THREE.BoxGeometry(3.8, .015, 1.0), new THREE.MeshBasicMaterial({ color: 0x67E8F9, transparent: true, opacity: .45, toneMapped: false, depthWrite: false }), HX, 0, 0);
+// ---------- plateia (x=160) ----------
+const CX = 160; add(new THREE.BoxGeometry(30, .2, 20), new THREE.MeshStandardMaterial({ map: noiseT('#65A30D', 14000, 8), roughness: 1 }), CX, -.1, -2);
+const CROWD = []; const shirts = [0xEF4444, 0x3B82F6, 0xF59E0B, 0x10B981, 0xEC4899, 0x8B5CF6, 0x14B8A6, 0xF97316, 0xFDE047, 0x06B6D4];
+for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const p = buildPerson({ shirt: shirts[(r * 7 + c) % 10], pants: [0x1E3A8A, 0x374151, 0x78350F][c % 3], skin: [0xF1C27D, 0xC68A5E, 0x8D5524, 0xE0AC69][(r + c) % 4], hair: [0x1C1208, 0x6B3E1E, 0xE5C07B][(r * c) % 3], hairStyle: (r + c) % 3 ? 'short' : 'bun' }); p.root.position.set(CX + (c - 3) * 1.05 + (r % 2) * .5, 0, -r * 1.3); p.root.traverse(m => { if (m.isMesh) m.castShadow = true; }); scene.add(p.root); p.ph = rr(0, 6); CROWD.push(p); }
+const stage = box(5, .5, 2.4, 0x1E1B4B, CX, .25, 3.2); const bannerT = ctex(1024, 256, g => { g.fillStyle = '#DB2777'; g.beginPath(); g.roundRect(8, 8, 1008, 240, 60); g.fill(); g.fillStyle = '#fff'; g.font = '900 120px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('OBRIGADO! 💜', 512, 135); });
+const banner = add(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ map: bannerT, transparent: true, toneMapped: false }), CX, 4.6, -8);
+cyl(.08, .08, 5, 0x6B7280, CX - 3, 2.5, -8); cyl(.08, .08, 5, 0x6B7280, CX + 3, 2.5, -8);
+const HEARTS = Array.from({ length: 26 }, () => { const s = sprite(emo(['💜', '❤️', '💖', '🩷'][Math.floor(rr(0, 4))]), .5); s.userData = { x: rr(-4, 4), z: rr(-6, 1), p: rr(0, 1), sp: rr(.5, 1) }; s.visible = false; return s; });
+// ---------- botão seguir (x=200) ----------
+const BX = 200; add(new THREE.BoxGeometry(20, .2, 14), new THREE.MeshStandardMaterial({ map: noiseT('#1D4ED8', 8000, 6), roughness: .9 }), BX, -.1, 0);
+const BTN = grp(); BTN.position.set(BX, 0, 0);
+const btnBase = box(4.6, .5, 2.2, 0x1E1B4B, 0, .25, 0, BTN);
+const btnTop = grp(BTN); btnTop.position.y = .5;
+const bS = new THREE.Shape(); { const w = 2, h = .85, r = .8; bS.moveTo(-w + r, -h); bS.lineTo(w - r, -h); bS.absarc(w - r, -h + r, r, -Math.PI / 2, 0); bS.lineTo(w, h - r); bS.absarc(w - r, h - r, r, 0, Math.PI / 2); bS.lineTo(-w + r, h); bS.absarc(-w + r, h - r, r, Math.PI / 2, Math.PI); bS.lineTo(-w, -h + r); bS.absarc(-w + r, -h + r, r, Math.PI, Math.PI * 1.5); }
+const bG = new THREE.ExtrudeGeometry(bS, { depth: .5, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }); bG.rotateX(-Math.PI / 2);
+const btnM = MAT(0x3B82F6, .35, { flatShading: false }); const btn = add(bG, btnM, 0, 0, 0, btnTop);
+const btnLab = (s, fg) => ctex(1024, 400, g => { g.fillStyle = fg; g.font = '900 230px P'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 512, 215); });
+const labS = btnLab('SEGUIR', '#fff'), labF = btnLab('SEGUINDO ✓', '#111');
+const lab = add(new THREE.PlaneGeometry(3.8, 1.48), new THREE.MeshBasicMaterial({ map: labS, transparent: true, toneMapped: false }), 0, .57, 0, btnTop); lab.rotation.x = -Math.PI / 2;
+const hand = sprite(emo('👆', 130), 1.6);
+const P3 = buildPerson({ shirt: 0x7C3AED, pants: 0x1E3A8A, hair: 0x1C1208, skin: 0xC68A5E }); scene.add(P3.root); P3.root.position.set(BX + 3.2, 0, .6); P3.root.rotation.y = -.5;
+// confete
+const CONF = Array.from({ length: 160 }, () => { const m = add(new THREE.PlaneGeometry(.12, .2), new THREE.MeshBasicMaterial({ color: [0xF472B6, 0xFDE047, 0x22D3EE, 0xA78BFA, 0x4ADE80][Math.floor(rr(0, 5))], side: THREE.DoubleSide }), 0, -50, 0); m.castShadow = false; m.userData = { x: rr(-3.5, 3.5), z: rr(-3, 3), p: rr(0, 1), r: rr(1, 4) }; return m; });
+// tontura
+const SWEAT = [0, 1, 2].map(() => { const s = sprite(emo('💦', 110), .22); s.visible = false; return s; });
+const STARS = Array.from({ length: 5 }, () => { const s = sprite(emo('⭐', 110), .2); s.visible = false; return s; });
+const DIZZY = sprite(emo('😵‍💫', 120), .6); DIZZY.visible = false;
+// ---------- tempos ----------
+const T = { somos: 2.3, nunca: 6.06, reagir: 8.08, atual: 9.6, igual: 12.06, faltam: 14.04, meu: 17.72, obr: 20.82, e: 23.46, ajuda: 25.28, porque: 26.12, end: 28.4 };
+const IN = (t, a, b) => t >= a && t < b; const sm = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const CUTS = [T.somos, T.nunca, T.atual, T.faltam, T.meu, T.obr, T.e, T.porque, T.end];
+const EV = []; [[.02, 'whoosh'], [T.somos + .3, 'ding'], [T.nunca, 'whoosh'], [6.5, 'pop'], [T.atual, 'whoosh'], [T.igual + .2, 'ding'], [T.faltam, 'whoosh'], [T.meu, 'whoosh'], [T.obr, 'win'], [T.e, 'whoosh'], [T.ajuda + .2, 'pop'], [T.porque, 'whoosh'], [T.end, 'win']].forEach(([t, k]) => EV.push({ t, type: k }));
+const HL = /Deus|9\.289|seguidores|jogo|reagir|Instagram|cinco|Pix|711|10\.000|coração|três|dimensões|obrigado|segue|ajuda|maluco|ansiedade/i;
+const $ = id => document.getElementById(id);
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+function place(el, x, y, s, rot = 0) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${Math.max(s, .001)}) rotate(${rot}deg)`; }
+window.draw = function (t) {
+  // ---- personagem no quarto ----
+  let P = PP.stand, e = 'talk', jump = 0, spin = 0, sitting = false;
+  if (t < T.somos) { const k = sm(t, .2, .7); P = mixP(PP.phone, PP.cheer, k); jump = Math.max(0, Math.sin(clamp((t - .4) / .5) * Math.PI)) * .35 + Math.max(0, Math.sin(clamp((t - 1.1) / .45) * Math.PI)) * .25; e = 'shock'; }
+  else if (t < T.nunca) { P = mixP(PP.cheer, PP.arms, .2 + .2 * Math.sin(t * 6)); e = 'happy'; jump = Math.abs(Math.sin(t * 6)) * .12; }
+  else if (t < T.porque) { P = PP.phone; e = t > T.igual ? 'neutral' : 'talk'; }
+  else { sitting = true; P = mixP(PP.sitCheer, PP.sitHead, .5 + .5 * Math.sin(t * 5)); e = 'shock'; spin = (t - T.porque) * (5 + (t - T.porque) * 2); }
+  poseP(ME, P, 0, t); face(ME, e, t);
+  if (sitting) { ME.root.position.set(0, .12, .2); ME.root.rotation.y = spin; seat.rotation.y = spin; } else { ME.root.position.set(0, jump, .9); ME.root.rotation.y = IN(t, T.atual, T.porque) ? .25 : 0; seat.rotation.y = 0; }
+  phoneS.visible = !sitting;
+  // ---- celular gigante ----
+  const phOn = IN(t, T.somos - .3, T.nunca) || IN(t, T.atual, T.faltam);
+  PHONE.visible = phOn;
+  let n = 9289, refresh = 0, pix = 0;
+  if (t < T.nunca) n = lerp(9000, 9289, easeOut(clamp((t - T.somos) / 1.6)));
+  if (IN(t, T.atual, T.igual)) { const k = ((t - T.atual) % 1.2) / 1.2; refresh = k < .7 ? k / .7 : 0; }
+  if (t >= T.igual) pix = clamp((t - T.igual - .1) / .4);
+  if (phOn) { drawPhone(n, refresh, pix, false); if (t < T.nunca) { const k = pop(t - T.somos + .3, .4); PHONE.position.set(1.55, 1.45 + Math.sin(t * 2) * .05, .3); PHONE.scale.setScalar(.5 * k); PHONE.rotation.set(0, -.35 + Math.sin(t * 1.3) * .05, .04); } else { PHONE.position.set(.5, 1.7, 1.4); PHONE.scale.setScalar(.44); PHONE.rotation.set(-.05, -.2, 0); } }
+  // ---- jogo ----
+  { const k = clamp((t - T.nunca - .3) / .7); const a = PLAT[7], b = PLAT[8]; const x = lerp(a.x, b.x, k), y = lerp(a.top, b.top, k) + Math.sin(k * Math.PI) * 1.2; P2.root.position.set(x, y, 0); P2.root.rotation.y = t > T.reagir ? 0 : Math.PI / 2; poseP(P2, t < T.reagir ? (k > 0 && k < 1 ? PP.cheer : PP.stand) : PP.shrug, 0, t); face(P2, t < T.reagir ? 'happy' : 'neutral', t);
+    Q.forEach((q, i) => { q.visible = t > T.reagir + i * .15 && t < T.atual; if (q.visible) { const pk = pop(t - T.reagir - i * .15, .25); q.scale.setScalar(.45 * pk); q.position.set(b.x + (i - 1) * .45, b.top + 2.1 + Math.sin(t * 4 + i) * .06 + (i === 1 ? .2 : 0), .2); } });
+    coins.forEach((c, i) => { const ck = clamp((t - T.nunca - .9 - i * .02) / .9); const on = ck > 0 && ck < 1; c.position.set(on ? b.x + Math.cos(i) * ck * 1.8 : 0, on ? b.top + 2.0 + ck * 2.2 - ck * ck * 2.6 : -50, on ? -.8 - Math.abs(Math.sin(i * 2)) * ck : 0); c.rotation.z = t * 6; }); lock.material.rotation = Math.sin(t * 3) * .15; }
+  // ---- torre ----
+  const fillK = easeOut(clamp((t - T.faltam - .1) / 1.8)); const lvl = fillK * 9.289;
+  FL.forEach((f, i) => { if (i < 9) { const v = clamp(lvl - i); const s = v > 0 ? Math.min(1, v * 1.2) : 0; f.scale.set(1, Math.max(.001, i === 9 ? 1 : (i === 9 ? 1 : (lvl - i >= 1 ? 1 : Math.max(.001, lvl - i)))), 1); f.visible = v > 0; f.position.y = .45 + i * .95 - .45 * (1 - f.scale.y); } });
+  if (lvl > 9) { FL[8].visible = true; } FL[9].material.opacity = .22 + .12 * Math.sin(t * 6);
+  gapS.visible = t > T.faltam + 1.6 && t < T.meu; if (gapS.visible) { const pk = pop(t - T.faltam - 1.6, .3); gapS.scale.set(2.4 * pk, .94 * pk, 1); gapS.position.set(TX + 2.5, 9.2, .8); }
+  crown.position.y = 10.6 + Math.sin(t * 3) * .1;
+  // ---- coração ----
+  const hk = clamp((t - T.meu - .2) / 1.6); const hh = 1.9; clip.constant = lerp(-hh, hh, hk); /* mostra abaixo do plano */ clip.normal.set(0, -1, 0); clip.constant = lerp(-1.6, 1.9, hk) + 3; 
+  const beat = t > T.meu + 1.8 ? 1 + .08 * Math.max(0, Math.sin((t - T.meu) * 8)) ** 6 : 1; HEART.scale.setScalar(beat); HEART.rotation.y = Math.sin(t * .9) * .45; wire.material.opacity = .9 * (1 - clamp((t - T.meu - 1.7) / .6)) + .15;
+  scanL.position.set(HX, 3 + lerp(-1.6, 1.9, hk), 0); scanL.visible = hk > 0 && hk < 1;
+  // ---- plateia ----
+  CROWD.forEach((p, i) => { const c = Math.sin(t * 7 + p.ph); poseP(p, mixP(PP.cheer, PP.arms, .5 + .5 * c), 0, t); face(p, 'happy', t + p.ph); p.root.position.y = Math.max(0, Math.sin(t * 7 + p.ph)) * .12; });
+  HEARTS.forEach(s => { const u = s.userData; s.visible = IN(t, T.obr, T.e); if (s.visible) { const k = ((t - T.obr) * u.sp * .5 + u.p) % 1; s.position.set(CX + u.x, .8 + k * 5, u.z); s.material.opacity = 1 - k; } });
+  // ---- botão ----
+  const press = IN(t, T.ajuda, T.ajuda + .45) ? Math.sin(clamp((t - T.ajuda) / .45) * Math.PI) : 0; btnTop.scale.y = 1 - press * .55; btnTop.position.y = .5 - press * .1;
+  const followed = t > T.ajuda + .22; lab.material.map = followed ? labF : labS; btnM.color.set(followed ? 0xE5E7EB : 0x3B82F6);
+  const hy = IN(t, T.e, T.porque) ? (t < T.ajuda ? 3.4 + Math.sin(t * 5) * .15 : 2.0 + (1 - press) * 1.0) : -50; hand.position.set(BX + .3, hy, .6); hand.visible = hy > 0;
+  poseP(P3, t < T.ajuda ? PP.point : PP.cheer, 0, t); face(P3, 'talk', t); P3.root.position.y = followed ? Math.abs(Math.sin(t * 8)) * .2 : 0;
+  // ---- confete ----
+  let cOn = null; if (IN(t, T.somos, T.nunca)) cOn = [0, 4.5, .9, T.somos]; else if (IN(t, T.obr, T.e)) cOn = [CX, 6, -1.5, T.obr]; else if (IN(t, T.ajuda, T.porque)) cOn = [BX, 5.5, 0, T.ajuda]; else if (t >= T.end) cOn = [0, 4.5, .9, T.end];
+  CONF.forEach(m => { const u = m.userData; if (!cOn) { m.position.y = -50; return; } const k = ((t - cOn[3]) * .35 + u.p) % 1; m.position.set(cOn[0] + u.x + Math.sin(t * u.r) * .2, cOn[1] - k * 5.5, cOn[2] + u.z); m.rotation.set(t * u.r, t * u.r * .7, 0); });
+  // ---- tontura ----
+  const dz = t >= T.porque && t < T.end + 2; const hp = ME.head.getWorldPosition(V(0, 0, 0));
+  SWEAT.forEach((s, i) => { s.visible = dz; if (dz) s.position.set(hp.x + Math.cos(t * 3 + i * 2) * .35, hp.y + .1 - ((t * 1.5 + i * .33) % 1) * .4, hp.z + Math.sin(t * 3 + i * 2) * .35); });
+  STARS.forEach((s, i) => { s.visible = dz; if (dz) { const a = t * 4 + i / 5 * Math.PI * 2; s.position.set(hp.x + Math.cos(a) * .42, hp.y + .32, hp.z + Math.sin(a) * .42); } });
+  DIZZY.visible = false;
+  // ---- câmera ----
+  let cp, tg;
+  if (t < T.somos) { const k = sm(t, 0, T.somos); cp = V(lerp(.4, .2, k), lerp(1.75, 1.6, k), lerp(5.6, 3.6, k)); tg = V(0, 1.35, .9); }
+  else if (t < T.nunca) { const k = sm(t, T.somos, T.nunca); cp = V(lerp(-1.6, -1.0, k), lerp(1.6, 1.7, k), lerp(5.4, 4.9, k)); tg = V(.75, 1.45, .6); }
+  else if (t < T.atual) { const k = sm(t, T.nunca, T.atual); const b = PLAT[8]; cp = V(b.x + lerp(-2.6, -1.6, k), b.top + lerp(1.6, 1.3, k), lerp(9, 8, k)); tg = V(b.x - .7, b.top + .4, 0); }
+  else if (t < T.faltam) { const k = sm(t, T.atual, T.faltam); cp = V(lerp(.7, .6, k), 1.62, lerp(4.5, 4.1, k)); tg = V(.5, 1.62, 1.4); }
+  else if (t < T.meu) { const k = sm(t, T.faltam, T.meu); cp = V(TX + lerp(3.5, 2.6, k), lerp(3, 8.2, k), lerp(15, 14, k)); tg = V(TX + .6, lerp(3.5, 7.6, k), 0); }
+  else if (t < T.obr) { const k = sm(t, T.meu, T.obr); cp = V(HX + lerp(-1.8, 1.6, k), lerp(4.0, 3.5, k), lerp(12.5, 11.2, k)); tg = V(HX, 3.0, 0); }
+  else if (t < T.e) { const k = sm(t, T.obr, T.e); cp = V(CX + lerp(-1, 1, k), lerp(5.5, 4.5, k), lerp(12, 10, k)); tg = V(CX, 1.9, -3); }
+  else if (t < T.porque) { const k = sm(t, T.e, T.porque); cp = V(BX + lerp(-.6, .8, k), lerp(7.4, 6.8, k), lerp(12.5, 11.6, k)); tg = V(BX + 1.0, 1.4, 0); }
+  else { const k = sm(t, T.porque, window.DURATION); cp = V(lerp(1.4, .6, k), lerp(2.3, 2.6, k), lerp(5.2, 4.8, k)); tg = V(0, 1.1, .2); }
+  cp.x += Math.sin(t * .9) * .03; cp.y += Math.sin(t * 1.2 + 1) * .025;
+  cam.position.copy(cp); cam.lookAt(tg);
+  sun.position.copy(tg).add(V(6, 14, 10)); sun.target.position.copy(tg); sun.target.updateMatrixWorld();
+  lampL.intensity = Math.abs(cp.x) < 20 ? 6 : 0;
+  let bl = 0; CUTS.forEach(c => { const d = t - c; if (d >= 0 && d < .15) bl = Math.max(bl, (1 - d / .15) * 6); }); CV.style.filter = bl > .1 ? `blur(${bl.toFixed(1)}px)` : 'none';
+  // ---- HTML ----
+  const big = $('big'); let bh = null, b0 = 0, top = 230;
+  if (t < T.somos) { bh = 'GENTE… 😱'; b0 = .05; }
+  else if (IN(t, T.somos + .3, T.nunca)) { bh = '<b>9.289</b><i>SEGUIDORES! 🎉</i>'; b0 = T.somos + .3; }
+  
+  if (bh) { big.innerHTML = bh; big.style.top = top + 'px'; fixed(big, pop(t - b0, .3)); } else fixed(big, 0);
+  const t1 = $('t1'); t1.style.opacity = 0;
+  const tag = (txt, cls, a, b, rot = -2, y = 300) => { if (!IN(t, a, b)) return; t1.textContent = txt; t1.className = 'o ' + cls; place(t1, 540, y, pop(t - a, .3), rot); };
+  tag('🎮 NOVA FASE DESBLOQUEADA', 'dark', T.nunca + .9, T.reagir); tag('😳 COMO REAGIR?', 'white', T.reagir, T.atual, 2);
+  tag('🔄 ATUALIZANDO… A CADA 5 s', 'blue', T.atual, T.igual, -2, 1310); tag('💸 IGUAL ESPERAR UM PIX', 'green', T.igual, T.faltam, 2, 1310);
+  tag('🚀 FALTAM SÓ 711 PARA OS 10K', 'red', T.faltam + .2, T.meu); tag('❤️ RENDERIZANDO EM 3D', 'pink', T.meu + .2, T.obr); tag('💜 MUITO OBRIGADO!', 'pink', T.obr, T.e, 2, 1310);
+  tag('👉 AINDA NÃO SEGUE?', 'white', T.e, T.ajuda, 2); tag('🙏 AJUDA AÍ!', 'blue', T.ajuda, T.porque);
+  tag('😵‍💫 MALUCO DE ANSIEDADE', 'pink', T.porque + .3, T.end, 2);
+  fixed($('final'), t >= T.end ? pop(t - T.end, .35) : 0);
+  $('wm').style.opacity = 1;
+  let wTxt = null, wSt = 0; for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .2) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap'); if (wTxt && t < T.end) { cap2.textContent = wTxt.toUpperCase().replace(/[,!?:…"“”]/g, '').replace(/\.$/, ''); cap2.style.fontSize = cap2.textContent.length > 11 ? '78px' : ''; cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  HQ.render(); return 1;
+};
+const HQ = hq(renderer, scene, cam, { ao: .8, aoRadius: .6, bloom: .3, bloomTh: .86, grade: { vig: .22, sat: 1.12, con: 1.05 } });
+window.EVENTS = EV; window.ready = true;
+</script></body></html>
