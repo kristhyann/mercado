@@ -39,7 +39,7 @@ test('plataforma: criar com ícone, usar na notificação, editar, duplicar e ex
 
   await page.getByRole('button', { name: 'Usar Curso Aurora como padrão' }).click();
   await goTo(page, 'Início');
-  await page.getByRole('button', { name: 'Enviar notificação de teste' }).click();
+  await page.getByRole('button', { name: 'Testar notificação' }).click();
   await expect(page.getByTestId('toast').filter({ hasText: 'Teste aceito' })).toBeVisible();
   const [shown] = await systemNotifications(page);
   expect(shown?.title).toBe('Curso Aurora');
@@ -91,13 +91,14 @@ test('backup: exportar, redefinir, recusar arquivo ruim e importar', async ({ pa
 test('histórico: pesquisar, filtrar, exportar, excluir e limpar', async ({ page }) => {
   await openApp(page);
   for (let i = 0; i < 2; i++) {
-    await page.getByRole('button', { name: 'Enviar notificação de teste' }).click();
+    await page.getByRole('button', { name: 'Testar notificação' }).click();
     await expect.poll(async () => (await systemNotifications(page)).length).toBe(i + 1);
     await page.waitForTimeout(1_600);
   }
   await goTo(page, 'Histórico');
   const count = page.getByTestId('history-count');
   await expect(count).toHaveText('2 registros');
+  await page.getByRole('button', { name: 'Filtros', exact: true }).click();
   await page.getByLabel('Tipo').selectOption('commission');
   await expect(count).toHaveText('0 registros');
   await page.getByRole('button', { name: 'Limpar filtros' }).click();

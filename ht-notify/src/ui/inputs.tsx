@@ -12,14 +12,15 @@ interface MoneyInputProps extends InputA11y {
   cents: number;
   onChange: (cents: number) => void;
   onEnter?: () => void;
+  className?: string;
 }
 
 /** Digitação no padrão dos apps brasileiros: 1990 vira R$ 19,90. Nunca passa por decimal. */
-export function MoneyInput({ cents, onChange, onEnter, ...a11y }: MoneyInputProps) {
+export function MoneyInput({ cents, onChange, onEnter, className = 'field', ...a11y }: MoneyInputProps) {
   return (
     <input
       {...a11y}
-      className="field tabular-nums"
+      className={`${className} tabular-nums`}
       inputMode="numeric"
       autoComplete="off"
       value={formatCents(cents)}
@@ -50,16 +51,17 @@ interface NumberInputProps extends InputA11y {
   min: number;
   max: number;
   step?: number | 'any';
+  className?: string;
 }
 
 /** Permite apagar o campo enquanto digita; vazio vira NaN e a validação acusa. */
-export function NumberInput({ value, onChange, min, max, step = 1, ...a11y }: NumberInputProps) {
+export function NumberInput({ value, onChange, min, max, step = 1, className = 'field', ...a11y }: NumberInputProps) {
   return (
     <input
       {...a11y}
       type="number"
       inputMode="numeric"
-      className="field tabular-nums"
+      className={`${className} tabular-nums`}
       min={min}
       max={max}
       step={step}

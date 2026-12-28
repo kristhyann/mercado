@@ -17,7 +17,15 @@ import { Sheet } from './Sheet';
 
 const PREVIEW = 512;
 
-function Cropper({ image, onDone, onClose }: { image: ImageBitmap; onDone: (icon: string) => void; onClose: () => void }) {
+function Cropper({
+  image,
+  onDone,
+  onClose,
+}: {
+  image: ImageBitmap;
+  onDone: (icon: string) => void;
+  onClose: () => void;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const [crop, setCrop] = useState<Crop>(INITIAL_CROP);

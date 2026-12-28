@@ -1,6 +1,6 @@
 import { Component, type ReactNode, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './App';
+import { App, preloadScreens } from './App';
 import { destroyDatabase } from './data/db';
 import { install } from './pwa/install';
 import { updates } from './pwa/serviceWorker';
@@ -57,7 +57,7 @@ install.listen();
 updates.register().catch((error: unknown) => console.error('Falha ao registrar o Service Worker', error));
 
 bootApp().then(
-  (store) =>
+  (store) => {
     root.render(
       <StrictMode>
         <ErrorBoundary>
@@ -66,7 +66,10 @@ bootApp().then(
           </AppContext>
         </ErrorBoundary>
       </StrictMode>,
-    ),
+    );
+    // Depois da primeira tela, para não disputar rede e processador com ela.
+    window.setTimeout(preloadScreens, 4_000);
+  },
   (error: unknown) => {
     console.error('Falha ao iniciar', error);
     root.render(

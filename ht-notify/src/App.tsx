@@ -8,17 +8,32 @@ import {
   type LucideIcon,
   Settings2,
 } from 'lucide-react';
-import { type ComponentType, useEffect, useRef } from 'react';
+import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react';
 import { updates } from './pwa/serviceWorker';
-import { History } from './screens/History';
 import { Home } from './screens/Home';
-import { Notifications } from './screens/Notifications';
-import { Platforms } from './screens/Platforms';
-import { Settings } from './screens/Settings';
 import { useObservable } from './state/observable';
 import { useApp } from './ui/context';
 import { Button } from './ui/controls';
 import { type Route, ROUTES, useRoute } from './ui/router';
+
+const loaders = {
+  Platforms: () => import('./screens/Platforms'),
+  Notifications: () => import('./screens/Notifications'),
+  History: () => import('./screens/History'),
+  Settings: () => import('./screens/Settings'),
+};
+const Platforms = lazy(() => loaders.Platforms().then((module) => ({ default: module.Platforms })));
+const Notifications = lazy(() => loaders.Notifications().then((module) => ({ default: module.Notifications })));
+const History = lazy(() => loaders.History().then((module) => ({ default: module.History })));
+const Settings = lazy(() => loaders.Settings().then((module) => ({ default: module.Settings })));
+
+/**
+ * Traz as outras telas logo após a primeira. A troca fica instantânea, e uma aba antiga
+ * não depende de arquivos que uma atualização já tenha removido.
+ */
+export const preloadScreens = (): void => {
+  for (const load of Object.values(loaders)) load().catch(() => {});
+};
 
 const SCREENS: Record<Route, { label: string; icon: LucideIcon; screen: ComponentType }> = {
   inicio: { label: 'Início', icon: House, screen: Home },
@@ -67,9 +82,9 @@ function Navigation({ current }: { current: Route }) {
               <a
                 href={`#/${route}`}
                 aria-current={route === current ? 'page' : undefined}
-                className="group flex h-16 flex-col items-center justify-center gap-1 px-0.5 text-[0.625rem] font-semibold text-muted min-[25rem]:text-[0.6875rem] transition aria-[current]:text-ink lg:h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:text-base lg:hover:bg-sunken lg:aria-[current]:bg-sunken"
+                className="group flex h-14 flex-col items-center justify-center gap-0.5 px-0.5 text-[0.625rem] font-semibold text-muted min-[25rem]:text-[0.6875rem] transition aria-[current]:text-ink lg:h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:text-base lg:hover:bg-sunken lg:aria-[current]:bg-sunken"
               >
-                <span className="grid h-7 w-12 place-items-center rounded-full transition group-aria-[current]:bg-signal group-aria-[current]:text-on-signal lg:w-9">
+                <span className="grid h-6.5 w-12 place-items-center rounded-full transition group-aria-[current]:bg-signal group-aria-[current]:text-on-signal lg:w-9">
                   <Icon size={20} aria-hidden />
                 </span>
                 {label}
@@ -98,7 +113,7 @@ function Toasts() {
       ref={ref}
       popover="manual"
       aria-live="polite"
-      className="toasts pointer-events-none fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] flex-col items-center gap-2 lg:right-6 lg:bottom-6 lg:left-auto lg:items-end"
+      className="toasts pointer-events-none fixed inset-x-4 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex-col items-center gap-2 lg:right-6 lg:bottom-6 lg:left-auto lg:items-end"
     >
       {toasts.map(({ id, text, tone }) => {
         const Icon = tone === 'ok' ? CircleCheck : CircleX;
@@ -146,11 +161,13 @@ export function App() {
   return (
     <>
       <Navigation current={route} />
-      <main className="pt-[max(1.25rem,env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] lg:ml-60 lg:px-10 lg:py-8">
+      <main className="pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] lg:ml-60 lg:px-10 lg:py-8">
         <div className="mx-auto max-w-5xl">
           <UpdateNotice />
           <div key={route} className="rise">
-            <Screen />
+            <Suspense fallback={null}>
+              <Screen />
+            </Suspense>
           </div>
         </div>
       </main>

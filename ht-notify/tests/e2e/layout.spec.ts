@@ -35,3 +35,9 @@ for (const theme of ['light', 'dark'] as const) {
     }
   });
 }
+
+test('em um celular pequeno, Iniciar aparece sem rolar', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openApp(page);
+  await expect(page.getByRole('button', { name: 'Iniciar' })).toBeInViewport({ ratio: 1 });
+});

@@ -8,11 +8,11 @@ import { type Check as DiagnosticCheck, runDiagnostics } from '../pwa/diagnostic
 import { updates } from '../pwa/serviceWorker';
 import { useObservable } from '../state/observable';
 import { useApp } from '../ui/context';
-import { ActionButton, Button, ErrorNote, Field, Section, Segmented, Switch } from '../ui/controls';
+import { ActionButton, Button, ErrorNote, Field, PageTitle, Section, Segmented, Switch } from '../ui/controls';
 import { downloadText, fileStamp } from '../ui/format';
+import { IntervalFields } from '../ui/IntervalFields';
 import { InstallButton } from '../ui/InstallButton';
 import { Confirm } from '../ui/Sheet';
-import { IntervalFields } from './Notifications';
 
 const THEMES: { value: Theme; label: string }[] = [
   { value: 'light', label: 'Claro' },
@@ -43,7 +43,9 @@ function AlertSettings() {
         />
         <Switch
           label="Vibração"
-          hint={muted && !alerts.silent ? 'O navegador não permite vibrar com o som desligado.' : 'Onde houver suporte.'}
+          hint={
+            muted && !alerts.silent ? 'O navegador não permite vibrar com o som desligado.' : 'Onde houver suporte.'
+          }
           checked={alerts.vibrate && !muted}
           disabled={muted}
           onChange={(vibrate) => update({ vibrate })}
@@ -266,7 +268,7 @@ export function Settings() {
   const updateReady = useObservable(updates);
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-3xl font-bold tracking-tight">Configurações</h1>
+      <PageTitle title="Configurações" />
       <Section title="Geral">
         <Segmented
           label="Tema"
@@ -302,8 +304,8 @@ export function Settings() {
           HT Notify {__APP_VERSION__}. Tudo fica neste aparelho: nada é enviado para servidores.
         </p>
         <p className="text-muted">
-          Os disparos dependem do app aberto. Com ele em segundo plano o sistema pode atrasá-los, e com ele fechado
-          não acontecem.
+          Os disparos dependem do app aberto. Com ele em segundo plano o sistema pode atrasá-los, e com ele fechado não
+          acontecem.
         </p>
         <div className="flex flex-wrap gap-2">
           <InstallButton />

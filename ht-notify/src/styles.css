@@ -61,6 +61,10 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Com um painel aberto, a página de trás não rola. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   body {
     @apply bg-bg font-sans text-ink antialiased;
     overscroll-behavior-y: none;
@@ -71,6 +75,13 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+  /* As setas nativas brigam com os botões de menos e mais. */
+  input[type='number'] {
+    appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    appearance: none;
+  }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -80,6 +91,11 @@
     max-width: none;
     max-height: none;
   }
+}
+
+/* Campo sem moldura, para linhas de lista: o anel de foco continua visível. */
+@utility inline-field {
+  @apply h-11 min-w-0 rounded-lg bg-transparent px-2 text-right text-base font-semibold text-ink;
 }
 
 @utility field {
@@ -94,7 +110,7 @@
   max-height: 92dvh;
   border-radius: 1.25rem 1.25rem 0 0;
   transition:
-    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.2s,
     display 0.26s allow-discrete,
     overlay 0.26s allow-discrete;
@@ -151,11 +167,11 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(4px);
   }
 }
 .rise {
-  animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: rise 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @keyframes pulse-shot {

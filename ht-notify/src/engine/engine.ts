@@ -5,7 +5,7 @@ import { LIMITS, MAX_CONSECUTIVE_FAILURES, SUSPENSION_THRESHOLD } from '../domai
 import { renderMessage } from '../domain/message';
 import { generateOrderCode } from '../domain/orderCode';
 import { parseHistory, parseRun, parseSettings } from '../domain/parse';
-import { firstDelay, pickEvent, pickInterval, pickKind, pickValue } from '../domain/planner';
+import { firstDelay, maxInterval, pickEvent, pickInterval, pickKind, pickValue } from '../domain/planner';
 import { newId, type RandomInt, secureRandomInt } from '../domain/random';
 import { can, createRun, isOpen, transition, type RunAction } from '../domain/runMachine';
 import type { HistoryRecord, OrderCodeConfig, Run, RunConfig } from '../domain/types';
@@ -57,7 +57,9 @@ const REASON = {
 
 /** Reconfere pelo menos a cada 30 s, para notar cedo mudanças de relógio ou suspensão. */
 const MAX_TIMER = 30_000;
-const ORPHAN_AGE = 20_000;
+const CLOCK_TOLERANCE = 1_000;
+/** Maior que a soma dos tempos limite de `SystemNotifier.show`: antes disso o disparo ainda pode dar certo. */
+const ORPHAN_AGE = 30_000;
 
 /**
  * Motor de disparos. Todo o estado vive no IndexedDB e cada disparo passa por duas transações:
@@ -122,7 +124,14 @@ export class Engine {
     }
     return this.guard(async () => {
       const tx = this.db.transaction('runs', 'readwrite');
-      const open = (await tx.store.getAll()).map(parseRun).some((run) => run !== null && isOpen(run.status));
+      // Só a mais recente pode estar aberta; ler todas carregaria até 100 ícones à toa.
+      let latest: Run | null = null;
+      let cursor = await tx.store.index('createdAt').openCursor(null, 'prev');
+      while (cursor && !latest) {
+        latest = parseRun(cursor.value);
+        cursor = await cursor.continue();
+      }
+      const open = latest !== null && isOpen(latest.status);
       if (!open) await tx.store.put(createRun(newId(), structuredClone(config), now));
       await tx.done;
       if (open) return refuse('Já existe uma execução em aberto. Conclua ou cancele antes de criar outra.');
@@ -174,9 +183,7 @@ export class Engine {
       this.tickAgain = true;
       return this.ticking;
     }
-    this.ticking = this.loop().finally(() => {
-      this.ticking = null;
-    });
+    this.ticking = this.loop();
     return this.ticking;
   }
 
@@ -187,9 +194,13 @@ export class Engine {
         await this.step();
       } while (this.shouldRepeat());
     } catch (error) {
+      // Uma falha passageira de gravação não pode parar o motor para sempre.
       this.stopTimer();
+      if (this.isLeader) this.timer = this.clock.setTimeout(() => void this.tick(), MAX_TIMER);
       this.onError(describeStorageError(error));
     }
+    // Sem `await` entre a última checagem e aqui, nenhum pedido de tick se perde.
+    this.ticking = null;
   }
 
   /** Um pedido de tick pode ter chegado durante o passo anterior. */
@@ -204,6 +215,10 @@ export class Engine {
     if (run.status !== 'running' && run.status !== 'waiting') return;
 
     const wait = run.nextAt - this.clock.now();
+    if (run.status === 'running' && wait > maxInterval(run.config.interval) + CLOCK_TOLERANCE) {
+      await this.rebase(run.id);
+      return;
+    }
     if (wait > 0) {
       this.timer = this.clock.setTimeout(() => void this.tick(), Math.min(wait, MAX_TIMER));
       return;
@@ -220,6 +235,18 @@ export class Engine {
     if (run.status === 'waiting') await this.apply(run.id, 'start');
     else await this.dispatch(run.id, false);
     this.tickAgain = true;
+  }
+
+  /** O relógio do aparelho voltou no tempo: refaz o próximo horário a partir de agora. */
+  private async rebase(runId: string): Promise<void> {
+    const tx = this.db.transaction('runs', 'readwrite');
+    const run = parseRun(await tx.store.get(runId));
+    if (run?.status === 'running' && run.nextAt !== null) {
+      await tx.store.put({ ...run, nextAt: this.clock.now() + maxInterval(run.config.interval) });
+    }
+    await tx.done;
+    this.tickAgain = true;
+    this.bus.emit('run');
   }
 
   private async lead(fresh: boolean): Promise<void> {
@@ -243,7 +270,7 @@ export class Engine {
       .filter((record) => record !== null);
     let recent = false;
     for (const record of pending) {
-      if (this.clock.now() - record.at < ORPHAN_AGE) {
+      if (Math.abs(this.clock.now() - record.at) < ORPHAN_AGE) {
         // Pode ser um disparo em andamento em outra aba; confere de novo depois.
         recent = true;
         continue;

@@ -34,6 +34,13 @@ export async function bootApp(): Promise<AppStore> {
     if (document.visibilityState === 'visible') store.refresh();
     else void store.flushProgram();
   });
+  // Mudar a permissão nas configurações do site não dispara visibilitychange no computador.
+  if ('permissions' in navigator) {
+    navigator.permissions
+      .query({ name: 'notifications' })
+      .then((status) => status.addEventListener('change', store.refresh))
+      .catch(() => {});
+  }
   window.addEventListener('pageshow', store.refresh);
   window.addEventListener('pagehide', () => void store.flushProgram());
   return store;

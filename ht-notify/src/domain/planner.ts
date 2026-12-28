@@ -49,6 +49,9 @@ export function pickInterval(interval: IntervalConfig, random: RandomInt): numbe
   }
 }
 
+export const maxInterval = (interval: IntervalConfig): number =>
+  interval.mode === 'manual' ? 0 : interval.mode === 'fixed' ? interval.ms : interval.maxMs;
+
 export interface Range {
   min: number;
   max: number;

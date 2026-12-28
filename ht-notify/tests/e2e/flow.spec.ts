@@ -166,3 +166,29 @@ test('primeiro disparo após o intervalo: espera com contagem e depois emite', a
   await expect(status(page)).toHaveText('Concluído', { timeout: 10_000 });
   expect(await systemNotifications(page)).toHaveLength(1);
 });
+
+test('tudo pela tela inicial: tipo, valor, quantidade, intervalo e início', async ({ page }) => {
+  await openApp(page);
+  await page.getByText('Comissão', { exact: true }).click();
+  await page.getByLabel('Valor de cada notificação').fill('2790');
+  const quantity = page.getByLabel('Quantidade de notificações');
+  await page.getByRole('button', { name: 'Aumentar quantidade' }).click();
+  await expect(quantity).toHaveValue('15');
+  await quantity.fill('2');
+  await page.getByLabel('Intervalo').selectOption({ label: '10 segundos' });
+  await expect(page.getByTestId('preview-body')).toContainText('Comissão: R$ 27,90');
+  await expect(page.getByTestId('summary')).toHaveText('Total simulado de R$ 55,80 em 10 s');
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await expect(status(page)).toHaveText('Em execução');
+  await expect(status(page)).toHaveText('Concluído', { timeout: 15_000 });
+  await expect(page.getByTestId('run-value')).toHaveText('R$ 55,80');
+  await expect(page.getByRole('button', { name: 'Iniciar' })).toBeEnabled();
+  expect((await systemNotifications(page)).map((item) => item.body.includes('Comissão: R$ 27,90'))).toEqual([true, true]);
+});
+
+test('quantidade inválida na tela inicial avisa e bloqueia', async ({ page }) => {
+  await openApp(page);
+  await page.getByLabel('Quantidade de notificações').fill('');
+  await expect(page.getByText('Use uma quantidade entre 1 e 500.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Iniciar' })).toBeDisabled();
+});

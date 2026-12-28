@@ -9,13 +9,14 @@ test.describe('com permissão', () => {
 
   test('funciona offline depois do primeiro acesso, inclusive os disparos', async ({ page, context }) => {
     await openApp(page);
+    // Direto do primeiro acesso: as telas ainda não carregadas têm de vir do cache.
     await context.setOffline(true);
     await page.reload();
     for (const name of ['Plataformas', 'Notificações', 'Histórico', 'Configurações', 'Início']) {
       await goTo(page, name);
       await expect(page.getByRole('main')).toBeVisible();
     }
-    await page.getByRole('button', { name: 'Enviar notificação de teste' }).click();
+    await page.getByRole('button', { name: 'Testar notificação' }).click();
     await expect(page.getByTestId('toast')).toContainText('Teste aceito');
     expect((await systemNotifications(page))[0]?.icon).toMatch(/^data:image\/png/);
   });
@@ -42,7 +43,8 @@ test('permissão negada: avisa e não inventa disparos', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Iniciar' }).click();
   await expect(page.getByTestId('toast')).toContainText('bloqueadas');
-  await expect(page.getByTestId('run-progress')).toHaveText('0 de 10 disparos');
+  await expect(page.getByRole('button', { name: 'Iniciar' })).toBeEnabled();
+  await expect(page.getByTestId('run-progress')).toHaveCount(0);
   await goTo(page, 'Histórico');
   await expect(page.getByText('Nenhum disparo registrado')).toBeVisible();
 });
@@ -53,7 +55,7 @@ test('navegador sem suporte: o app abre e explica (API removida por mock)', asyn
   });
   await openApp(page);
   await expect(page.getByText('Este navegador não oferece notificações.')).toBeVisible();
-  await page.getByRole('button', { name: 'Enviar notificação de teste' }).click();
+  await page.getByRole('button', { name: 'Testar notificação' }).click();
   await expect(page.getByTestId('toast')).toContainText('não oferece');
 });
 

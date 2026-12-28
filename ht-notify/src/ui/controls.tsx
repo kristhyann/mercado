@@ -193,10 +193,22 @@ export function Switch({ label, hint, checked, disabled, onChange }: SwitchProps
   );
 }
 
+export function PageTitle({ title, note, aside }: { title: string; note?: string; aside?: ReactNode }) {
+  return (
+    <header className="mb-5 flex min-h-12 items-center justify-between gap-3">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+        {note && <p className="text-sm text-muted">{note}</p>}
+      </div>
+      {aside}
+    </header>
+  );
+}
+
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="border-t border-line py-6 first-of-type:border-t-0 first-of-type:pt-0">
-      <div className="mb-4 flex min-h-7 items-center justify-between gap-3">
+    <section className="border-t border-line py-5 first-of-type:border-t-0 first-of-type:pt-0">
+      <div className="mb-3 flex min-h-7 items-center justify-between gap-3">
         <h2 className="text-lg font-bold tracking-tight">{title}</h2>
         {aside}
       </div>

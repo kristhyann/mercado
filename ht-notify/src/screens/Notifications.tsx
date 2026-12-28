@@ -1,19 +1,32 @@
-import { CalendarClock, Play, Plus, Send, X } from 'lucide-react';
+import { CalendarClock, ChevronDown, Play, Plus, RotateCcw, Send, X } from 'lucide-react';
 import { useState } from 'react';
-import { EVENT_IDS, EVENTS, eventsFor, KIND_MODE_LABEL, kindsOf } from '../domain/events';
+import { EVENTS, eventsForMode, KIND_MODE_LABEL, withKindMode } from '../domain/events';
 import { LIMITS } from '../domain/limits';
-import { renderMessage, VARIABLES } from '../domain/message';
+import { VARIABLES } from '../domain/message';
 import { formatCents, isValidCents } from '../domain/money';
-import { cleanPrefix, generateOrderCode } from '../domain/orderCode';
-import { pickEvent, pickKind, pickValue, projectedDuration, projectedTotal } from '../domain/planner';
+import { cleanPrefix } from '../domain/orderCode';
+import { projectedDuration, projectedTotal } from '../domain/planner';
 import { isOpen } from '../domain/runMachine';
-import type { EventId, FirstShot, IntervalConfig, KindMode, Pick, Program, ValueConfig } from '../domain/types';
-import { validateInterval, validateProgram } from '../domain/validation';
+import type { EventId, FirstShot, KindMode, Pick, ValueConfig } from '../domain/types';
+import { validateProgram } from '../domain/validation';
 import { useApp, useNow } from '../ui/context';
-import { ActionButton, Button, Chip, ErrorNote, Field, IconButton, Section, Segmented, Switch } from '../ui/controls';
+import {
+  ActionButton,
+  Button,
+  Chip,
+  ErrorNote,
+  Field,
+  IconButton,
+  PageTitle,
+  Section,
+  Segmented,
+  Switch,
+} from '../ui/controls';
 import { fileStamp, formatDuration, formatEnd, formatMoneyRange, formatRange } from '../ui/format';
-import { DurationInput, MoneyInput, NumberInput } from '../ui/inputs';
+import { IntervalFields } from '../ui/IntervalFields';
+import { MoneyInput, NumberInput } from '../ui/inputs';
 import { NotificationPreview } from '../ui/platform';
+import { previewOf } from '../ui/preview';
 import { go } from '../ui/router';
 
 const KIND_OPTIONS = (Object.keys(KIND_MODE_LABEL) as KindMode[]).map((value) => ({
@@ -29,24 +42,9 @@ const VALUE_OPTIONS = [
   { value: 'random', label: 'Aleatório' },
   { value: 'list', label: 'Lista' },
 ] as const;
-const INTERVAL_OPTIONS = [
-  { value: 'manual', label: 'Manual' },
-  { value: 'fixed', label: 'Fixo' },
-  { value: 'random', label: 'Aleatório' },
-] as const;
 const FIRST_OPTIONS: { value: FirstShot; label: string }[] = [
   { value: 'immediate', label: 'Imediato' },
   { value: 'delayed', label: 'Após o intervalo' },
-];
-const QUICK_INTERVALS = [
-  { ms: 10_000, name: '10 segundos' },
-  { ms: 30_000, name: '30 segundos' },
-  { ms: 60_000, name: '1 minuto' },
-  { ms: 120_000, name: '2 minutos' },
-  { ms: 300_000, name: '5 minutos' },
-  { ms: 600_000, name: '10 minutos' },
-  { ms: 1_800_000, name: '30 minutos' },
-  { ms: 3_600_000, name: '1 hora' },
 ];
 const QUANTITIES = [1, 10, 25, 50, 100];
 
@@ -57,75 +55,6 @@ function switchValueMode(value: ValueConfig, mode: ValueConfig['mode']): ValueCo
   if (mode === 'fixed') return { mode, cents };
   if (mode === 'random') return { mode, minCents: cents, maxCents: Math.max(9790, cents + 1000) };
   return { mode, cents: [cents], pick: 'sequence' };
-}
-
-export function IntervalFields({
-  interval,
-  onChange,
-}: {
-  interval: IntervalConfig;
-  onChange: (interval: IntervalConfig) => void;
-}) {
-  const setMode = (mode: IntervalConfig['mode']) => {
-    const base = interval.mode === 'fixed' ? interval.ms : interval.mode === 'random' ? interval.minMs : 30_000;
-    if (mode === 'manual') onChange({ mode });
-    else if (mode === 'fixed') onChange({ mode, ms: base });
-    else onChange({ mode, minMs: base, maxMs: base * 2 });
-  };
-  return (
-    <>
-      <Segmented label="Intervalo" hideLabel value={interval.mode} options={INTERVAL_OPTIONS} onChange={setMode} />
-      {interval.mode === 'manual' && (
-        <p className="text-sm text-muted">Cada notificação sai quando você toca em Disparar, na tela Início.</p>
-      )}
-      {interval.mode === 'fixed' && (
-        <div role="group" aria-label="Opções rápidas de intervalo" className="grid grid-cols-4 gap-2">
-          {QUICK_INTERVALS.map(({ ms, name }) => (
-            <Chip key={ms} aria-label={name} pressed={interval.ms === ms} onClick={() => onChange({ ...interval, ms })}>
-              {formatDuration(ms)}
-            </Chip>
-          ))}
-        </div>
-      )}
-      {interval.mode === 'fixed' && (
-        <Field label="Tempo entre notificações">
-          {(props) => (
-            <DurationInput
-              {...props}
-              aria-label="Tempo entre notificações"
-              ms={interval.ms}
-              onChange={(ms) => onChange({ ...interval, ms })}
-            />
-          )}
-        </Field>
-      )}
-      {interval.mode === 'random' && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Mínimo">
-            {(props) => (
-              <DurationInput
-                {...props}
-                aria-label="Intervalo mínimo"
-                ms={interval.minMs}
-                onChange={(minMs) => onChange({ ...interval, minMs })}
-              />
-            )}
-          </Field>
-          <Field label="Máximo">
-            {(props) => (
-              <DurationInput
-                {...props}
-                aria-label="Intervalo máximo"
-                ms={interval.maxMs}
-                onChange={(maxMs) => onChange({ ...interval, maxMs })}
-              />
-            )}
-          </Field>
-        </div>
-      )}
-      <ErrorNote>{validateInterval(interval) ?? undefined}</ErrorNote>
-    </>
-  );
 }
 
 function ValueFields({ value, onChange }: { value: ValueConfig; onChange: (value: ValueConfig) => void }) {
@@ -148,27 +77,17 @@ function ValueFields({ value, onChange }: { value: ValueConfig; onChange: (value
         <div className="grid grid-cols-2 gap-4">
           <Field label="Valor mínimo">
             {(props) => (
-              <MoneyInput
-                {...props}
-                cents={value.minCents}
-                onChange={(minCents) => onChange({ ...value, minCents })}
-              />
+              <MoneyInput {...props} cents={value.minCents} onChange={(minCents) => onChange({ ...value, minCents })} />
             )}
           </Field>
           <Field label="Valor máximo">
             {(props) => (
-              <MoneyInput
-                {...props}
-                cents={value.maxCents}
-                onChange={(maxCents) => onChange({ ...value, maxCents })}
-              />
+              <MoneyInput {...props} cents={value.maxCents} onChange={(maxCents) => onChange({ ...value, maxCents })} />
             )}
           </Field>
         </div>
       )}
-      {value.mode === 'list' && (
-        <ListFields value={value} adding={adding} setAdding={setAdding} onChange={onChange} />
-      )}
+      {value.mode === 'list' && <ListFields value={value} adding={adding} setAdding={setAdding} onChange={onChange} />}
     </>
   );
 }
@@ -230,23 +149,6 @@ const toLocalInput = (at: number | null): string => {
   return `${fileStamp(at)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 };
 
-/** Prévia determinística do primeiro disparo; o código real é sorteado na hora do envio. */
-function previewOf(program: Program, platform: Parameters<typeof renderMessage>[0]['platform']) {
-  const first = () => 0;
-  let step = 11;
-  const kind = pickKind(program, 0, first);
-  const possible = eventsFor(program.events, kind).length > 0;
-  const hasValue = program.value.mode !== 'list' || program.value.cents.length > 0;
-  return renderMessage({
-    platform,
-    kind,
-    event: possible ? pickEvent(program, kind, 0, first) : 'pix_approved',
-    valueCents: hasValue ? pickValue(program.value, 0, first) : 0,
-    orderCode: generateOrderCode(program.order, Date.now(), (max) => (step = (step * 7 + 5) % max)),
-    customMessage: program.customMessage,
-  });
-}
-
 export function Notifications() {
   const { store, state } = useApp();
   const { program, run } = state;
@@ -257,25 +159,12 @@ export function Notifications() {
   const busy = run !== null && isOpen(run.status);
   const platform = store.platform(program.platformId);
   const update = store.updateProgram;
-  const available = EVENT_IDS.filter((id) => {
-    const { only } = EVENTS[id];
-    return !only || kindsOf(program.kindMode).includes(only);
-  });
+  const available = eventsForMode(program.kindMode);
   const startsAt = program.startAt ?? now;
   const duration = projectedDuration(program.interval, program.quantity, program.firstShot);
 
   const toggleEvent = (id: EventId, on: boolean) =>
     update({ events: on ? [...program.events, id] : program.events.filter((item) => item !== id) });
-
-  const setKind = (kindMode: KindMode) => {
-    // Eventos incompatíveis com o novo tipo sairiam da tela e continuariam marcados.
-    const kinds = kindsOf(kindMode);
-    const events = program.events.filter((id) => {
-      const { only } = EVENTS[id];
-      return !only || kinds.includes(only);
-    });
-    update({ kindMode, events: events.length > 0 ? events : ['pix_approved'] });
-  };
 
   const launch = async () => {
     setSubmitted(true);
@@ -284,7 +173,14 @@ export function Notifications() {
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight">Notificações</h1>
+      <PageTitle
+        title="Notificações"
+        aside={
+          <Button tone="quiet" icon={RotateCcw} aria-label="Nova programação" onClick={store.newProgram}>
+            Nova
+          </Button>
+        }
+      />
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
         <aside className="space-y-4 lg:sticky lg:top-8 lg:order-2">
           <NotificationPreview platform={platform} content={previewOf(program, platform)} />
@@ -311,7 +207,12 @@ export function Notifications() {
                 </select>
               )}
             </Field>
-            <Segmented label="Tipo" value={program.kindMode} options={KIND_OPTIONS} onChange={setKind} />
+            <Segmented
+              label="Tipo"
+              value={program.kindMode}
+              options={KIND_OPTIONS}
+              onChange={(kindMode) => update(withKindMode(program, kindMode))}
+            />
             <fieldset>
               <legend className="mb-1.5 text-sm font-semibold">Eventos</legend>
               <div className="flex flex-wrap gap-2">
@@ -409,9 +310,7 @@ export function Notifications() {
               label="Programar horário de início"
               hint="O app precisa continuar aberto até lá."
               checked={program.startAt !== null}
-              onChange={(on) =>
-                update({ startAt: on ? Math.ceil((Date.now() + 5 * 60_000) / 60_000) * 60_000 : null })
-              }
+              onChange={(on) => update({ startAt: on ? Math.ceil((Date.now() + 5 * 60_000) / 60_000) * 60_000 : null })}
             />
             {program.startAt !== null && (
               <Field label="Data e horário" error={errors.startAt}>
@@ -426,53 +325,63 @@ export function Notifications() {
                 )}
               </Field>
             )}
+            {duration && !errors.interval && !errors.quantity && !errors.startAt && (
+              <dl className="flex justify-between gap-4 rounded-xl bg-sunken px-4 py-3 text-sm" data-testid="forecast">
+                <div>
+                  <dt className="text-muted">Duração prevista</dt>
+                  <dd className="font-bold tabular-nums">{formatRange(duration, formatDuration)}</dd>
+                </div>
+                <div className="text-right">
+                  <dt className="text-muted">Último disparo</dt>
+                  <dd className="font-bold tabular-nums">
+                    {formatEnd({ min: startsAt + duration.min, max: startsAt + duration.max })}
+                  </dd>
+                </div>
+              </dl>
+            )}
           </Section>
 
-          {duration && !errors.interval && !errors.quantity && !errors.startAt && (
-            <div className="mb-6 rounded-2xl bg-console p-5 text-white" data-testid="forecast">
-              <p className="text-sm text-white/75">Duração prevista</p>
-              <p className="text-2xl font-bold tracking-tight tabular-nums">{formatRange(duration, formatDuration)}</p>
-              <p className="mt-1 text-sm text-white/75">
-                Último disparo {duration.min === duration.max ? 'em' : 'entre'}{' '}
-                {formatEnd({ min: startsAt + duration.min, max: startsAt + duration.max })}, com o app aberto.
-              </p>
+          <details className="group border-t border-line" open={errors.order ? true : undefined}>
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-lg font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              Código do pedido
+              <ChevronDown size={20} aria-hidden className="text-muted transition group-open:rotate-180" />
+            </summary>
+            <div className="pb-6">
+              <div className="grid grid-cols-2 gap-4">
+                <Field label="Prefixo extra" hint="Depois de DEMO e da data.">
+                  {(props) => (
+                    <input
+                      {...props}
+                      className="field uppercase"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      maxLength={LIMITS.orderPrefix}
+                      value={program.order.prefix}
+                      onChange={(event) =>
+                        update({ order: { ...program.order, prefix: cleanPrefix(event.target.value) } })
+                      }
+                    />
+                  )}
+                </Field>
+                <Field label="Parte aleatória" error={errors.order} hint="Número de caracteres.">
+                  {(props) => (
+                    <NumberInput
+                      {...props}
+                      {...LIMITS.orderLength}
+                      value={program.order.length}
+                      onChange={(length) => update({ order: { ...program.order, length } })}
+                    />
+                  )}
+                </Field>
+              </div>
             </div>
-          )}
+          </details>
 
-          <Section title="Código do pedido">
-            <div className="grid grid-cols-2 gap-4">
-              <Field label="Prefixo extra" hint="Depois de DEMO e da data.">
-                {(props) => (
-                  <input
-                    {...props}
-                    className="field uppercase"
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                    maxLength={LIMITS.orderPrefix}
-                    value={program.order.prefix}
-                    onChange={(event) =>
-                      update({ order: { ...program.order, prefix: cleanPrefix(event.target.value) } })
-                    }
-                  />
-                )}
-              </Field>
-              <Field label="Parte aleatória" error={errors.order} hint="Número de caracteres.">
-                {(props) => (
-                  <NumberInput
-                    {...props}
-                    {...LIMITS.orderLength}
-                    value={program.order.length}
-                    onChange={(length) => update({ order: { ...program.order, length } })}
-                  />
-                )}
-              </Field>
-            </div>
-          </Section>
-
-          <div className="border-t border-line pt-6">
+          <div className="border-t border-line pt-5">
             {valid && (
               <p className="mb-4 text-muted" data-testid="summary">
-                Total simulado previsto: <strong className="text-ink">
+                Total simulado previsto:{' '}
+                <strong className="text-ink">
                   {formatMoneyRange(projectedTotal(program.value, program.quantity))}
                 </strong>
                 .

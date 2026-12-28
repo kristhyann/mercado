@@ -8,6 +8,7 @@ import type { HistoryRecord } from '../../src/domain/types';
 import { buildOptions } from '../../src/engine/notifier';
 import { clampCrop, cropRect, decodeImage, sniffImage, validateImage } from '../../src/image/icon';
 import { detectGuide } from '../../src/pwa/install';
+import { stepQuantity } from '../../src/ui/options';
 import { readableOn } from '../../src/ui/platform';
 import { makeConfig } from '../helpers';
 
@@ -153,6 +154,19 @@ describe('opções da notificação', () => {
 });
 
 describe('interface', () => {
+  it('botões de quantidade andam em passos e nunca saem de 1', () => {
+    const walk = (from: number, direction: 1 | -1, count: number) => {
+      const seen = [from];
+      for (let i = 0; i < count; i++) seen.push(stepQuantity(seen.at(-1)!, direction));
+      return seen;
+    };
+    expect(walk(8, 1, 4)).toEqual([8, 9, 10, 15, 20]);
+    expect(walk(45, 1, 2)).toEqual([45, 50, 60]);
+    expect(walk(60, -1, 3)).toEqual([60, 50, 45, 40]);
+    expect(walk(11, -1, 3)).toEqual([11, 10, 9, 8]);
+    expect(stepQuantity(1, -1)).toBe(1);
+    expect(stepQuantity(Number.NaN, 1)).toBe(1);
+  });
   it('guia de instalação por navegador', () => {
     expect(detectGuide('Mozilla/5.0 (iPhone) Version/17 Safari/604', 5)).toBe('ios-safari');
     expect(detectGuide('Mozilla/5.0 (iPhone) CriOS/120 Safari/604', 5)).toBe('ios-other');

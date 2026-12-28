@@ -1,6 +1,7 @@
 import { ChevronDown, Check } from 'lucide-react';
 import { useState } from 'react';
 import type { NotificationContent } from '../domain/message';
+import { firstGrapheme } from '../domain/text';
 import type { Platform } from '../domain/types';
 import { useApp } from './context';
 import { Sheet } from './Sheet';
@@ -15,8 +16,6 @@ export function readableOn(hex: string): string {
   return luminance > 0.179 ? '#000000' : '#ffffff';
 }
 
-const firstLetter = (name: string) => [...new Intl.Segmenter('pt-BR').segment(name)][0]?.segment;
-
 type AvatarSource = Pick<Platform, 'name' | 'color' | 'icon'>;
 
 export function PlatformAvatar({ platform, size = 44 }: { platform: AvatarSource; size?: number }) {
@@ -29,28 +28,30 @@ export function PlatformAvatar({ platform, size = 44 }: { platform: AvatarSource
       style={{ ...box, backgroundColor: platform.color, color: readableOn(platform.color), fontSize: size * 0.42 }}
       className="grid shrink-0 place-items-center rounded-[28%] font-bold uppercase"
     >
-      {firstLetter(platform.name)}
+      {firstGrapheme(platform.name)}
     </span>
   );
 }
 
-export function PlatformSwitcher() {
+/** Desligado durante uma execução, que segue com a plataforma com que começou. */
+export function PlatformSwitcher({ disabled = false }: { disabled?: boolean }) {
   const { store, state } = useApp();
   const [open, setOpen] = useState(false);
-  const active = store.platform(state.settings.activePlatformId);
+  const active = disabled && state.run ? state.run.config.platform : store.platform(state.settings.activePlatformId);
   return (
     <>
       <button
         type="button"
+        disabled={disabled}
         onClick={() => setOpen(true)}
         className="flex min-h-12 min-w-0 items-center gap-3 rounded-xl py-1 pr-2 text-left transition hover:bg-sunken"
       >
         <PlatformAvatar platform={active} size={40} />
         <span className="min-w-0">
-          <span className="block text-xs text-muted">Plataforma ativa</span>
-          <span className="block truncate font-bold">{active.name}</span>
+          <span className="sr-only">Trocar plataforma: </span>
+          <span className="block truncate text-lg font-bold tracking-tight">{active.name}</span>
         </span>
-        <ChevronDown size={18} className="shrink-0 text-muted" aria-hidden />
+        {!disabled && <ChevronDown size={18} className="shrink-0 text-muted" aria-hidden />}
       </button>
       {open && (
         <Sheet title="Trocar plataforma" onClose={() => setOpen(false)}>
@@ -83,11 +84,11 @@ export function PlatformSwitcher() {
 export function NotificationPreview({ content, platform }: { content: NotificationContent; platform: Platform }) {
   return (
     <figure aria-label="Prévia dentro do aplicativo">
-      <div className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
+      <div className="flex gap-3 rounded-2xl border border-line bg-surface p-3.5">
         <div className="min-w-0 flex-1">
-          <p className="mb-1 flex items-center gap-1.5 text-xs text-muted">
+          <p className="mb-0.5 flex items-center gap-1.5 text-xs text-muted">
             <img src="/icons/icon.svg" alt="" className="size-4 rounded" />
-            HT Notify · agora
+            HT Notify · prévia
           </p>
           <p className="font-semibold break-words" data-testid="preview-title">
             {content.title}
@@ -96,11 +97,8 @@ export function NotificationPreview({ content, platform }: { content: Notificati
             {content.body}
           </p>
         </div>
-        <PlatformAvatar platform={platform} size={48} />
+        <PlatformAvatar platform={platform} size={40} />
       </div>
-      <figcaption className="mt-2 text-xs text-muted">
-        Prévia do app. O formato final depende do sistema do aparelho.
-      </figcaption>
     </figure>
   );
 }

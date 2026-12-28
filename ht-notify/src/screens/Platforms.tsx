@@ -9,7 +9,7 @@ import { cleanText } from '../domain/text';
 import type { Platform } from '../domain/types';
 import { KIND_LABEL } from '../domain/events';
 import { useApp } from '../ui/context';
-import { Button, Field, IconButton, Segmented } from '../ui/controls';
+import { Button, Field, IconButton, PageTitle, Segmented } from '../ui/controls';
 import { formatDateTime } from '../ui/format';
 import { IconPicker } from '../ui/IconPicker';
 import { MoneyInput } from '../ui/inputs';
@@ -165,26 +165,26 @@ export function Platforms() {
 
   return (
     <>
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">Plataformas</h1>
-        <Button
-          tone="primary"
-          icon={Plus}
-          disabled={state.platforms.length >= LIMITS.platforms}
-          onClick={() =>
-            setEditing({ platform: { ...newPlatform(newId(), Date.now()), name: '' }, isNew: true })
-          }
-        >
-          Nova
-        </Button>
-      </div>
-      <ul className="divide-y divide-line border-y border-line">
+      <PageTitle
+        title="Plataformas"
+        aside={
+          <Button
+            tone="primary"
+            icon={Plus}
+            disabled={state.platforms.length >= LIMITS.platforms}
+            onClick={() => setEditing({ platform: { ...newPlatform(newId(), Date.now()), name: '' }, isNew: true })}
+          >
+            Nova
+          </Button>
+        }
+      />
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4">
         {state.platforms.map((platform) => (
-          <li key={platform.id} className="py-4" data-testid="platform">
-            <div className="flex items-center gap-4">
-              <PlatformAvatar platform={platform} size={52} />
+          <li key={platform.id} className="py-3" data-testid="platform">
+            <div className="flex items-center gap-3">
+              <PlatformAvatar platform={platform} size={44} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-lg font-bold">{platform.name}</p>
+                <p className="truncate font-bold">{platform.name}</p>
                 <p className="text-sm text-muted">
                   {KIND_LABEL[platform.defaultKind]}, {formatCents(platform.defaultValueCents)}
                 </p>
@@ -225,9 +225,7 @@ export function Platforms() {
           </li>
         ))}
       </ul>
-      {editing && (
-        <PlatformEditor initial={editing.platform} isNew={editing.isNew} onClose={() => setEditing(null)} />
-      )}
+      {editing && <PlatformEditor initial={editing.platform} isNew={editing.isNew} onClose={() => setEditing(null)} />}
       {deleting && (
         <Confirm
           title={`Excluir ${deleting.name}?`}

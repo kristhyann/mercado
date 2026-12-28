@@ -3,6 +3,7 @@ import type { Bus } from '../data/bus';
 import { describeStorageError } from '../data/db';
 import type { AppConfig, Repository } from '../data/repository';
 import { newProgram } from '../domain/defaults';
+import { withKindMode } from '../domain/events';
 import { newId } from '../domain/random';
 import type { Platform, Program, Run, RunConfig, Settings } from '../domain/types';
 import { validateProgram } from '../domain/validation';
@@ -41,6 +42,10 @@ const SAVE_DELAY = 400;
 /** Estado da interface. Persiste pelo repositório e delega disparos ao motor. */
 export class AppStore extends Observable<AppState> {
   private saveTimer: number | null = null;
+  /** A programação na tela ainda não foi gravada (digitando ou com valor inválido). */
+  private dirty = false;
+  /** Conta edições locais, para descartar leituras do banco que ficaram velhas no caminho. */
+  private edits = 0;
 
   constructor(
     initial: AppState,
@@ -91,6 +96,7 @@ export class AppStore extends Observable<AppState> {
 
   updateSettings = (patch: Partial<Settings>): Promise<boolean> => {
     const settings = { ...this.get().settings, ...patch };
+    this.edits++;
     this.patch({ settings });
     return this.attempt(() => this.repository.saveSettings(settings));
   };
@@ -98,17 +104,20 @@ export class AppStore extends Observable<AppState> {
   /** Mostra a edição na hora e grava em seguida, somente quando a programação é válida. */
   updateProgram = (patch: Partial<Program>): void => {
     this.patch({ program: { ...this.get().program, ...patch } });
+    this.edits++;
+    this.dirty = true;
     if (this.saveTimer !== null) window.clearTimeout(this.saveTimer);
     this.saveTimer = window.setTimeout(() => void this.flushProgram(), SAVE_DELAY);
   };
 
   flushProgram = async (): Promise<void> => {
-    if (this.saveTimer === null) return;
-    window.clearTimeout(this.saveTimer);
+    if (!this.dirty) return;
+    if (this.saveTimer !== null) window.clearTimeout(this.saveTimer);
     this.saveTimer = null;
     const { program } = this.get();
     if (Object.keys(validateProgram({ ...program, startAt: null }, 0)).length > 0) return;
-    await this.attempt(() => this.repository.saveProgram(program));
+    const saved = await this.attempt(() => this.repository.saveProgram(program));
+    if (saved && this.get().program === program) this.dirty = false;
   };
 
   /** Troca a plataforma ativa e aplica os padrões dela à programação. */
@@ -125,13 +134,15 @@ export class AppStore extends Observable<AppState> {
   savePlatform = async (platform: Platform): Promise<boolean> => {
     const previous = this.get().platforms.find((item) => item.id === platform.id);
     const saved = await this.attempt(() => this.repository.savePlatform(platform), 'Plataforma salva');
-    const changed =
-      previous &&
-      (previous.defaultKind !== platform.defaultKind || previous.defaultValueCents !== platform.defaultValueCents);
-    if (saved && changed && this.get().program.platformId === platform.id) {
-      await this.reloadConfig();
-      await this.applyDefaults(platform);
-    }
+    const { program } = this.get();
+    // Acompanha os novos padrões só se a programação ainda usava os antigos.
+    const usesDefaults =
+      previous !== undefined &&
+      program.platformId === platform.id &&
+      program.kindMode === previous.defaultKind &&
+      program.value.mode === 'fixed' &&
+      program.value.cents === previous.defaultValueCents;
+    if (saved && usesDefaults) await this.applyDefaults(platform);
     return saved;
   };
 
@@ -220,8 +231,7 @@ export class AppStore extends Observable<AppState> {
   private async applyDefaults(platform: Platform): Promise<void> {
     this.updateProgram({
       platformId: platform.id,
-      kindMode: platform.defaultKind,
-      events: ['pix_approved'],
+      ...withKindMode(this.get().program, platform.defaultKind),
       value: { mode: 'fixed', cents: platform.defaultValueCents },
     });
     await this.flushProgram();
@@ -230,6 +240,7 @@ export class AppStore extends Observable<AppState> {
   private async discardEdits(task: () => Promise<void>): Promise<void> {
     if (this.saveTimer !== null) window.clearTimeout(this.saveTimer);
     this.saveTimer = null;
+    this.dirty = false;
     await task();
     await this.reloadConfig();
   }
@@ -239,10 +250,15 @@ export class AppStore extends Observable<AppState> {
   }
 
   private async reloadConfig(): Promise<void> {
-    const config = await this.repository.loadConfig();
+    let config: AppConfig;
+    let seen: number;
+    do {
+      seen = this.edits;
+      config = await this.repository.loadConfig();
+    } while (seen !== this.edits);
     // Não sobrescreve o que o usuário está digitando, a menos que a plataforma tenha sumido.
     const current = this.get().program;
-    const keep = config.platforms.some((item) => item.id === current.platformId) && this.saveTimer !== null;
+    const keep = config.platforms.some((item) => item.id === current.platformId) && this.dirty;
     this.patch(keep ? { ...config, program: current } : config);
   }
 

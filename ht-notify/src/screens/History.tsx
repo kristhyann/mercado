@@ -1,4 +1,4 @@
-import { ChevronDown, Download, RotateCcw, Search, Trash2 } from 'lucide-react';
+import { ChevronDown, Download, RotateCcw, Search, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { EVENTS, KIND_LABEL } from '../domain/events';
 import {
@@ -12,7 +12,7 @@ import {
 import { formatCents } from '../domain/money';
 import type { HistoryRecord, Kind } from '../domain/types';
 import { useApp } from '../ui/context';
-import { Button, Field } from '../ui/controls';
+import { Button, Field, IconButton, PageTitle } from '../ui/controls';
 import { downloadText, fileStamp, formatDate, formatDay, formatTime } from '../ui/format';
 import { go } from '../ui/router';
 import { Confirm } from '../ui/Sheet';
@@ -81,9 +81,7 @@ function Row({ record, onDelete }: { record: HistoryRecord; onDelete: () => void
           <ChevronDown size={18} aria-hidden className="shrink-0 text-muted transition group-open:rotate-180" />
         </summary>
         <div className="pb-4 pl-4.5">
-          <p className={`mb-3 text-sm font-semibold ${STATUS_STYLE[record.status]}`}>
-            {DISPATCH_LABEL[record.status]}
-          </p>
+          <p className={`mb-3 text-sm font-semibold ${STATUS_STYLE[record.status]}`}>{DISPATCH_LABEL[record.status]}</p>
           <dl className="space-y-2 text-sm">
             {details.map(([label, value]) => (
               <div key={label}>
@@ -110,6 +108,7 @@ export function History() {
   const { store } = useApp();
   const records = useHistory();
   const [filter, setFilter] = useState<HistoryFilter>(EMPTY_FILTER);
+  const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [confirming, setConfirming] = useState<'all' | 'filtered' | null>(null);
   const deferred = useDeferredValue(filter);
@@ -140,8 +139,7 @@ export function History() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Histórico</h1>
-      <p className="mt-1 mb-5 text-muted">Registros simulados. Não são transações financeiras.</p>
+      <PageTitle title="Histórico" note="Registros simulados, sem valor financeiro." />
 
       {records === null && <p className="py-10 text-center text-muted">Carregando registros</p>}
       {records?.length === 0 && (
@@ -167,66 +165,75 @@ export function History() {
                 onChange={(event) => patch({ query: event.target.value })}
               />
             </div>
-            <div className="grid gap-3 min-[22.5rem]:grid-cols-2 lg:grid-cols-4">
-              <Field label="Plataforma">
-                {(props) => (
-                  <select
-                    {...props}
-                    className="field"
-                    value={filter.platformId ?? ''}
-                    onChange={(event) => patch({ platformId: event.target.value || null })}
-                  >
-                    <option value="">Todas</option>
-                    {names.map(([id, name]) => (
-                      <option key={id} value={id}>
-                        {name}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Field>
-              <Field label="Tipo">
-                {(props) => (
-                  <select
-                    {...props}
-                    className="field"
-                    value={filter.kind ?? ''}
-                    onChange={(event) => patch({ kind: (event.target.value || null) as Kind | null })}
-                  >
-                    <option value="">Todos</option>
-                    <option value="sale">{KIND_LABEL.sale}</option>
-                    <option value="commission">{KIND_LABEL.commission}</option>
-                  </select>
-                )}
-              </Field>
-              {(['from', 'to'] as const).map((key) => (
-                <Field key={key} label={key === 'from' ? 'De' : 'Até'}>
+            {showFilters && (
+              <div className="grid gap-3 min-[22.5rem]:grid-cols-2 lg:grid-cols-4">
+                <Field label="Plataforma">
                   {(props) => (
-                    <input
+                    <select
                       {...props}
-                      type="date"
-                      className="field min-w-0 px-2.5!"
-                      value={filter[key]}
-                      onChange={(event) => patch({ [key]: event.target.value })}
-                    />
+                      className="field"
+                      value={filter.platformId ?? ''}
+                      onChange={(event) => patch({ platformId: event.target.value || null })}
+                    >
+                      <option value="">Todas</option>
+                      {names.map(([id, name]) => (
+                        <option key={id} value={id}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
                   )}
                 </Field>
-              ))}
-            </div>
+                <Field label="Tipo">
+                  {(props) => (
+                    <select
+                      {...props}
+                      className="field"
+                      value={filter.kind ?? ''}
+                      onChange={(event) => patch({ kind: (event.target.value || null) as Kind | null })}
+                    >
+                      <option value="">Todos</option>
+                      <option value="sale">{KIND_LABEL.sale}</option>
+                      <option value="commission">{KIND_LABEL.commission}</option>
+                    </select>
+                  )}
+                </Field>
+                {(['from', 'to'] as const).map((key) => (
+                  <Field key={key} label={key === 'from' ? 'De' : 'Até'}>
+                    {(props) => (
+                      <input
+                        {...props}
+                        type="date"
+                        className="field min-w-0 px-2.5!"
+                        value={filter[key]}
+                        onChange={(event) => patch({ [key]: event.target.value })}
+                      />
+                    )}
+                  </Field>
+                ))}
+              </div>
+            )}
           </search>
 
-          <div className="my-4 flex flex-wrap items-center gap-x-1 gap-y-2">
+          <div className="mt-2 mb-3 flex items-center">
             <p className="mr-auto text-sm text-muted" role="status" data-testid="history-count">
               {shown.length} {shown.length === 1 ? 'registro' : 'registros'}
             </p>
             {filtering && (
-              <Button tone="quiet" onClick={() => setFilter(EMPTY_FILTER)}>
+              <Button tone="quiet" className="px-3! text-sm" onClick={() => setFilter(EMPTY_FILTER)}>
                 Limpar filtros
               </Button>
             )}
-            <Button
-              tone="quiet"
+            <IconButton
+              icon={SlidersHorizontal}
+              label="Filtros"
+              aria-expanded={showFilters}
+              className="aria-expanded:bg-sunken aria-expanded:text-ink"
+              onClick={() => setShowFilters(!showFilters)}
+            />
+            <IconButton
               icon={Download}
+              label="Exportar CSV"
               disabled={shown.length === 0}
               onClick={() =>
                 downloadText(
@@ -235,24 +242,22 @@ export function History() {
                   'text/csv;charset=utf-8',
                 )
               }
-            >
-              Exportar CSV
-            </Button>
-            <Button
-              tone="quiet"
+            />
+            <IconButton
               icon={Trash2}
+              label={filtering ? 'Excluir filtrados' : 'Limpar histórico'}
               disabled={shown.length === 0}
               onClick={() => setConfirming(filtering ? 'filtered' : 'all')}
-            >
-              {filtering ? 'Excluir filtrados' : 'Limpar histórico'}
-            </Button>
+            />
           </div>
 
           {shown.length === 0 && <p className="py-10 text-center text-muted">Nada encontrado com estes filtros.</p>}
           {days.map(([day, group]) => (
             <section key={day} className="mb-6">
-              <h2 className="text-sm font-semibold text-muted first-letter:uppercase">{formatDay(group[0]?.at ?? 0)}</h2>
-              <ul className="divide-y divide-line">
+              <h2 className="text-sm font-semibold text-muted first-letter:uppercase">
+                {formatDay(group[0]?.at ?? 0)}
+              </h2>
+              <ul className="mt-2 divide-y divide-line rounded-2xl border border-line bg-surface px-4">
                 {group.map((record) => (
                   <Row key={record.id} record={record} onDelete={() => remove([record.id], 'Registro excluído')} />
                 ))}

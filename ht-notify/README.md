@@ -74,6 +74,9 @@ Decisões principais:
   suspensões empurram o fim, porque nada é enviado em atraso acumulado.
 - **Falhas.** Uma recusa da API conta na quantidade. Três seguidas, ou a perda da permissão, param a execução em
   "Erro", de onde é possível continuar.
+- **Telas sob demanda.** O início carrega só a tela inicial; as outras chegam em segundo plano. Offline, todas vêm do
+  cache.
+- **Relógio do aparelho.** Se ele voltar no tempo, o próximo disparo é recalculado em vez de esperar horas.
 - **Service Worker próprio**, com a lista de cache gerada no build, sem dependência extra.
 
 Limites: 1 a 500 notificações por execução, intervalo de 5 segundos a 24 horas, uma execução aberta por vez.

@@ -6,7 +6,7 @@ import { Button } from './controls';
 import { Sheet } from './Sheet';
 
 /** Some quando o app já está instalado e aberto como aplicativo. */
-export function InstallButton({ className = '' }: { className?: string }) {
+export function InstallButton({ compact = false }: { compact?: boolean }) {
   const { installed } = useObservable(install);
   const [guide, setGuide] = useState(false);
   if (installed) return null;
@@ -14,14 +14,15 @@ export function InstallButton({ className = '' }: { className?: string }) {
     <>
       <Button
         icon={Download}
-        className={className}
+        aria-label="Instalar aplicativo"
+        className={compact ? 'max-sm:w-12 max-sm:px-0' : ''}
         onClick={() => {
           void install.prompt().then((outcome) => {
             if (outcome === 'unavailable') setGuide(true);
           });
         }}
       >
-        Instalar aplicativo
+        <span className={compact ? 'max-sm:hidden' : ''}>Instalar aplicativo</span>
       </Button>
       {guide && (
         <Sheet title="Instalar o HT Notify" onClose={() => setGuide(false)}>

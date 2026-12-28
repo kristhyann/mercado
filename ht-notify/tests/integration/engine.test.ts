@@ -189,6 +189,31 @@ describe('suspensão e recuperação', () => {
     expect((await t.run()).status).toBe('completed');
   });
 
+  it('relógio do aparelho atrasado não trava a contagem', async () => {
+    const t = await tab();
+    await t.launch({ quantity: 3, interval: every30s });
+    t.clock.time -= 86_400_000;
+    await t.engine.tick();
+    await settle();
+    expect((await t.run()).nextAt! - t.clock.now()).toBeLessThanOrEqual(30_000);
+    await t.clock.advance(60_000);
+    expect(t.notifier.shown).toHaveLength(3);
+  });
+
+  it('disparo lento de outra aba não é dado como falha antes do tempo limite', async () => {
+    const shared = { name: freshName(), clock: new FakeClock(), locks: new FakeLocks() };
+    const a = await tab(shared);
+    let release = () => {};
+    a.notifier.gate = new Promise((resolve) => (release = resolve));
+    await a.launch({ quantity: 1 });
+    // Segunda aba que também se vê como líder (sem Web Locks).
+    await tab({ ...shared, locks: new FakeLocks() });
+    await shared.clock.advance(23_000);
+    release();
+    await settle();
+    expect(await a.run()).toMatchObject({ succeeded: 1, failed: 0 });
+  });
+
   it('reabrir após fechar mostra "interrompido"', async () => {
     const name = freshName();
     const clock = new FakeClock();
