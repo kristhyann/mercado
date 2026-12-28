@@ -1,0 +1,373 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(/_kit/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0}
+.stroke{color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#hook{width:1080px;top:230px;text-align:center;font-weight:900;font-size:84px;line-height:1.04}
+#hook b{color:#FFD21F;display:block;font-size:94px}
+#cap{width:1080px;top:1380px;text-align:center;font-weight:900;font-size:112px}
+#cap.hl{color:#FFD21F}
+.tag{background:#FFD21F;color:#111;font-weight:900;font-size:60px;padding:8px 30px;border-radius:22px;border:7px solid #111;box-shadow:0 8px 0 #111;white-space:nowrap}
+.tag.red{background:#FF4D6D;color:#fff}.tag.green{background:#22C55E;color:#fff}.tag.blue{background:#3B82F6;color:#fff}.tag.white{background:#fff;color:#111}
+.small{font-size:46px;padding:6px 22px;border-radius:18px;border-width:6px;box-shadow:0 6px 0 #111}
+#mark{font-weight:900;font-size:220px;line-height:1;-webkit-text-stroke:12px #fff;paint-order:stroke fill}
+#final{left:50px;width:980px;top:1290px;text-align:center}
+#final span{display:block;background:#fff;color:#111;font-weight:900;font-size:66px;line-height:1.1;padding:28px;border:9px solid #111;border-radius:40px;box-shadow:0 14px 0 #111}
+#final em{font-style:normal;color:#E07B2A}
+#wm{left:40px;top:70px;font-weight:900;font-size:40px;color:#fff;opacity:.85;-webkit-text-stroke:6px rgba(0,0,0,.55);paint-order:stroke fill}
+#final{top:1180px}
+</style></head><body>
+<div id="hook" class="o stroke">PRO SEU CACHORRO<br>VOCÊ É<b>O MUNDO INTEIRO 🐕</b></div>
+<div id="t1" class="o tag"></div><div id="t2" class="o tag small"></div>
+<div id="cap" class="o stroke"></div>
+<div id="final" class="o"><span>Você ama seu cachorro? 🐕<br><em>Comenta o NOME dele 💛</em><br>Segue 👉 @olhaso_3D</span></div>
+<div id="wm" class="o" style="opacity:1">@olhaso_3D</div>
+<script type="importmap">{"imports":{"three":"/_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { buildPerson, PP, mixP, poseP, face } from '/_kit/pessoas.js';
+await document.fonts.load('900 60px P');
+const TP = await (await fetch('tempos.json?' + Date.now())).json();
+const SN = TP.sentences; window.DURATION = TP.duration;
+const ALL = SN.flatMap(s => s.words);
+const WA = (re, n = 0, after = 0) => { const ws = ALL.filter(w => w.start >= after && re.test(w.w)); if (!ws[n]) { console.log('WA MISS', re); return after; } return ws[n].start; };
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, .03, 300);
+scene.fog = new THREE.Fog(0xF3C9A0, 14, 40); scene.background = new THREE.Color(0xF3C9A0);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const grp = (par = scene) => { const g = new THREE.Group(); par.add(g); return g; };
+const MAT = (c, r = .8, ex = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, ex));
+const add = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? MAT(mat) : mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+const box = (w, h, d, c, x, y, z, par = scene) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, par);
+const cyl = (rt, rb, h, c, x, y, z, par = scene, seg = 16) => add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, par);
+const sph = (r, c, x, y, z, par = scene, a = 18, b = 12) => add(new THREE.SphereGeometry(r, a, b), c, x, y, z, par);
+const cap = (r, l, c, x, y, z, par = scene) => add(new THREE.CapsuleGeometry(r, l, 8, 16), c, x, y, z, par);
+const BASIC = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+const GREEN = 0x2F7A45, ORANGE = 0xE07B2A;
+const sprite = (t, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); sp.scale.setScalar(s); return sp; };
+const canvasTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+
+// ---------- cachorro ----------
+function buildDog(o) {
+  const C = Object.assign({ base: 0xC98A4A, belly: 0xF2E2C4, back: null, points: null, muzzle: null, size: 1, leg: .3, body: .42, snout: .11, ear: 'floppy', earC: null, collar: GREEN, socks: false, fluff: false, tailCurl: .9 }, o);
+  const mB = MAT(C.base), mBe = MAT(C.belly), mP = MAT(C.points ?? C.base), mM = MAT(C.muzzle ?? C.points ?? C.belly), mE = MAT(C.earC ?? C.back ?? C.base), mK = C.back != null ? MAT(C.back) : mB;
+  const root = new THREE.Group(); const hipY = C.leg + .13;
+  const body = grp(root); body.position.y = hipY;
+  const torso = cap(.16, C.body, mB, 0, 0, 0, body); torso.rotation.x = Math.PI / 2; torso.scale.set(.92, 1, 1);
+  if (C.back != null) { const s = cap(.163, C.body, mK, 0, .035, -.01, body); s.rotation.x = Math.PI / 2; s.scale.set(.93, 1, .96); }
+  const chest = sph(.135, mBe, 0, -.03, C.body / 2 + .04, body); chest.scale.set(.92, 1.05, .75);
+  const haunch = [-1, 1].map(s => { const h = sph(.1, mK, s * .07, .0, -C.body / 2 + .02, body); h.scale.set(.8, 1.1, 1.1); return h; });
+  if (C.fluff) { for (let i = 0; i < 5; i++) { const f = sph(.07, mB, 0, -.12, C.body / 2 - i * .1, body); f.scale.set(1.2, .7, 1); } const r = sph(.16, mBe, 0, .02, C.body / 2 + .06, body); r.scale.set(1, 1.1, .8); }
+  const neck = cap(.085, .12, mK, 0, .1, C.body / 2 + .08, body); neck.rotation.x = -.7;
+  const headP = grp(body); headP.position.set(0, .23, C.body / 2 + .17);
+  const head = grp(headP);
+  const skull = sph(.125, mK, 0, 0, 0, head); skull.scale.set(1, .93, 1.05);
+  const cheeks = [-1, 1].map(s => { const c = sph(.07, C.points != null ? mP : mB, s * .06, -.045, .06, head); return c; });
+  const muz = cap(.062, C.snout, mM, 0, -.035, .1 + C.snout / 2, head); muz.rotation.x = Math.PI / 2;
+  const nose = sph(.033, MAT(0x1A1614, .3), 0, -.01, .1 + C.snout + .06, head); nose.scale.set(1.2, .85, .9);
+  const tongue = cap(.026, .05, MAT(0xE8788A, .5), 0, -.085, .1 + C.snout + .02, head); tongue.rotation.x = .4; tongue.scale.set(1.1, 1, .5);
+  const eyeM = MAT(0x2A1708, .15);
+  const eyes = [-1, 1].map(s => { const e = sph(.023, eyeM, s * .056, .028, .102, head, 14, 10); const hl = sph(.0065, BASIC(0xFFFFFF), .006, .009, .019, e, 8, 6); return e; });
+  if (C.points != null) [-1, 1].forEach(s => sph(.016, mP, s * .05, .07, .105, head, 10, 8));
+  const ears = [-1, 1].map(s => { const g = grp(head); g.position.set(s * .088, .075, -.015); const L = C.ear === 'long' ? 1.6 : C.ear === 'erect' ? .95 : 1.05; const e = sph(.07, mE, 0, 0, 0, g, 14, 10); e.scale.set(.32, L, .72);
+    if (C.ear === 'erect') { e.position.y = .07; g.rotation.z = -s * .25; } else if (C.ear === 'semi') { e.position.y = .05; g.rotation.z = -s * .2; g.userData.fold = 1; } else { e.position.y = -.06 * L; g.rotation.z = s * .5; g.rotation.x = .15; }
+    g.userData = Object.assign(g.userData || {}, { s, rz: g.rotation.z, rx: g.rotation.x, e }); return g; });
+  const legs = []; const mkLeg = (x, z, front) => { const hip = grp(body); hip.position.set(x, -.03, z); const L = C.leg;
+    cap(front ? .046 : .052, L * .4, front ? mK : mK, 0, -L * .25, 0, hip); const knee = grp(hip); knee.position.y = -L * .5;
+    cap(.037, L * .38, mP, 0, -L * .22, 0, knee); const paw = sph(.046, C.socks ? mBe : mP, 0, -L * .47, .02, knee, 12, 8); paw.scale.set(1, .6, 1.3);
+    legs.push({ hip, knee, front, x, z }); };
+  mkLeg(.085, C.body / 2 - .01, true); mkLeg(-.085, C.body / 2 - .01, true); mkLeg(.085, -C.body / 2 + .03, false); mkLeg(-.085, -C.body / 2 + .03, false);
+  const tail = grp(body); tail.position.set(0, .07, -C.body / 2 - .13); const tsegs = []; let par = tail; for (let i = 0; i < 4; i++) { const g = grp(par); if (i) g.position.y = .075; const c = cap(C.fluff ? .038 - i * .004 : .028 - i * .004, .06, i === 3 && C.socks ? mBe : mK, 0, .04, 0, g); tsegs.push(g); par = g; }
+  tail.rotation.x = -.7;
+  const col = add(new THREE.TorusGeometry(.09, .016, 8, 24), MAT(C.collar, .5), 0, .13, C.body / 2 + .1, body); col.rotation.x = Math.PI / 2 - .7;
+  const tag = add(new THREE.CylinderGeometry(.022, .022, .006, 14), MAT(0xF2C14E, .3, { metalness: .6 }), 0, .065, C.body / 2 + .175, body); tag.rotation.x = Math.PI / 2 - .3;
+  root.scale.setScalar(C.size);
+  return { root, body, head, headP, tongue, eyes, ears, legs, tail, tsegs, hipY, C };
+}
+function poseDog(d, t, o = {}) {
+  const { walk = 0, run = 0, sit = 0, tilt = 0, look = 0, lookUp = 0, wag = 1, pant = 0, eat = 0, ph = 0, lie = 0 } = o;
+  const g = walk + run; const f = run ? 11 : 7; const tt = t * f + ph; const amp = .45 * walk + .8 * run;
+  d.legs.forEach((L, i) => { const p = (i === 0 || i === 3) ? 0 : Math.PI; const s = Math.sin(tt + p);
+    L.hip.rotation.set(s * amp, 0, 0); L.knee.rotation.x = (L.front ? -1 : 1) * Math.max(0, L.front ? s : -s) * amp * 1.1; L.hip.scale.y = 1; });
+  d.body.position.y = d.hipY + Math.abs(Math.sin(tt)) * (.012 * walk + .04 * run); d.body.rotation.x = Math.sin(tt * 2) * .02 * run;
+  if (sit > 0) { const s = ease(sit); d.body.rotation.x = -.52 * s; d.body.position.y = d.hipY - .07 * s;
+    d.legs.forEach(L => { if (L.front) { L.hip.rotation.x = .52 * s; L.hip.scale.y = 1 + .3 * s; } else { L.hip.rotation.x = -1.25 * s + .52 * s; L.knee.rotation.x = 1.9 * s; } }); }
+  if (lie > 0) { const s = ease(lie); d.body.position.y = lerp(d.body.position.y, .16, s); d.legs.forEach(L => { if (L.front) { L.hip.rotation.x = lerp(L.hip.rotation.x, -1.45, s); L.knee.rotation.x = lerp(L.knee.rotation.x, 0, s); } else { L.hip.rotation.x = lerp(L.hip.rotation.x, -1.4, s); L.knee.rotation.x = lerp(L.knee.rotation.x, 2.4, s); } }); }
+  const breathe = 1 + Math.sin(t * (pant ? 9 : 2.2)) * (pant ? .012 : .006);
+  d.body.children[0].scale.set(.92 * breathe, 1, 1 * breathe);
+  d.headP.position.y = .23 - .2 * eat; d.headP.position.z = d.C.body / 2 + .17 + .06 * eat;
+  d.head.rotation.set(-lookUp + .9 * eat + .52 * ease(sit) * (1 - eat) + Math.sin(tt * 2) * .03 * g, look + Math.sin(t * .7 + ph) * .08, tilt);
+  d.tongue.visible = pant > 0; if (pant > 0) d.tongue.scale.set(1.1, 1 + Math.sin(t * 9) * .15, .5);
+  const wg = Math.sin(t * 13 + ph) * .55 * wag; d.tail.rotation.set(-.7 + .25 * ease(sit), wg, 0); d.tsegs.forEach((s, i) => { s.rotation.x = i ? -d.C.tailCurl * .25 : 0; s.rotation.z = wg * .2 * i; });
+  const blink = ((t + ph) % 3.9) > 3.78; d.eyes.forEach(e => e.scale.y = blink ? .15 : 1);
+  d.ears.forEach(e => { e.rotation.z = e.userData.rz + Math.sin(tt * 2) * .06 * g * e.userData.s + tilt * .3; });
+}
+const BREEDS = {
+  caramelo: { base: 0xD39552, belly: 0xF4DEC0, muzzle: 0xE7B47A, ear: 'floppy', earC: 0xC07F40, size: 1.0 },
+  pretoTan: { base: 0xC98A4A, back: 0x1E1A18, points: 0xC98A4A, belly: 0xF2E8DA, muzzle: 0xC98A4A, ear: 'semi', earC: 0x1E1A18, collar: ORANGE },
+  salsicha: { base: 0xB8743A, back: 0x18140F, points: 0xB8743A, belly: 0xB8743A, muzzle: 0xB8743A, earC: 0x18140F, ear: 'long', leg: .17, body: .55, snout: .13, size: .9, collar: 0xD94C6A },
+  salsichaRuivo: { base: 0xC9783A, belly: 0xD99A5A, muzzle: 0xC9783A, earC: 0x9A5426, ear: 'long', leg: .17, body: .55, snout: .13, size: .9, fluff: true, collar: 0x3B82F6 },
+  golden: { base: 0xD9A24E, belly: 0xF0CC8A, muzzle: 0xE5B66A, ear: 'floppy', size: 1.25, fluff: true, collar: 0xD94C6A },
+  collie: { base: 0x1C1A1A, belly: 0xFFFFFF, muzzle: 0xFFFFFF, ear: 'semi', socks: true, size: 1.05, collar: 0xF2C14E },
+};
+
+
+
+// ---------- luz ----------
+const hemi = new THREE.HemisphereLight(0xFFF1DE, 0x7A6A55, 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFD2A0, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 40 }); sun.shadow.bias = -.0004; scene.add(sun); scene.add(sun.target);
+const PAL = {
+  tarde: { sky: 0xF6C99C, hemi: 1.0, sun: 2.4, sunC: 0xFFC890, exp: 1.05 },
+  dia: { sky: 0xA8D8F0, hemi: 1.05, sun: 2.6, sunC: 0xFFF2DA, exp: 1.05 },
+  sol: { sky: 0xFFE08A, hemi: 1.15, sun: 3.4, sunC: 0xFFE6A0, exp: 1.12 },
+  chuva: { sky: 0x7D8C9C, hemi: .75, sun: .5, sunC: 0xB8C8D8, exp: .95 },
+  porDoSol: { sky: 0xF4A880, hemi: .95, sun: 2.2, sunC: 0xFFB070, exp: 1.05 },
+};
+function setPal(p) { scene.background.setHex(p.sky); scene.fog.color.setHex(p.sky); hemi.intensity = p.hemi; sun.intensity = p.sun; sun.color.setHex(p.sunC); renderer.toneMappingExposure = p.exp; }
+
+// ---------- cenário ----------
+const ground = box(40, .1, 40, 0x8FB86A, 0, -.05, 0); // grama geral
+const sidewalk = box(40, .06, 2.0, 0xD9D2C4, 0, .0, 0);     // calçada z -1..1
+const road = box(40, .02, 3.2, 0x4A4D55, 0, -.01, 2.6);     // rua z 1..4.2
+const curb = box(40, .1, .14, 0xBDB5A6, 0, .03, 1.02);
+for (let i = -20; i < 20; i += 1.2) box(.6, .022, .08, 0xF2F2F2, i, .005, 2.6);
+const sidewalk2 = box(40, .06, 1.6, 0xD9D2C4, 0, 0, 5.0);
+for (let i = -20; i < 20; i += .5) box(.02, .065, 2.0, 0xC9C1B2, i, .0, 0); // juntas
+// muro com portão
+const wallM = MAT(0xF0E2C8), wallTop = MAT(0xC98A5A);
+const wallL = box(5, 1.1, .18, wallM, -3.1, .55, -1.05); box(5, .08, .26, wallTop, -3.1, 1.14, -1.05);
+const wallR = box(5, 1.1, .18, wallM, 3.1, .55, -1.05); box(5, .08, .26, wallTop, 3.1, 1.14, -1.05);
+[-.64, .64].forEach(x => { box(.2, 1.35, .26, 0xE6D2B0, x, .67, -1.05); box(.26, .08, .32, wallTop, x, 1.37, -1.05); });
+const gate = grp(); gate.position.set(-.54, 0, -1.05);
+const gateM = MAT(0x2F7A45, .5, { metalness: .3 });
+box(1.08, .06, .05, gateM, .54, .12, 0, gate); box(1.08, .06, .05, gateM, .54, 1.0, 0, gate); box(1.08, .05, .05, gateM, .54, .56, 0, gate);
+for (let i = 0; i < 10; i++) cyl(.016, .016, .98, gateM, .06 + i * .107, .56, 0, gate, 6);
+for (let i = 0; i < 10; i++) { const s = sph(.03, gateM, .06 + i * .107, 1.07, 0, gate, 6, 4); s.scale.y = 1.6; }
+// quintal e casa
+const yardGrass = box(10, .03, 4, 0x7FB35A, 0, .01, -3.1);
+const path = box(.8, .035, 3, 0xCDB89A, 0, .02, -2.6);
+const house = grp(); house.position.set(0, 0, -5.2);
+box(4.2, 2.3, 2.6, 0xF7F0E2, 0, 1.15, 0, house);
+const roof = add(new THREE.ConeGeometry(3.2, 1.3, 4), 0xC2533A, 0, 2.95, 0, house); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, .82);
+box(.8, 1.5, .08, 0x8B5A2B, 0, .75, 1.31, house); sph(.04, 0xF2C14E, .28, .75, 1.37, house);
+[-1.35, 1.35].forEach(x => { box(.8, .7, .06, 0x9FD3F0, x, 1.3, 1.31, house); box(.9, .08, .12, 0xFFFFFF, x, .92, 1.33, house); box(.06, .7, .08, 0xFFFFFF, x, 1.3, 1.34, house); });
+const doormat = box(.7, .02, .4, 0xC0503A, 0, .03, -3.75);
+// vizinhos e rua
+const nbr = (x, c, r) => { const g = grp(); g.position.set(x, 0, -4.6); box(3, 2.0, 2.4, c, 0, 1.0, 0, g); const rf = add(new THREE.ConeGeometry(2.3, 1.0, 4), r, 0, 2.5, 0, g); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, .9);
+  box(.6, .6, .06, 0x9FD3F0, -.7, 1.2, 1.21, g); box(.6, .6, .06, 0x9FD3F0, .7, 1.2, 1.21, g); return g; };
+nbr(-4.6, 0xBFE0D0, 0x5A7A9A); nbr(4.6, 0xF6D7A0, 0x9A4A3A); nbr(-8.4, 0xE8C0D0, 0x6A5A8A); nbr(8.4, 0xC8D8F0, 0xA06A3A);
+const across = (x, c, r) => { const g = grp(); g.position.set(x, 0, 7.4); box(3.2, 2.2, 2.4, c, 0, 1.1, 0, g); const rf = add(new THREE.ConeGeometry(2.4, 1.0, 4), r, 0, 2.7, 0, g); rf.rotation.y = Math.PI / 4;
+  box(.7, 1.3, .06, 0x7A4A2A, 0, .65, -1.21, g); box(.6, .6, .06, 0x9FD3F0, -1, 1.3, -1.21, g); box(.6, .6, .06, 0x9FD3F0, 1, 1.3, -1.21, g); return g; };
+[-7, -3.5, 0, 3.5, 7].forEach((x, i) => across(x, [0xF2D0A8, 0xC8E0B8, 0xF6E6B0, 0xD8C8E8, 0xF0C0B0][i], [0xA04A3A, 0x5A6A8A, 0xB0603A, 0x6A4A7A, 0x8A5A3A][i]));
+const tree = (x, z, s = 1) => { const g = grp(); g.position.set(x, 0, z); g.scale.setScalar(s); cyl(.08, .11, 1.2, 0x7A5030, 0, .6, 0, g, 7); const f = add(new THREE.IcosahedronGeometry(.6, 0), 0x5FA845, 0, 1.55, 0, g); add(new THREE.IcosahedronGeometry(.45, 0), 0x6FBA50, .3, 1.9, .1, g); return g; };
+tree(-2.1, -.55, .9); tree(2.6, -2.4, 1.1); tree(-3.2, -2.8, 1); tree(-5.5, 5.4, 1.1); tree(5.2, 5.4, 1);
+const lamp = grp(); lamp.position.set(1.9, 0, .75); cyl(.035, .045, 2.4, 0x3A3F48, 0, 1.2, 0, lamp, 8); box(.35, .05, .05, 0x3A3F48, -.15, 2.38, 0, lamp); cyl(.08, .12, .1, 0xF6E7A0, -.3, 2.33, 0, lamp, 8);
+// plaquinha da casa
+// relógio (poste)
+// ---------- carros ----------
+const mkCar = c => { const g = grp(); box(1.1, .3, .52, c, 0, .28, 0, g); box(.6, .26, .48, c, -.05, .55, 0, g); box(.62, .2, .5, 0x9FD3F0, -.05, .56, 0, g).scale.set(.98, 1, 1.01);
+  [[-.35, .27], [.35, .27], [-.35, -.27], [.35, -.27]].forEach(([x, z]) => { const w = cyl(.12, .12, .08, 0x1E1E22, x, .12, z, g, 12); w.rotation.x = Math.PI / 2; }); box(.04, .08, .12, 0xFFF2B0, .55, .32, .15, g); box(.04, .08, .12, 0xFFF2B0, .55, .32, -.15, g); return g; };
+const cars = [mkCar(0xE84A4A), mkCar(0x3B82F6), mkCar(0xF2C14E)]; cars.forEach(c => c.visible = false);
+// ---------- chuva ----------
+const RN = 700; const rainPos = new Float32Array(RN * 6); const rainSeed = []; for (let i = 0; i < RN; i++) rainSeed.push([rr(-3.5, 3.5), rr(0, 4), rr(-2, 4.5)]);
+const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xDDEBFA, transparent: true, opacity: .65 })); scene.add(rain); rain.visible = false;
+const puddles = [[-.5, .3, .35], [.9, .55, .25], [-1.3, -.4, .3], [.3, 1.8, .5], [-1.6, 2.8, .4]].map(([x, z, r]) => { const p = add(new THREE.CircleGeometry(r, 20), MAT(0x8FA6BC, .15, { metalness: .2 }), x, .04, z, scene); p.rotation.x = -Math.PI / 2; p.scale.y = .7; p.castShadow = false; p.visible = false; return p; });
+// ---------- sol ----------
+const sunT = canvasTex(256, 256, g => { const r = g.createRadialGradient(128, 128, 20, 128, 128, 128); r.addColorStop(0, 'rgba(255,250,210,1)'); r.addColorStop(.35, 'rgba(255,220,120,.95)'); r.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+const sunSp = sprite(sunT, 2.2); scene.add(sunSp); sunSp.visible = false;
+const emojiTex = (e, px = 110) => canvasTex(160, 160, g => { g.font = `${px}px 'Noto Color Emoji'`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 80, 88); });
+const heartT = emojiTex('💛'), heartRT = emojiTex('❤️'), dropT = emojiTex('💧', 100);
+const hearts = []; for (let i = 0; i < 14; i++) { const s = sprite(i % 2 ? heartT : heartRT, .2); s.userData = { x: rr(-.5, .5), z: rr(-.3, .3), p: rr(0, 1), s: rr(.12, .22) }; s.visible = false; scene.add(s); hearts.push(s); }
+const nbHearts = []; for (let i = 0; i < 4; i++) { const s = sprite(heartRT, .3); s.visible = false; scene.add(s); nbHearts.push(s); }
+// ---------- cachorro ----------
+const D0 = V(.12, 0, -.55);
+const dog = buildDog({ base: 0xD39552, belly: 0xF4DEC0, muzzle: 0xE7B47A, ear: 'floppy', earC: 0xB87538, size: 1.0, collar: 0xD94C6A });
+dog.root.scale.x = .86; scene.add(dog.root);
+// ---------- pessoas ----------
+const girl = buildPerson({ skin: 0xC98E66, shirt: 0xFFC83D, pants: 0xE86A9A, hair: 0x3A2414, hairStyle: 'bun', shoes: 0xFFFFFF }); scene.add(girl.root); girl.root.scale.setScalar(.62);
+{ const bp = box(.3, .36, .14, 0x2F6FE0, 0, .38, -.2, girl.hips); box(.22, .14, .05, 0x4A8AF0, 0, .3, -.28, girl.hips);
+  [-1, 1].forEach(s => { const pt = add(new THREE.IcosahedronGeometry(.07, 1), MAT(0x3A2414), s * .17, .0, -.06, girl.head); pt.scale.set(.8, 1.2, .8); add(new THREE.IcosahedronGeometry(.03, 0), MAT(0xE84A8A), s * .15, .07, -.04, girl.head); }); }
+const baker = buildPerson({ skin: 0xE8B98F, shirt: 0xFFFFFF, pants: 0x4A4A55, hair: 0x6B4A2A, shoes: 0x2b2b2b }); scene.add(baker.root);
+cyl(.15, .15, .14, 0xFFFFFF, 0, .2, -.01, baker.head, 12); sph(.17, 0xFFFFFF, 0, .3, 0, baker.head, 12, 8).scale.y = .55;
+const basket = grp(baker.hips); basket.position.set(.0, .3, .3); box(.36, .14, .22, 0xB0793A, 0, 0, 0, basket); for (let i = 0; i < 4; i++) { const b = cap(.04, .14, 0xD9A050, -.12 + i * .08, .1, 0, basket); b.rotation.z = Math.PI / 2 + (i % 2 ? .3 : -.3); }
+const ped1 = buildPerson({ skin: 0xA8704A, shirt: 0x3B82F6, pants: 0x2A3A5A, hair: 0x111111 }); scene.add(ped1.root);
+box(.05, .09, .012, 0x222222, 0, -.04, .05, ped1.armR.hand);
+const ped2 = buildPerson({ skin: 0xE8B98F, shirt: 0xC23B3B, pants: 0x3B3B3B, hair: 0x8B5A2B, hairStyle: 'bun' }); scene.add(ped2.root);
+const ped3 = buildPerson({ skin: 0xD9A27A, shirt: 0x6A9A4A, pants: 0x4A3A2A, hair: 0x2B1A10, glasses: true }); scene.add(ped3.root);
+const PEOPLE = [girl, baker, ped1, ped2, ped3];
+// ---------- objetos da menina ----------
+const skinM = MAT(0xC98E66);
+const fakeArm = (() => { const m = add(new THREE.CylinderGeometry(.028, .024, 1, 8), skinM, 0, 0, 0, scene); m.visible = false; return m; })();
+const fakeArm2 = (() => { const m = add(new THREE.CylinderGeometry(.028, .024, 1, 8), skinM, 0, 0, 0, scene); m.visible = false; return m; })();
+const concha = grp(); { const h = add(new THREE.SphereGeometry(.07, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), skinM, 0, 0, 0, concha); h.scale.set(1, .55, 1.15); h.material = skinM.clone(); h.material.side = THREE.DoubleSide;
+  for (let i = 0; i < 4; i++) { const f = cap(.014, .05, skinM, -.045 + i * .03, .005, .07, concha); f.rotation.x = Math.PI / 2 - .4; } }
+const water = add(new THREE.CircleGeometry(.058, 18), MAT(0x5AB4F0, .1, { transparent: true, opacity: .85, metalness: .1 }), 0, -.008, 0, concha); water.rotation.x = -Math.PI / 2; water.castShadow = false;
+concha.visible = false; scene.add(concha);
+const bottle = grp(); { cyl(.035, .035, .16, MAT(0x9FD8F5, .1, { transparent: true, opacity: .7 }), 0, 0, 0, bottle, 14); cyl(.036, .036, .1, MAT(0x5AB4F0, .2, { transparent: true, opacity: .8 }), 0, -.03, 0, bottle, 14); cyl(.02, .03, .03, 0x9FD8F5, 0, .095, 0, bottle, 12); cyl(.02, .02, .02, 0x2F6FE0, 0, .12, 0, bottle, 12); } bottle.visible = false; scene.add(bottle);
+const bcap = bottle.children[3];
+const stream = add(new THREE.CylinderGeometry(.007, .009, 1, 6), MAT(0x7CC8F5, .1, { transparent: true, opacity: .85 }), 0, 0, 0, scene); stream.visible = false; stream.castShadow = false;
+const bowl = grp(); { const b = cyl(.12, .09, .07, 0x2F6FE0, 0, .035, 0, bowl, 18); const w2 = add(new THREE.CircleGeometry(.1, 18), MAT(0x5AB4F0, .1), 0, .066, 0, bowl); w2.rotation.x = -Math.PI / 2; } bowl.visible = false; scene.add(bowl);
+const biscuit = grp(); { const b1 = cap(.022, .07, 0xC98A4A, 0, 0, 0, biscuit); b1.rotation.z = Math.PI / 2; [-1, 1].forEach(s => [-1, 1].forEach(u => sph(.024, 0xC98A4A, s * .055, u * .016, 0, biscuit, 8, 6))); } biscuit.visible = false; scene.add(biscuit);
+const cushion = grp(); { const c = cyl(.42, .45, .1, 0x3B82F6, 0, .05, 0, cushion, 20); c.scale.z = .75; const r = add(new THREE.TorusGeometry(.4, .07, 8, 24), MAT(0x2F6FE0), 0, .1, 0, cushion); r.rotation.x = Math.PI / 2; r.scale.y = .75; } cushion.position.set(.35, 0, -3.1); scene.add(cushion);
+const bowl2 = bowl.clone(); bowl2.position.set(.95, 0, -2.95); bowl2.visible = true; scene.add(bowl2);
+// posição da concha (nariz do cão sentado bebendo)
+dog.root.position.copy(D0); dog.root.rotation.y = 0; poseDog(dog, 0, { sit: 1, eat: .5, look: .5 }); dog.root.updateMatrixWorld(true);
+const NOSE = dog.head.localToWorld(V(0, -.02, .26)); const CONCHA = NOSE.clone().add(V(.02, -.05, .02));
+dog.root.updateMatrixWorld(true);
+const HEADP = dog.head.localToWorld(V(0, .05, 0));
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+function place(el, on, x, y, s = 1, rot = 0) { el.style.opacity = on && s > 0 ? 1 : 0; if (!on) return; el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight / 2}px) scale(${s}) rotate(${rot}deg)`; }
+function fixed(el, s) { el.style.opacity = s > 0 ? 1 : 0; el.style.transform = `scale(${Math.max(s, .001)})`; }
+const win = (t, a, b) => t >= a && t < b;
+const seg = (m, a, b) => { const d = b.clone().sub(a); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.visible = true; };
+
+function hideAll() {
+  PEOPLE.forEach(p => { p.root.visible = false; p.armL.sh.visible = true; p.armR.sh.visible = true; });
+  cars.forEach(c => c.visible = false); rain.visible = false; puddles.forEach(p => p.visible = false); sunSp.visible = false;
+  hearts.forEach(h => h.visible = false); nbHearts.forEach(h => h.visible = false);
+  [fakeArm, fakeArm2, concha, bottle, stream, bowl, biscuit].forEach(o => o.visible = false);
+  gate.rotation.y = 0; dog.root.visible = true;
+}
+function dogAt(t, x, z, ry, o) { dog.root.position.set(x, 0, z); dog.root.rotation.y = ry; poseDog(dog, t, o); }
+function walker(p, t, x0, x1, t0, t1, z, o = {}) { const k = clamp((t - t0) / (t1 - t0)); p.root.visible = true; const x = lerp(x0, x1, k); p.root.position.set(x, 0, z); p.root.rotation.y = x1 > x0 ? Math.PI / 2 : -Math.PI / 2;
+  const moving = k > 0 && k < 1; poseP(p, o.P || PP.stand, moving ? (o.walk ?? 1) : 0, t * (o.speed ?? 1)); face(p, o.face || 'neutral', t); return x; }
+function girlStand(t, x, z, ry, P = PP.stand, e = 'happy', walk = 0) { girl.root.visible = true; girl.root.position.set(x, 0, z); girl.root.rotation.y = ry; poseP(girl, P, walk, t); face(girl, e, t); }
+function girlShoulder(side = 'L') { scene.updateMatrixWorld(true); return (side === 'L' ? girl.armL.sh : girl.armR.sh).getWorldPosition(V(0, 0, 0)); }
+function doHearts(t, c, spread = 1, n = 14) { hearts.forEach((h, i) => { if (i >= n) return; h.visible = true; const u = (t * .35 + h.userData.p) % 1; h.position.set(c.x + h.userData.x * spread, c.y + u * .9 * spread, c.z + h.userData.z * spread); h.scale.setScalar(h.userData.s * spread * Math.sin(u * Math.PI)); }); }
+function doRain(t, c) { rain.visible = true; for (let i = 0; i < RN; i++) { const [x, y0, z] = rainSeed[i]; const y = ((y0 - t * 6) % 4 + 4) % 4; const X = c.x + x, Z = c.z + z; rainPos.set([X, y, Z, X + .02, y + .22, Z], i * 6); } rainGeo.attributes.position.needsUpdate = true; puddles.forEach(p => p.visible = true); }
+const IN = (t, a, b) => t >= a && t < b;
+// ---------- tempos ----------
+const T = { mas: WA(/^mas/), voce: WA(/^você$/, 0, 6.5), mundo: WA(/mundo/), sai: WA(/^Quando/), espera: WA(/espera\./), escuta: WA(/^Quando/, 1), porta: WA(/^porta/), cor: WA(/coração/), naoE: WA(/^Ele$/), nem: WA(/^nem/), estr: WA(/estressado/), so: WA(/^Ele$/, 1), min: WA(/minutos/), eMesmo: WA(/^e$/, 0, 24.5), briga: WA(/briga/), cont: WA(/continua/), car: WA(/carinho/), lem: WA(/Lembre/), enq: WA(/enquanto/), fases: WA(/fases/), env: WA(/envelhece/), apr: WA(/Aproveite/), se: WA(/^Se$/), com: WA(/comenta/), end: 42.9 };
+const NOTES_T = [WA(/amigos/), WA(/trabalho/), WA(/família/), WA(/milhares/), WA(/milhares/) + .25, WA(/milhares/) + .5];
+const HL = /cachorro|amigos|trabalho|família|milhares|importantes|mundo|espera|porta|coração|alegria|ocupado|estressado|minutos|atenção|briga|carinho|fases|vida|envelhece|rápido|momento|ama|nome/i;
+// ---------- objetos novos ----------
+const owner = buildPerson({ skin: 0xD9A27A, shirt: 0x3B82F6, pants: 0x2A3A5A, hair: 0x2B1A10, shoes: 0x222222 }); scene.add(owner.root);
+const shirtM = []; owner.root.traverse(o => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0x3B82F6 && !shirtM.includes(o.material)) shirtM.push(o.material); });
+const SHIRTS = [0x3B82F6, 0xE84A4A, 0x22C55E, 0x8B5CF6, 0xF59E0B, 0x0EA5E9];
+const dogMats = []; dog.root.traverse(o => { if (o.isMesh && o.material.color && !dogMats.find(d => d.m === o.material)) dogMats.push({ m: o.material, c: o.material.color.clone() }); });
+const GREY = new THREE.Color(0xD6D0C8);
+const noteTex = (txt, c) => canvasTex(256, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(8, 8, 240, 240); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(8, 8, 240, 30); g.fillStyle = '#111'; g.font = "900 40px P,'Noto Color Emoji'"; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = txt.split('|'); L.forEach((l, i) => g.fillText(l, 128, 140 + (i - (L.length - 1) / 2) * 52)); });
+const NOTES = [['👥|AMIGOS', '#FDE68A'], ['💼|TRABALHO', '#BFDBFE'], ['👨‍👩‍👧|FAMÍLIA', '#FBCFE8'], ['📧|E-MAILS', '#BBF7D0'], ['💸|CONTAS', '#FED7AA'], ['📅|REUNIÃO', '#DDD6FE']].map(([s, c]) => { const m = add(new THREE.PlaneGeometry(.42, .42), new THREE.MeshStandardMaterial({ map: noteTex(s, c), side: THREE.DoubleSide, roughness: .9 }), 0, 0, 0, scene); m.castShadow = false; m.visible = false; return m; });
+const qTex = emojiTex('❓'), zzT = emojiTex('😠'); const QS = sprite(qTex, .28); scene.add(QS); QS.visible = false;
+const ball = sph(.07, MAT(0xEF4444, .5), 0, 0, 0, scene); ball.visible = false; { const b = add(new THREE.TorusGeometry(.07, .008, 6, 20), MAT(0xFFFFFF), 0, 0, 0, ball); }
+const cloud = grp(); [[0, 0, 0, .22], [.2, -.03, 0, .17], [-.2, -.03, 0, .17], [.08, .1, 0, .16]].forEach(([x, y, z, r]) => add(new THREE.IcosahedronGeometry(r, 0), MAT(0x4B5563, .9), x, y, z, cloud)); const bolt = box(.05, .22, .02, BASIC(0xFDE047), .05, -.24, 0, cloud); bolt.rotation.z = .4; cloud.visible = false;
+const bench = grp(); bench.position.set(1.7, 0, -3.0); box(1.3, .06, .42, 0x9A6A3A, 0, .45, 0, bench); box(1.3, .32, .05, 0x9A6A3A, 0, .7, -.2, bench); [[-.55, .15], [.55, .15], [-.55, -.15], [.55, -.15]].forEach(([x, z]) => box(.06, .45, .06, 0x5A3A1A, x, .22, z, bench));
+const laptop = grp(); box(.36, .02, .26, 0x9CA3AF, 0, 0, 0, laptop); const scr = box(.36, .24, .015, 0x374151, 0, .12, -.13, laptop); scr.rotation.x = -.25; box(.32, .2, .005, BASIC(0x93C5FD), 0, .12, -.12, laptop).rotation.x = -.25; laptop.visible = false;
+const phone = box(.05, .09, .012, 0x111111, 0, -.04, .05, owner.armR.hand); phone.visible = false;
+// planeta
+const GX = 40; const globe = grp(); globe.position.set(GX, 0, 0);
+add(new THREE.IcosahedronGeometry(1.3, 2), MAT(0x3B82F6, .6, { flatShading: true }), 0, -1.3, 0, globe);
+for (let i = 0; i < 9; i++) { const a = i * 2.4, b = (i * .7) % 2.6 - .2; const p = add(new THREE.IcosahedronGeometry(.45 + (i % 3) * .12, 0), MAT(0x4ADE80, .8, { flatShading: true }), Math.sin(b) * Math.cos(a) * 1.05, -1.3 + Math.cos(b) * 1.05, Math.sin(b) * Math.sin(a) * 1.05, globe); p.scale.setScalar(.7); }
+const gHeart = []; for (let i = 0; i < 10; i++) { const s = sprite(i % 2 ? heartT : heartRT, .2); s.visible = false; scene.add(s); gHeart.push({ s, a: rr(0, 6.28), r: rr(.6, 1.2), p: rr(0, 1) }); }
+const stars = []; // céu do planeta
+// ---------- eventos ----------
+const EV = []; const ev = (t, type) => EV.push({ t: +t.toFixed(3), type });
+[[.05, 'whoosh'], ...NOTES_T.slice(0, 3).map(x => [x, 'pop']), [NOTES_T[3], 'pop'], [T.mas, 'whoosh'], [T.mundo, 'ding'], [T.sai, 'whoosh'], [T.sai + .5, 'clang'], [T.espera, 'ding'], [T.porta, 'clang'], [T.cor, 'win'], [T.naoE, 'whoosh'], [T.naoE + .7, 'boing'], [T.nem, 'whoosh'], [T.estr, 'buzzx'], [T.so, 'pop'], [T.min, 'boing'], [T.briga, 'buzzx'], [T.cont, 'whoosh'], [T.car, 'ding'], [T.lem, 'whoosh'], [T.env, 'ding'], [T.apr, 'whoosh'], [T.se, 'win']].forEach(([t, k]) => ev(t, k));
+const FRONT = []; scene.children.forEach(o => { if (o.isMesh && Math.abs(o.position.z + 1.05) < .12 && o.position.y < 1.5) FRONT.push(o); }); FRONT.push(gate);
+function hide2() { FRONT.forEach(o => o.visible = true); hideAll(); owner.root.visible = false; NOTES.forEach(n => n.visible = false); QS.visible = false; ball.visible = false; cloud.visible = false; laptop.visible = false; phone.visible = false; gHeart.forEach(g => g.s.visible = false); dog.root.scale.set(.86, 1, 1); }
+function own(t, x, z, ry, P = PP.stand, e = 'happy', walk = 0) { owner.root.visible = true; owner.root.position.set(x, 0, z); owner.root.rotation.y = ry; poseP(owner, P, walk, t); face(owner, e, t); }
+const L3 = (a, b, k) => V(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+const sm = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const wpos = o => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+window.draw = function (t) {
+  hide2(); cam.fov = 40; let cp, tg;
+  if (t >= T.naoE || IN(t, T.mas, T.voce) || IN(t, T.cor - .3, T.naoE)) FRONT.forEach(o => o.visible = false);
+  // envelhecimento do cão
+  const age = sm(t, T.env - .2, T.apr - .3); dogMats.forEach(d => d.m.color.lerpColors(d.c, GREY, age * .55));
+  // camisa por fase
+  let sh = 0; if (IN(t, T.enq, T.env + .5)) sh = Math.floor((t - T.enq) / .75) % SHIRTS.length; shirtM.forEach(m => m.color.setHex(SHIRTS[sh]));
+  if (t < T.mas) { // dono atolado de coisas
+    setPal(PAL.dia); own(t, 0, -2.0, 0, PP.think, 'neutral'); dogAt(t, .5, -1.75, -.5, { sit: 1, look: -.6, lookUp: .3, wag: .3 });
+    const hp = wpos(owner.head); NOTES.forEach((n, i) => { const t0 = NOTES_T[i]; if (t < t0) return; n.visible = true; const a = i * 1.05 + t * .5, r = .55 + (i % 2) * .12; n.position.set(hp.x + Math.cos(a) * r, hp.y - .05 + Math.sin(i * 1.7) * .25, hp.z + Math.sin(a) * r * .5 + .15); n.lookAt(cam.position); n.scale.setScalar(pop(t - t0, .3)); });
+    const k = sm(t, 0, T.mas); cp = L3([0, 1.75, .9], [0, 1.85, 1.5], k); tg = V(0, 1.0, -2.0); }
+  else if (t < T.voce) { // olhar do cachorro
+    setPal(PAL.dia); own(t, 0, -2.5, 0, PP.stand, 'happy'); dogAt(t, .3, -1.8, Math.PI, { sit: 1, lookUp: .6, wag: 1 });
+    const k = sm(t, T.mas, T.voce); cp = L3([-.35, .38, -.2], [-.3, .4, -.45], k); tg = V(0, 1.25, -2.5); }
+  else if (t < T.sai) { // o mundo
+    setPal(PAL.dia); own(t, GX, 0, 0, PP.cheer, 'happy'); owner.root.scale.setScalar(.5); dogAt(t, GX + .42, .12, -.6, { sit: 1, lookUp: .5, wag: 1.3 }); dog.root.scale.setScalar(.5);
+    gHeart.forEach((g, i) => { if (t < T.mundo - .3) return; g.s.visible = true; const u = (t * .3 + g.p) % 1; g.s.position.set(GX + Math.cos(g.a + t * .4) * g.r, .3 + u * 1.0, Math.sin(g.a + t * .4) * g.r); g.s.scale.setScalar(.22 * Math.sin(u * Math.PI)); });
+    const k = sm(t, T.voce, T.sai); const a = lerp(-.3, .5, k); cp = V(GX + Math.sin(a) * lerp(2.6, 4.2, k), lerp(.9, 1.6, k), Math.cos(a) * lerp(2.6, 4.2, k)); tg = V(GX, lerp(.5, .1, k), 0); }
+  else if (t < T.escuta) { // sai de casa
+    setPal(PAL.dia); const k = sm(t, T.sai, T.sai + 1.0); const k2 = sm(t, T.sai + 1.0, T.escuta);
+    gate.rotation.y = IN(t, T.sai + .3, T.sai + 1.6) ? 1.5 * Math.sin(Math.PI * clamp((t - T.sai - .3) / 1.3)) : 0;
+    if (t < T.sai + 1.0) own(t, 0, lerp(-1.8, .1, k), 0, PP.stand, 'neutral', 1); else own(t, lerp(0, 3.2, k2), .2, Math.PI / 2, PP.stand, 'neutral', 1);
+    dogAt(t, .1, -1.45, 0, { sit: 1, look: lerp(0, -.6, k2), wag: .2 });
+    cp = V(-.4, .9, 3.0); tg = V(.3, .55, -1.0); }
+  else if (t < T.naoE) { // volta: barulho do portão, alegria
+    setPal(PAL.porDoSol); const back = t > T.porta - .4; const k = sm(t, T.porta - .4, T.porta + .8);
+    gate.rotation.y = IN(t, T.porta - .1, T.porta + 1.2) ? 1.5 * Math.sin(Math.PI * clamp((t - T.porta + .1) / 1.3)) : 0;
+    if (back) own(t, 0, lerp(.6, -1.5, k), Math.PI, PP.stand, 'happy', k < 1 ? 1 : 0); 
+    if (t < T.porta) dogAt(t, .1, -1.45, 0, { lie: 1, look: Math.sin(t) * .2, wag: 0 });
+    else { const kk = sm(t, T.porta, T.porta + .3); const j = Math.abs(Math.sin((t - T.porta) * 7)) * .18 * (t > T.cor ? 1 : .5); dogAt(t, .1 + Math.sin(t * 3) * .15, -1.45 - Math.min(.75, (t - T.porta) * .4), 0, { lie: 1 - kk, wag: 2.2, pant: 1, lookUp: .4, run: t > T.porta + .5 ? .5 : 0 }); dog.root.position.y = j; }
+    if (t > T.cor) { const hp = dog.head.localToWorld(V(0, .1, 0)); doHearts(t, hp, 1.2); }
+    const kc = sm(t, T.escuta, T.naoE); cp = L3([-.6, 1.0, 2.4], [-.4, .95, 2.0], kc); tg = V(.1, .6, -1.3); if (t > T.cor - .3) { const k3 = sm(t, T.cor - .3, T.naoE); cp = L3([1.3, 1.5, -3.8], [1.0, 1.45, -3.7], k3); tg = V(.05, .95, -1.5); cam.fov = 62; } }
+  else if (t < T.nem) { // ocupado no notebook
+    setPal(PAL.dia); own(t, 1.7, -3.05, 0, PP.type, 'neutral'); laptop.visible = true; laptop.position.set(1.7, .56, -2.68); dogAt(t, .95, -2.6, .5, { sit: 1, tilt: Math.sin(t * 1.6) * .35, lookUp: .2, wag: .3 });
+    if (t > T.naoE + .5) { QS.visible = true; QS.position.copy(dog.head.localToWorld(V(0, .28, 0))); QS.scale.setScalar(.25 * pop(t - T.naoE - .5, .3)); }
+    const k = sm(t, T.naoE, T.nem); cp = L3([2.6, 1.4, .9], [2.3, 1.3, .5], k); tg = V(1.4, .65, -2.9); }
+  else if (t < T.so) { // chega estressado
+    setPal(PAL.chuva); const k = sm(t, T.nem, T.so - .2); own(t, 0, lerp(-1.3, -2.6, k), Math.PI, PP.stand, 'angry', 1);
+    cloud.visible = true; cloud.position.copy(wpos(owner.head)).add(V(0, .45, 0)); bolt.visible = Math.sin(t * 9) > .3;
+    dogAt(t, .55, -2.4, -2.4, { sit: 1, tilt: .3, lookUp: .3, wag: .2 }); QS.visible = true; QS.position.copy(dog.head.localToWorld(V(0, .28, 0))); QS.scale.setScalar(.25);
+    cp = V(1.3, 1.6, 1.6); tg = V(.2, .9, -2.0); }
+  else if (t < T.eMesmo) { // traz a bolinha
+    setPal(PAL.dia); own(t, -.2, -2.4, 0, PP.phone, 'neutral'); phone.visible = true; const k = sm(t, T.so, T.min);
+    dogAt(t, lerp(1.6, .1, k), lerp(-1.0, -1.85, k), lerp(-2.2, Math.PI, k), { walk: k < 1 ? 1 : 0, sit: t > T.min + .2 ? 1 : 0, lookUp: t > T.min ? .6 : 0, wag: 1.5 });
+    ball.visible = true; if (t < T.min) ball.position.copy(dog.head.localToWorld(V(0, -.06, .22))); else { const kb = clamp((t - T.min) / .4); const p0 = V(.1, .35, -2.05); ball.position.set(.05, Math.max(.07, .35 - kb * kb * .3 + Math.abs(Math.sin(kb * 6)) * .05 * (1 - kb)), -2.08); }
+    const kc = sm(t, T.so, T.eMesmo); cp = L3([1.6, .7, 1.0], [1.2, .6, .6], kc); tg = V(.1, .5, -2.1); }
+  else if (t < T.lem) { // bronca e carinho
+    setPal(PAL.dia); const angry = IN(t, T.briga - .3, T.cont); own(t, -.2, -2.4, 0, angry ? PP.point : PP.stand, angry ? 'angry' : t > T.car - .2 ? 'happy' : 'neutral');
+    const kk = sm(t, T.cont, T.car); dogAt(t, lerp(.35, .05, kk), lerp(-1.6, -2.05, kk), Math.PI, { sit: angry ? 1 : 0, walk: kk > 0 && kk < 1 ? 1 : 0, lookUp: angry ? -.25 : .5, wag: angry ? 0 : 1.6 });
+    dog.ears.forEach(e => { if (angry) e.rotation.z = e.userData.rz + e.userData.s * .5; });
+    if (t > T.car - .2) doHearts(t, wpos(owner.armR.hand).add(V(0, .2, 0)), .9, 10);
+    const kc = sm(t, T.eMesmo, T.lem); cp = L3([1.5, 1.1, .9], [1.1, 1.0, .5], kc); tg = V(-.1, .8, -2.3); }
+  else if (t < T.apr) { // fases da vida / envelhece
+    setPal(t < T.env ? PAL.dia : PAL.tarde); own(t, -.5, -2.3, .3, PP.stand, 'happy'); 
+    const slow = age; dogAt(t, .5, -2.0, -.4, { lie: sm(t, T.env + .5, T.env + 1.4), sit: 1 - sm(t, T.env + .3, T.env + 1.0), wag: lerp(1, .15, slow), lookUp: .2 });
+    const kc = sm(t, T.lem, T.apr); cp = L3([-1.5, 1.5, 1.4], [-.9, 1.0, .4], kc); tg = V(0, .6, -2.2); }
+  else { // aproveite: banco ao pôr do sol
+    setPal(PAL.porDoSol); own(t, 1.7, -3.05, 0, PP.sitBench, 'happy'); dogAt(t, 2.45, -2.75, -.9, { sit: 1, lookUp: .5, wag: .6 });
+    doHearts(t, V(1.55, 1.0, -2.8), 1.1, 12);
+    const kc = sm(t, T.apr, T.end); cp = L3([1.2, 1.1, -.1], [1.4, 2.0, 1.7], kc); tg = V(1.9, .7, -2.9); }
+  cp.x += Math.sin(t * .35) * .015; cp.y += Math.sin(t * .27) * .01;
+  cam.position.copy(cp); cam.lookAt(tg); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  sun.position.copy(tg).add(V(-3, 5, 4)); sun.target.position.copy(tg);
+  // ---------- HTML ----------
+  fixed($('hook'), t < T.mas ? (t < .02 ? 1 : pop(t - .02, .3)) * (1 - clamp((t - T.mas + .2) / .15)) : 0);
+  const tg2 = [$('t1'), $('t2')]; tg2.forEach(e => e.style.opacity = 0);
+  const tag = (el, txt, cls, on, x, y, t0, rot = -4) => { if (!on) return; el.textContent = txt; el.className = 'o tag ' + cls; place(el, true, x, y, pop(t - t0, .3), rot); };
+  tag(tg2[0], '🌍 VOCÊ É O MUNDO DELE', 'white', IN(t, T.mundo - .4, T.sai), 540, 420, T.mundo - .4, -3);
+  tag(tg2[0], '🐕 ELE ESPERA', '', IN(t, T.espera, T.escuta), 540, 420, T.espera, 3);
+  tag(tg2[0], '🚪 BARULHO DA PORTA!', 'white', IN(t, T.porta, T.cor), 540, 420, T.porta, -3);
+  tag(tg2[0], '💛 PURA ALEGRIA', 'green', IN(t, T.cor, T.naoE), 540, 420, T.cor, 3);
+  tag(tg2[0], '💻 OCUPADO?', 'blue', IN(t, T.naoE + .4, T.nem), 540, 420, T.naoE + .4, -3);
+  tag(tg2[0], '😤 ESTRESSADO?', 'red', IN(t, T.estr - .2, T.so), 540, 420, T.estr - .2, 3);
+  tag(tg2[0], '⏱️ SÓ ALGUNS MINUTOS', 'white', IN(t, T.min, T.eMesmo), 540, 420, T.min, -3);
+  tag(tg2[0], '😢 MESMO DEPOIS DA BRONCA', 'red small', IN(t, T.briga, T.cont), 540, 420, T.briga, 3);
+  tag(tg2[0], '❤️ ELE VOLTA PRO SEU CARINHO', 'green small', IN(t, T.cont + .3, T.lem), 540, 420, T.cont + .3, -3);
+  if (IN(t, T.enq, T.env)) { const y = 2026 + Math.floor((t - T.enq) / .55); tag(tg2[0], '📅 ' + y, 'white', true, 540, 420, T.enq, -3); }
+  tag(tg2[0], '⏳ ELE ENVELHECE MAIS RÁPIDO', 'red small', IN(t, T.env, T.apr), 540, 420, T.env, 3);
+  tag(tg2[0], '🌅 APROVEITE CADA MOMENTO', '', IN(t, T.apr, T.se), 540, 420, T.apr, -3);
+  fixed($('final'), t >= T.se - .1 ? pop(t - T.se + .1, .35) : 0);
+  let wTxt = null, wSt = 0;
+  for (const w2 of ALL) if (t >= w2.start - .03 && t < w2.end + .2) { wTxt = w2.w; wSt = w2.start; }
+  const cap2 = $('cap'); const capOff = t < T.mas - .05 || t >= T.se - .1;
+  if (wTxt && !capOff) { cap2.textContent = wTxt.toUpperCase().replace(/[.,!?:…]/g, ''); cap2.style.fontSize = cap2.textContent.length > 11 ? '86px' : ''; cap2.className = 'o stroke' + (HL.test(wTxt) ? ' hl' : ''); const k = t - wSt; fixed(cap2, k < .06 ? lerp(.75, 1.1, clamp(k / .06)) : k < .12 ? lerp(1.1, 1, (k - .06) / .06) : 1); } else fixed(cap2, 0);
+  renderer.render(scene, cam); return 1;
+};
+window.EVENTS = EV;
+window.ready = true;
+</script></body></html>
