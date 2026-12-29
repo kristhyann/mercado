@@ -7,7 +7,7 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
 srv.listen(0, async () => {
   const port = srv.address().port; const url = `http://localhost:${port}/${name}/scene.html`;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const open = async () => { const pg = await b.newPage({ viewport: { width: +(process.env.VW||1080), height: +(process.env.VH||1920) }, deviceScaleFactor: +(process.env.DSF||1) }); pg.on('console', m => { if (m.type() === 'error') console.log('ERR', m.text()); }); pg.on('pageerror', e => console.log('PAGEERR', e.message)); await pg.goto(url); await pg.waitForFunction('window.ready', null, { timeout: 120000 }); return pg; };
+  const open = async () => { const pg = await b.newPage({ viewport: { width: +(process.env.VW||1080), height: +(process.env.VH||1920) }, deviceScaleFactor: +(process.env.DSF||1) }); pg.on('console', m => { if (m.type() === 'error') console.log('ERR', m.text()); }); pg.on('pageerror', e => console.log('PAGEERR', e.message)); await pg.addInitScript(() => { let s = 12345; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }); await pg.goto(url); await pg.waitForFunction('window.ready', null, { timeout: 120000 }); return pg; };
   if (mode === 'test') {
     const pg = await open(); const ts = process.argv[4].split(',').map(Number); const out = path.join(dir, 'teste'); fs.mkdirSync(out, { recursive: true });
     for (const t of ts) { await pg.evaluate(t => draw(t), t); await pg.screenshot({ path: path.join(out, `t_${t.toFixed(2).padStart(8, '0')}.jpg`), type: 'jpeg', quality: 80 }); }

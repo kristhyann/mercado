@@ -46,7 +46,7 @@ canvas{position:absolute;left:0;top:0}
 <script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { clamp, lerp, ease, easeOut, pop, rr } from '/_kit/kit.js';
+import { clamp, lerp, ease, easeOut, pop, rr, rnd } from '/_kit/kit.js';
 import { hq } from '/_kit/hq.js';
 await document.fonts.load('900 60px P'); await document.fonts.load('800 60px P'); await document.fonts.load('600 60px P');
 const TP = await (await fetch('tempos.json?' + Date.now())).json();
@@ -73,18 +73,18 @@ const emo = (e, px = 120) => ctex(160, 160, g => { g.font = `${px}px 'Noto Color
 // ---------- estúdio ----------
 const BG = ctex(16, 1024, g => { const r = g.createLinearGradient(0, 0, 0, 1024); r.addColorStop(0, '#040B22'); r.addColorStop(.5, '#0B2259'); r.addColorStop(1, '#123A8A'); g.fillStyle = r; g.fillRect(0, 0, 16, 1024); });
 scene.background = BG;
-const floorT = ctex(1024, 1024, g => { g.fillStyle = '#0A1C46'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .035})`; g.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 2); } g.strokeStyle = 'rgba(184,245,49,.10)'; g.lineWidth = 2; for (let i = 0; i <= 1024; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1024, i); g.stroke(); } });
+const floorT = ctex(1024, 1024, g => { g.fillStyle = '#0A1C46'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .035})`; g.fillRect(rnd() * 1024, rnd() * 1024, 2, 2); } g.strokeStyle = 'rgba(184,245,49,.10)'; g.lineWidth = 2; for (let i = 0; i <= 1024; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1024, i); g.stroke(); } });
 floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(4, 4);
 const floor = add(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ map: floorT, roughness: .32, metalness: .25 })); floor.rotation.x = -Math.PI / 2;
 const ringM = new THREE.MeshBasicMaterial({ color: LIME, toneMapped: false, transparent: true, opacity: .85 });
 const ring = add(new THREE.TorusGeometry(1.05, .018, 8, 80), ringM, 0, .012, 0); ring.rotation.x = -Math.PI / 2; ring.castShadow = false;
 const disk = add(new THREE.CylinderGeometry(1.0, 1.08, .08, 64), MAT(0x0F2A66, .35, { metalness: .3 }), 0, .04, 0);
-const mapT = ctex(2048, 1536, g => { g.fillStyle = '#0B2259'; g.fillRect(0, 0, 2048, 1536); g.strokeStyle = 'rgba(120,160,255,.16)'; g.lineWidth = 3; for (let i = 0; i < 46; i++) { g.beginPath(); let x = Math.random() * 2048, y = Math.random() * 1536; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += rr(-400, 400); y += rr(-300, 300); g.lineTo(x, y); } g.stroke(); } g.setLineDash([26, 22]); g.strokeStyle = 'rgba(184,245,49,.55)'; g.lineWidth = 10; g.beginPath(); g.moveTo(160, 1380); g.bezierCurveTo(600, 1100, 500, 600, 1000, 640); g.bezierCurveTo(1500, 680, 1400, 260, 1860, 220); g.stroke(); g.setLineDash([]); [[160, 1380], [1000, 640], [1860, 220]].forEach(([x, y], i) => { g.fillStyle = i === 2 ? '#B8F531' : 'rgba(184,245,49,.6)'; g.beginPath(); g.arc(x, y, i === 2 ? 34 : 22, 0, 7); g.fill(); }); });
+const mapT = ctex(2048, 1536, g => { g.fillStyle = '#0B2259'; g.fillRect(0, 0, 2048, 1536); g.strokeStyle = 'rgba(120,160,255,.16)'; g.lineWidth = 3; for (let i = 0; i < 46; i++) { g.beginPath(); let x = rnd() * 2048, y = rnd() * 1536; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += rr(-400, 400); y += rr(-300, 300); g.lineTo(x, y); } g.stroke(); } g.setLineDash([26, 22]); g.strokeStyle = 'rgba(184,245,49,.55)'; g.lineWidth = 10; g.beginPath(); g.moveTo(160, 1380); g.bezierCurveTo(600, 1100, 500, 600, 1000, 640); g.bezierCurveTo(1500, 680, 1400, 260, 1860, 220); g.stroke(); g.setLineDash([]); [[160, 1380], [1000, 640], [1860, 220]].forEach(([x, y], i) => { g.fillStyle = i === 2 ? '#B8F531' : 'rgba(184,245,49,.6)'; g.beginPath(); g.arc(x, y, i === 2 ? 34 : 22, 0, 7); g.fill(); }); });
 const back = add(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ map: mapT, roughness: .9, emissive: 0xffffff, emissiveMap: mapT, emissiveIntensity: .35 }), 0, 4.5, -5); back.castShadow = false;
 // colunas de luz
 [-2.6, 2.6].forEach(x => { const c = add(new THREE.BoxGeometry(.08, 5, .08), new THREE.MeshBasicMaterial({ color: LIME, toneMapped: false }), x, 2.5, -3.2); c.castShadow = false; });
 const BOK = ctex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,.9)'); r.addColorStop(.6, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
-const BOKS = Array.from({ length: 26 }, () => { const s = sprite(BOK, rr(.15, .5), rr(.15, .4)); s.material.color.set(Math.random() < .5 ? 0xB8F531 : 0x7FA8FF); s.userData = { x: rr(-4, 4), y: rr(.5, 5), z: rr(-4.6, -2.5), p: rr(0, 6) }; return s; });
+const BOKS = Array.from({ length: 26 }, () => { const s = sprite(BOK, rr(.15, .5), rr(.15, .4)); s.material.color.set(rnd() < .5 ? 0xB8F531 : 0x7FA8FF); s.userData = { x: rr(-4, 4), y: rr(.5, 5), z: rr(-4.6, -2.5), p: rr(0, 6) }; return s; });
 // luz
 scene.add(new THREE.HemisphereLight(0xCFE0FF, 0x0B1F4D, 1.1));
 const key = new THREE.DirectionalLight(0xFFF4E6, 2.6); key.position.set(2.5, 4.5, 4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2, near: .5, far: 20 }); key.shadow.bias = -.0004; scene.add(key);
