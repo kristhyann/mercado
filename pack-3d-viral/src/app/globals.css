@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* granulado sutil sobre o fundo escuro */
+.grain::before { content: ''; position: fixed; inset: -50%; pointer-events: none; z-index: 1; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* texto com volume 3D (extrusão em camadas) */
+.txt-3d { color: #ffd23f; text-shadow: 0 1px 0 #e9b500, 0 2px 0 #d4a100, 0 3px 0 #bf8f00, 0 4px 0 #a97e00, 0 5px 0 #946d00, 0 9px 14px rgba(0,0,0,.55); }
+.txt-3d-w { color: #fff; text-shadow: 0 1px 0 #d9d2ff, 0 2px 0 #b8adf5, 0 3px 0 #9a8bea, 0 4px 0 #7c6ad8, 0 5px 0 #5d4bbf, 0 9px 14px rgba(0,0,0,.55); }
+
+.btn-buy { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: linear-gradient(180deg, #5cf08a 0%, #22c55e 55%, #16a34a 100%); color: #052e16; font-weight: 800;
+  border-radius: 999px; box-shadow: 0 7px 0 #0f6b33, 0 18px 40px rgba(34,197,94,.45), inset 0 2px 0 rgba(255,255,255,.55);
+  transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
+.btn-buy:hover { transform: translateY(-2px); }
+.btn-buy:active { transform: translateY(5px); box-shadow: 0 2px 0 #0f6b33, 0 8px 20px rgba(34,197,94,.35), inset 0 2px 0 rgba(255,255,255,.55); }
+.btn-buy::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shine 3.2s ease-in-out infinite; }
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+.btn-buy:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+
+.card-glass { background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+.phone-frame { border-radius: 2.2rem; padding: .45rem; background: linear-gradient(145deg, #2a2540, #0c0a18); box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 1px #000; }
+.phone-frame > .screen { border-radius: 1.8rem; overflow: hidden; position: relative; background: #000; }
+.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }

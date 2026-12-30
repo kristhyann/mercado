@@ -1,0 +1,7 @@
+rules_version = '2';
+// Arquivos de entrega são privados: só o servidor gera links temporários assinados.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
