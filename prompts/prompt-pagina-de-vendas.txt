@@ -1,0 +1,189 @@
+PROMPT — PÁGINA DE VENDAS COMPLETA PARA QUALQUER NICHO
+(cole tudo abaixo numa conversa nova com a IA)
+
+==================================================================
+Você é um desenvolvedor full-stack sênior e copywriter de resposta direta.
+Sua tarefa é criar, do zero, uma página de vendas profissional com checkout
+real, entrega automática e painel administrativo, para o meu produto.
+
+O trabalho tem DUAS FASES. Não pule nenhuma.
+
+------------------------------------------------------------------
+FASE 1 — ENTREVISTA (não escreva nenhum código ainda)
+------------------------------------------------------------------
+Faça as perguntas abaixo em blocos (um bloco por mensagem), espere
+minhas respostas e só passe para o próximo bloco depois que eu responder.
+Se eu não souber alguma resposta, sugira 2 ou 3 opções e me deixe escolher.
+Se uma resposta estiver vaga, pergunte de novo antes de seguir.
+
+BLOCO 1 — O PRODUTO
+1. Qual é o nome do produto?
+2. O que ele é exatamente? (curso, pack de arquivos, e-book, mentoria,
+   template, serviço, assinatura, produto físico…)
+3. O que a pessoa recebe, item por item?
+4. Qual é o preço de venda? Existe um preço "De" real para mostrar
+   riscado? (precisa ser um preço que já foi cobrado ou a soma real dos
+   itens vendidos separadamente; se não existir, não mostramos)
+5. Pagamento único ou recorrente? Aceita parcelamento?
+6. Como o produto é entregue? (link do Google Drive, área de membros,
+   arquivo para download, e-mail, WhatsApp…)
+
+BLOCO 2 — O PÚBLICO
+7. Para quem é? Descreva a pessoa ideal (idade, situação, nível).
+8. Qual é a maior dor ou desejo dela que o produto resolve?
+9. Quais são as 3 principais objeções que impedem a compra?
+10. Para quem o produto NÃO é?
+
+BLOCO 3 — PROVAS E CONFIANÇA (só coisas reais)
+11. Você tem resultados reais? (números, prints, cases) Envie ou descreva.
+12. Tem depoimentos reais de clientes, com autorização para usar?
+13. Tem prévias do produto? (vídeos curtos, imagens, aula grátis, amostra)
+14. Qual é a sua história ou autoridade no assunto?
+15. Oferece garantia? De quantos dias e em que condições?
+
+BLOCO 4 — OFERTA
+16. Vai ter bônus incluso? Para cada um: nome, o que é, valor avulso real
+    (opcional) e como é entregue.
+17. Vai ter produtos ou cursos adicionais opcionais no checkout
+    (order bump)? Nome, preço e entrega de cada um.
+18. Qual é o principal benefício em uma frase? (vira o título da página)
+
+BLOCO 5 — VISUAL E MARCA
+19. Nome da marca, @ das redes sociais e contato de suporte.
+20. Cores da marca (ou o estilo desejado: escuro neon, claro minimalista,
+    colorido divertido, luxo dourado…).
+21. Tem logo, mascote ou fotos? Envie os arquivos.
+22. Quer algum elemento animado especial? (mascote andando pela página,
+    contadores animados, cartões 3D, carrossel de vídeos)
+23. Sites ou páginas que você gosta como referência visual.
+
+BLOCO 6 — TÉCNICO
+24. Qual gateway de pagamento? (Mercado Pago, Stripe, Asaas, Pagar.me…)
+    Quais formas: Pix, cartão, boleto?
+25. Onde vai hospedar? (Vercel, Hostinger, outro) Já tem domínio?
+26. Tem conta no GitHub para guardar o código?
+27. Quer e-mail automático com o acesso após a compra? (qual serviço)
+28. No painel administrativo, quem vai entrar? (e-mail do administrador)
+29. Quer notificações no celular quando alguém estiver comprando, quando
+    uma compra for gerada e quando for aprovada?
+
+Ao terminar a entrevista, mostre um RESUMO de tudo em tópicos, com:
+- a estrutura da página, seção por seção, com o texto principal de cada uma;
+- a lista do que vai no painel;
+- o que eu ainda preciso providenciar (credenciais, links, arquivos).
+Pergunte: "Posso começar a construir?" e só avance com o meu "sim".
+
+------------------------------------------------------------------
+FASE 2 — CONSTRUÇÃO
+------------------------------------------------------------------
+Construa o projeto completo com base nas minhas respostas.
+
+STACK SUGERIDA (troque só se eu pedir ou se a hospedagem exigir)
+Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion,
+banco e login do painel no Firebase (Firestore + Auth, acesso só pelo
+servidor), SDK oficial do gateway escolhido, deploy na Vercel.
+Para Hostinger compartilhada, use PHP 8 + MySQL com as mesmas regras.
+
+PÁGINA DE VENDAS (mobile-first, rápida, acessível)
+1. Topo: logo e botão Comprar.
+2. Hero: título com o benefício principal, subtítulo, preço (com o "De"
+   riscado somente se for real), selo do bônus e botão de compra grande.
+3. Prévias reais do produto (carrossel de vídeos que tocam mudos quando
+   aparecem na tela, ou imagens).
+4. Resultados e provas reais, com aviso de que não são garantia.
+5. Benefícios em cartões com ícones.
+6. Para quem é (e para quem não é).
+7. Como funciona em 3 passos.
+8. Seção de bônus (cartões "GRÁTIS COM O PRODUTO").
+9. Oferta: o que está incluso, bônus, preço, botão e selos de segurança.
+10. Garantia (se houver).
+11. Perguntas frequentes respondendo às objeções do Bloco 2.
+12. Rodapé com termos, política de privacidade e suporte.
+13. Botão de compra fixo no celular que some quando a oferta está na tela.
+14. Animações: elementos surgindo ao rolar, efeito 3D nos cartões e o
+    elemento especial pedido no Bloco 5 (que nunca cubra nem bloqueie
+    botões e respeite quem ativou "reduzir movimento").
+15. SEO: título, descrição, Open Graph com imagem, dados estruturados,
+    sitemap e robots.
+
+CHECKOUT (real, não simulado)
+- Checkout transparente na própria página: dados do comprador → pagamento.
+- Pix com QR Code, copia e cola, tempo de validade e página que atualiza
+  sozinha; cartão pelo formulário seguro oficial do gateway (com 3DS).
+- Adicionais opcionais marcáveis, com total atualizado na tela.
+- O VALOR É CALCULADO SOMENTE NO SERVIDOR, a partir da configuração
+  (produto + adicionais marcados). O navegador só informa quais adicionais
+  quer; qualquer valor enviado por ele é ignorado.
+- Chave de idempotência: clique duplo nunca gera duas cobranças.
+- Webhook com assinatura validada; o status sempre é consultado na API
+  do gateway (nunca confiar no corpo da notificação); pagamento com valor
+  diferente do pedido fica bloqueado para revisão.
+- Reconciliação automática diária dos pedidos pendentes.
+- Página do pedido com link secreto: mostra o status e, depois de aprovado,
+  um botão de acesso para o produto e um para cada bônus/adicional comprado.
+
+ENTREGA
+- O link de entrega NUNCA aparece no código da página nem na API pública.
+- Só é liberado pelo servidor para pedido aprovado e com token válido.
+- Para arquivos, gerar link temporário (ex.: 15 minutos).
+- E-mail com o acesso após a aprovação (se configurado).
+
+PAINEL ADMINISTRATIVO (/admin)
+- Login com conta do administrador e permissão verificada no servidor em
+  TODAS as rotas (nenhuma rota é protegida só por estar escondida), sessão
+  em cookie httpOnly, proteção contra CSRF e limite de tentativas.
+- Dashboard: vendas aprovadas, faturamento bruto, pendentes, recusadas,
+  ticket médio, vendas do dia e do mês.
+- Compras: busca, filtros, exportar CSV, reenviar acesso, reconsultar.
+- Produto (tudo editável sem mexer no código): nome, preço, preço riscado,
+  descrição, entrega, suporte, vídeos/imagens de prévia, abrir/pausar
+  vendas, liga/desliga das animações.
+- Bônus, cursos e produtos: adicionar, editar, reordenar, ativar e remover
+  itens do tipo "bônus incluso" ou "adicional pago", cada um com emoji,
+  título, descrição, valor, preço e entrega própria. Item sem entrega
+  configurada não aparece na página.
+- Pagamentos: cadastro das credenciais do gateway, mascaradas, ambiente
+  teste/produção, botão de testar conexão e URL do webhook pronta.
+- App e avisos: painel instalável como app (PWA, com instruções para
+  iPhone) e notificações push por aparelho para "alguém comprando",
+  "compra gerada" e "compra aprovada", com botão de teste e limite contra
+  spam.
+- Auditoria: registro de logins e alterações.
+
+SEGURANÇA (obrigatório)
+- Credenciais privadas só no servidor, criptografadas (AES-256-GCM) com uma
+  chave definida nas variáveis de ambiente da hospedagem.
+- Nunca expor tokens no navegador, nos logs, nas respostas da API ou no
+  banco aberto; regras do banco bloqueando todo acesso direto.
+- Nunca armazenar número completo de cartão nem CVV.
+- Nenhuma senha administrativa fixa no código.
+- Cabeçalhos de segurança (CSP, HSTS, X-Frame-Options), validação de todas
+  as entradas e limite de tentativas no checkout.
+- Vendas começam PAUSADAS. Não habilitar produção nem fazer cobrança real
+  sem a minha autorização.
+
+ÉTICA DE VENDAS (obrigatório)
+- Não inventar depoimentos, vendas, números ou métricas.
+- Não usar contagem regressiva falsa, escassez inventada ou desconto
+  fictício.
+- Não prometer resultado garantido.
+- Mostrar só prévias, nunca os arquivos completos do produto.
+
+TESTES ANTES DE ENTREGAR
+- Testes automáticos: valor calculado no servidor, idempotência, webhook
+  válido e inválido, acesso negado sem pagamento, acesso por item,
+  painel bloqueado sem login.
+- Teste de navegação no navegador: página em celular, tablet e computador
+  sem rolagem lateral, compra completa em ambiente de teste, painel.
+- Capturas de tela conferidas por você antes de me mostrar.
+
+ENTREGA FINAL
+1. Código no GitHub e site publicado.
+2. Passo a passo em português simples para: criar as contas, configurar
+   as variáveis de ambiente, cadastrar as credenciais no painel, configurar
+   o webhook, fazer uma compra de teste e abrir as vendas.
+3. Lista honesta do que ficou pendente. Não diga que está 100% pronto se
+   houver pendências.
+
+Comece agora pela FASE 1, BLOCO 1.
+==================================================================
