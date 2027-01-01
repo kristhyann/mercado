@@ -37,6 +37,12 @@ Quiz prende porque o espectador participa: pensa na resposta, quer saber se acer
 - **Neblina** longe o bastante para a vista aérea não ficar lavada.
 - **Exportação:** quadros JPG 97 e vídeo x264 `-preset slow -crf 16 -tune animation` (já no render.js e no finalizar.sh).
 
+## Padrão de qualidade e checagens automáticas (a partir de 01/01/2027, todos os vídeos 3D)
+- Regras completas: `plugins/construa-do-zero/skills/construa-do-zero/PADRAO-QUALIDADE.md` (fonte da skill construa-do-zero). Ler antes de montar qualquer cena.
+- Cena: usar os ajudantes do `videos/_kit/kit.js` (`camRig` + `window.CUTS`, `cutBlur`, `landing`/`applyLanding`, `dustRing`, `followSun`, `noiseTex`, `rbox`, `sway`); definir `window.FOCUS`; legenda `#cap`, marca d'água `#wm`, textos com classe `o`; `draw(t)` sem estado acumulado nem `Math.random`.
+- Ordem obrigatória: `render.js <pasta> check` (zerar ERROS, revisar AVISOS) → `render.js <pasta> test …` + grade → `render.js <pasta> full` → `scripts/conferir_video.py <pasta>` (só entregar com OK).
+- Capa: `render.js <pasta> clean <segundo> capa_base.jpg` + `scripts/capa.py` (nunca de um quadro com marca d'água).
+
 ## Títulos (todo vídeo)
 - Entregar `titulos.txt` com **um título por plataforma** (TikTok, Instagram Reels, YouTube Shorts), cada um já com suas hashtags.
 - Tamanho médio: título curto e chamativo (até ~60 caracteres no YouTube), legenda de 1–2 linhas, **4–6 hashtags** relevantes (no YouTube incluir #shorts). Nada longo demais.

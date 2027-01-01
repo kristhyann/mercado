@@ -21,6 +21,7 @@ const Grade = { uniforms: { tDiffuse: { value: null }, vig: { value: .28 }, sat:
     gl_FragColor = vec4(clamp(col, 0., 1.), c.a); }` };
 export function hq(renderer, scene, cam, o = {}) {
   const W = renderer.domElement.width, H = renderer.domElement.height;
+  window.__HQ = { scene, cam, THREE, renderer }; // para a checagem automática (render.js check)
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene.traverse(m => { if (m.isDirectionalLight && m.castShadow) { m.shadow.mapSize.set(4096, 4096); m.shadow.radius = 3; m.shadow.map && (m.shadow.map.dispose(), m.shadow.map = null); } });
   const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
@@ -34,5 +35,6 @@ export function hq(renderer, scene, cam, o = {}) {
   comp.addPass(new OutputPass());
   const grade = new ShaderPass(Grade); Object.entries(o.grade || {}).forEach(([k, v]) => grade.uniforms[k].value = v); comp.addPass(grade);
   comp.addPass(new SMAAPass(W, H));
-  return { comp, ao, bloom, grade, render() { comp.render(); } };
+  // window.__NO_RENDER: usado pelo modo 'check' do render.js (varre todos os quadros sem desenhar)
+  return { comp, ao, bloom, grade, render() { if (window.__NO_RENDER) return; comp.render(); } };
 }

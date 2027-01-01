@@ -243,3 +243,83 @@ export function applyPose(mk, p) {
   mk.legL.hp.rotation.x = p.hl; mk.legL.kn.rotation.x = p.kl; mk.legR.hp.rotation.x = p.hr; mk.legR.kn.rotation.x = p.kr;
   mk.head.rotation.set(p.hx, p.hy, p.hz); mk.hips.rotation.x = p.lean; mk.hips.position.y = .78 + p.y;
 }
+
+// =====================================================================
+// PADRÃO DE QUALIDADE (jan/2027): use estes ajudantes em toda cena nova.
+// Eles existem para evitar as falhas que mais se repetiram: câmera dando
+// tranco, peça surgindo do nada, chão chapado, emoji colado na lente, etc.
+// =====================================================================
+
+// Textura de ruído determinística (chão, grama, madeira, parede). Nunca cor chapada.
+export function noiseTex(c1, c2, n = 256, k = 2600, rep = 1) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d');
+  g.fillStyle = c1; g.fillRect(0, 0, n, n); g.globalAlpha = .35;
+  for (let i = 0; i < k; i++) { g.fillStyle = rnd() < .5 ? c2 : c1; g.fillRect(rnd() * n, rnd() * n, 2 + rnd() * 3, 2 + rnd() * 3); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; return t;
+}
+
+// Peça "pousando": cai de cima, amassa (squash) no contato, estica (stretch) e assenta.
+// Devolve {y, sx, sy, land} para aplicar em position.y / scale; land = 0..1 logo após o toque (para a poeira).
+// t0 = segundo em que a voz diz o nome da peça; a peça toca o chão exatamente em t0 + fall.
+export function landing(t, t0, { fall = .35, h = 3, y0 = 0 } = {}) {
+  const x = (t - t0) / fall;
+  if (x < 0) return { y: y0 + h, sx: 1, sy: 1, land: 0, visible: false };
+  if (x < 1) { const e = x * x; return { y: y0 + h * (1 - e), sx: 1 - .08 * e, sy: 1 + .14 * e, land: 0, visible: true }; }
+  const d = t - t0 - fall; const k = Math.exp(-d * 9) * Math.cos(d * 26); // mola amortecida: sem "pulo" seco
+  return { y: y0, sx: 1 + .14 * k, sy: 1 - .2 * k, land: clamp(1 - d / .6), visible: true };
+}
+// aplica landing num objeto, com a base do objeto no chão (pivô na base!)
+export function applyLanding(obj, L, base = 1) { obj.visible = L.visible; obj.position.y = L.y; obj.scale.set(base * L.sx, base * L.sy, base * L.sx); }
+
+// Poeira ao pousar: anel de bolinhas que abre e some. Crie uma vez, chame update(t, land, x, z).
+export function dustRing(scene, color = 0xE8DCC0, n = 14) {
+  const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color, roughness: 1, flatShading: true, transparent: true, opacity: 0 });
+  const bs = []; for (let i = 0; i < n; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.12, 0), m); g.add(b); bs.push(b); }
+  scene.add(g);
+  return { update(land, x = 0, z = 0, r = 1) {
+    g.visible = land > 0 && land < 1; if (!g.visible) return; g.position.set(x, .05, z); const e = easeOut(land);
+    bs.forEach((b, i) => { const a = i / n * Math.PI * 2; b.position.set(Math.cos(a) * r * (.6 + e * .9), e * .25, Math.sin(a) * r * (.6 + e * .9)); b.scale.setScalar(1 + e); });
+    m.opacity = .7 * (1 - land);
+  } };
+}
+
+// Câmera por planos. Cada plano: { t: início, pos:[x,y,z], look:[x,y,z], pos2?, look2?, fov?, cut? }.
+// Dentro do plano a câmera vai de pos→pos2 (e look→look2) com ease in/out: nunca linear, nunca parada.
+// cut:false = plano CONTÍNUO: começa exatamente onde o anterior terminou (pos/look dele viram ponto de partida),
+//   sem salto; a câmera só desliza até o pos2 do plano novo. Sem cut:false = corte seco (ganha blur de corte).
+// Devolve { apply(cam, t), cuts }: ponha window.CUTS = rig.cuts (blur de corte + checagem automática).
+export function camRig(shots, { breath = .035 } = {}) {
+  const S = []; shots.forEach((s, i) => { const prev = S[i - 1];
+    const cont = i > 0 && s.cut === false;
+    const pos = cont ? prev.pos2 : s.pos, look = cont ? prev.look2 : s.look;
+    S.push({ ...s, pos, look, pos2: s.pos2 || s.pos, look2: s.look2 || s.look, fov: s.fov || (cont ? prev.fov : 50), end: shots[i + 1] ? shots[i + 1].t : s.t + 60 }); });
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), P = new THREE.Vector3(), L = new THREE.Vector3();
+  const cuts = S.slice(1).filter(s => s.cut !== false).map(s => s.t);
+  return { cuts, apply(cam, t) {
+    let i = S.length - 1; while (i > 0 && t < S[i].t) i--; const s = S[i];
+    const k = ease((t - s.t) / Math.max(.01, s.end - s.t));
+    P.lerpVectors(A.fromArray(s.pos), B.fromArray(s.pos2), k); L.lerpVectors(A.fromArray(s.look), B.fromArray(s.look2), k);
+    const fov = s.fov; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    // respiração leve: dois senos lentos, amplitude pequena (não é tremor)
+    cam.position.set(P.x + Math.sin(t * .7) * breath, P.y + Math.sin(t * .53 + 1) * breath, P.z); cam.lookAt(L);
+  } };
+}
+
+// Blur rápido nos cortes (~0,15 s). Chame a cada quadro: cutBlur(renderer, rig.cuts, t)
+export function cutBlur(renderer, cuts, t, dur = .15, px = 6) {
+  let bl = 0; for (const c of cuts) { const d = t - c; if (d >= 0 && d < dur) bl = Math.max(bl, (1 - d / dur) * px); }
+  renderer.domElement.style.filter = bl > .1 ? `blur(${bl.toFixed(1)}px)` : 'none';
+}
+
+// Sol que acompanha o alvo da câmera: sombra sempre nítida onde a câmera olha (4096 via hq.js).
+export function followSun(sun, target, size = 14, offset = [14, 26, 18]) {
+  sun.position.set(target.x + offset[0], target.y + offset[1], target.z + offset[2]); sun.target.position.copy(target); sun.target.updateMatrixWorld();
+  const c = sun.shadow.camera; if (c.right !== size) { c.left = c.bottom = -size; c.right = c.top = size; c.updateProjectionMatrix(); }
+}
+
+// Balanço de árvore/planta (chamar por quadro): objeto com pivô na base.
+export const sway = (obj, t, amp = .035, speed = 1.3, ph = 0) => { obj.rotation.z = Math.sin(t * speed + ph) * amp; obj.rotation.x = Math.sin(t * speed * .8 + ph * 1.7) * amp * .6; };
+
+// Arredonda a aresta das caixas (low-poly "de brinquedo", sem quina cortante). Use no lugar de BoxGeometry nas peças principais.
+import { RoundedBoxGeometry } from '/_kit/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+export const rbox = (w, h, d, r = .06, seg = 2) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2, h / 2, d / 2) * .999);
